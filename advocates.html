@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,15 +8,11 @@
 <title>Find Approved Advocates in India | SK KGN TEAM</title>
 
 <meta name="description" content="Search approved advocate profiles by state, district and legal sector across India through the SK KGN TEAM advocate network.">
-
 <meta name="robots" content="index, follow">
-
 <link rel="canonical" href="https://skkgnteam.in/advocates.html">
-
 <meta name="theme-color" content="#071a3b">
 <link rel="icon" href="Logo.jpg">
 
-<!-- OPEN GRAPH -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Find an Advocate | SK KGN TEAM">
 <meta property="og:description" content="Find approved advocate profiles by state, district and legal expertise across India.">
@@ -23,7 +20,6 @@
 <meta property="og:site_name" content="SK KGN TEAM">
 <meta property="og:image" content="https://skkgnteam.in/preview.png">
 
-<!-- TWITTER -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Find an Advocate | SK KGN TEAM">
 <meta name="twitter:description" content="Search approved advocate profiles by state, district and legal expertise.">
@@ -185,7 +181,7 @@ h1{
   font-weight:bold;
   overflow:hidden;
 }
- .avatar img{
+.avatar img{
   width:100%;
   height:100%;
   object-fit:contain;
@@ -256,6 +252,23 @@ h1{
   font-size:12px;
   font-weight:bold;
 }
+
+/* CONSULTATION BUTTON */
+.consult-btn{
+  display:block;
+  width:100%;
+  margin-top:10px;
+  padding:12px;
+  border:1px solid var(--blue);
+  border-radius:9px;
+  background:var(--blue);
+  color:white;
+  font-size:13px;
+  font-weight:bold;
+}
+.consult-btn:hover{background:#104da9}
+.consult-btn:disabled{opacity:.6;cursor:wait}
+
 .empty-state,.status-message{
   padding:24px;
   text-align:center;
@@ -308,6 +321,7 @@ h1{
 }
 .footer strong{color:white}
 [hidden]{display:none!important}
+
 .modal-backdrop{
   display:none;
   position:fixed;
@@ -381,6 +395,61 @@ h1{
   letter-spacing:1px;
   margin-bottom:3px;
 }
+
+/* CONSULTATION FORM */
+.booking-modal{width:min(420px,100%)}
+.booking-modal h2{font-size:21px}
+.booking-description{
+  color:var(--muted);
+  font-size:13px;
+  margin:5px 0 15px;
+}
+.booking-field{margin-top:13px}
+.booking-field label{
+  display:block;
+  font-size:12px;
+  font-weight:bold;
+  margin-bottom:6px;
+}
+.booking-field input{
+  width:100%;
+  min-height:45px;
+  padding:11px;
+  border:1px solid #d5dce7;
+  border-radius:8px;
+  outline:none;
+}
+.booking-field input:focus{border-color:var(--blue)}
+.booking-price{
+  margin-top:15px;
+  padding:12px;
+  background:#edf4ff;
+  border-radius:9px;
+  color:var(--navy);
+  font-weight:bold;
+  text-align:center;
+}
+.booking-submit{
+  width:100%;
+  margin-top:15px;
+  padding:13px;
+  border:0;
+  border-radius:9px;
+  background:var(--navy);
+  color:white;
+  font-weight:bold;
+}
+.booking-submit:disabled{opacity:.6;cursor:wait}
+.booking-cancel{
+  width:100%;
+  margin-top:8px;
+  padding:10px;
+  border:0;
+  background:#edf2f9;
+  border-radius:8px;
+  color:var(--navy);
+}
+
 @media(max-width:760px){
   .search-grid,.results-grid{grid-template-columns:1fr}
   .featured-slider .advocate-card{flex-basis:88%}
@@ -549,7 +618,7 @@ h1{
   </div>
 </footer>
 
-<!-- Full Advocate Profile Popup -->
+<!-- FULL ADVOCATE PROFILE POPUP -->
 <div class="modal-backdrop" id="profileModalBackdrop"
      role="dialog" aria-modal="true"
      aria-labelledby="profileModalName">
@@ -566,6 +635,55 @@ h1{
   </div>
 </div>
 
+<!-- ADVOCATE CONSULTATION POPUP -->
+<div class="modal-backdrop" id="bookingBackdrop"
+     role="dialog" aria-modal="true"
+     aria-labelledby="bookingTitle">
+  <div class="modal booking-modal">
+    <div class="modal-head">
+      <div>
+        <div class="detail-label">BOOK CONSULTATION</div>
+        <h2 id="bookingTitle">Consult an Advocate</h2>
+      </div>
+      <button class="modal-close" id="bookingClose"
+              type="button" aria-label="Close">×</button>
+    </div>
+
+    <p class="booking-description" id="bookingAdvocateName">
+      Selected Advocate
+    </p>
+
+    <form id="consultationForm">
+      <div class="booking-field">
+        <label for="customerName">Your Name (Optional)</label>
+        <input id="customerName" type="text"
+               maxlength="80" placeholder="Enter your name">
+      </div>
+
+      <div class="booking-field">
+        <label for="customerMobile">Mobile Number *</label>
+        <input id="customerMobile" type="tel"
+               inputmode="numeric" maxlength="10"
+               pattern="[6-9][0-9]{9}"
+               placeholder="Enter 10-digit mobile number"
+               autocomplete="tel" required>
+      </div>
+
+      <div class="booking-price">Consultation Fee: ₹99</div>
+
+      <button class="booking-submit" id="consultPayButton"
+              type="submit">
+        Pay ₹99 &amp; Continue →
+      </button>
+
+      <button class="booking-cancel" id="bookingCancel"
+              type="button">
+        Cancel
+      </button>
+    </form>
+  </div>
+</div>
+
 <script type="module">
 import { initializeApp }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -574,7 +692,7 @@ import {
   getFirestore, collection, getDocs, query, where
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-/* Existing Firebase configuration */
+/* EXISTING FIREBASE CONFIGURATION */
 const firebaseConfig = {
   apiKey: "AIzaSyAOdyFtVEoAeVd1TnWjaYXRkPBPTZ9oHKVQ",
   authDomain: "sk-kgn-team.firebaseapp.com",
@@ -592,7 +710,6 @@ const $ = id => document.getElementById(id);
 
 $("year").textContent = new Date().getFullYear();
 
-/* Cache all frequently used elements */
 const stateFilter = $("stateFilter");
 const districtFilter = $("districtFilter");
 const sectorFilter = $("sectorFilter");
@@ -641,7 +758,6 @@ function clearStatus() {
   $("statusMessage").textContent = "";
 }
 
-/* Read supported legal-sector field formats */
 function getSectors(a) {
   for (const value of [a.practiceAreas, a.legalSectors]) {
     if (Array.isArray(value) && value.length) {
@@ -739,7 +855,6 @@ function sortNewest(list) {
   });
 }
 
-/* Support common advocate registration field names */
 function getName(a) {
   return text(a.name || a.fullName || a.advocateName, "Advocate");
 }
@@ -794,11 +909,12 @@ function getExperience(a) {
   return text(a.experience || a.experienceYears);
 }
 
-/* Public display: mask the mobile number */
+/* PUBLIC DISPLAY: MASK MOBILE NUMBER */
 function getMaskedMobile(a) {
-if (a.mobileMasked) {
-  return String(a.mobileMasked);
-}
+  if (a.mobileMasked) {
+    return String(a.mobileMasked);
+  }
+
   const raw = [
     a.mobile,
     a.mobileNumber,
@@ -827,7 +943,7 @@ if (a.mobileMasked) {
     : "";
 }
 
-/* Profile popup */
+/* PROFILE POPUP */
 function openAdvocateProfile(a) {
   $("profileModalName").textContent = getName(a);
 
@@ -914,11 +1030,186 @@ profileBackdrop.addEventListener("click", event => {
   if (event.target === profileBackdrop) closeProfile();
 });
 
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") closeProfile();
+/* ==================================
+   ADVOCATE CONSULTATION BOOKING
+================================== */
+
+let selectedAdvocate = null;
+
+const bookingBackdrop = $("bookingBackdrop");
+const consultationForm = $("consultationForm");
+const consultPayButton = $("consultPayButton");
+
+function openConsultationBooking(advocate) {
+  if (!advocate || !advocate.id) {
+    alert("Advocate details are unavailable. Please refresh the page.");
+    return;
+  }
+
+  selectedAdvocate = advocate;
+
+  $("bookingAdvocateName").textContent =
+    "Selected Advocate: " + getName(advocate);
+
+  $("customerName").value = "";
+  $("customerMobile").value = "";
+
+  consultPayButton.disabled = false;
+  consultPayButton.textContent = "Pay ₹99 & Continue →";
+
+  bookingBackdrop.classList.add("open");
+  $("customerMobile").focus();
+}
+
+function closeConsultationBooking() {
+  bookingBackdrop.classList.remove("open");
+  selectedAdvocate = null;
+}
+
+$("bookingClose").addEventListener(
+  "click",
+  closeConsultationBooking
+);
+
+$("bookingCancel").addEventListener(
+  "click",
+  closeConsultationBooking
+);
+
+bookingBackdrop.addEventListener("click", event => {
+  if (event.target === bookingBackdrop) {
+    closeConsultationBooking();
+  }
 });
 
-/* Advocate card */
+/* CREATE A FRESH ₹99 PAYMENT LINK */
+consultationForm.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  if (!selectedAdvocate || !selectedAdvocate.id) {
+    alert("Please select an advocate first.");
+    return;
+  }
+
+  const name = $("customerName").value.trim();
+  const mobile = $("customerMobile").value.trim();
+
+  if (!/^[6-9][0-9]{9}$/.test(mobile)) {
+    alert("Please enter a valid 10-digit Indian mobile number.");
+    return;
+  }
+
+  consultPayButton.disabled = true;
+  consultPayButton.textContent = "Creating Payment Link...";
+
+  try {
+    const response = await fetch(
+      "https://skkgn-razorpay-backend.vercel.app/api/create-payment-link",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          purpose: "consultation",
+          name: name || "Consultation Customer",
+          mobile: mobile,
+          advocateId: selectedAdvocate.id,
+          advocateName: getName(selectedAdvocate),
+          returnTo: "advocates"
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || !data.ok || !data.shortUrl) {
+      throw new Error(
+        data.error || "Payment link could not be created."
+      );
+    }
+
+    window.location.href = data.shortUrl;
+
+  } catch (error) {
+    console.error("Consultation payment error:", error);
+
+    alert(
+      error.message ||
+      "Unable to start payment. Please try again."
+    );
+
+    consultPayButton.disabled = false;
+    consultPayButton.textContent = "Pay ₹99 & Continue →";
+  }
+});
+
+/* VERIFY PAYMENT AFTER RAZORPAY RETURNS TO THIS PAGE */
+async function verifyConsultationPayment() {
+  const params = new URLSearchParams(window.location.search);
+
+  const paymentStatus = params.get("payment");
+  const token = params.get("token");
+
+  if (paymentStatus === "failed") {
+    alert("Payment was not completed. You can try again.");
+
+    window.history.replaceState(
+      {},
+      document.title,
+      window.location.pathname
+    );
+
+    return;
+  }
+
+  if (paymentStatus !== "verified" || !token) {
+    return;
+  }
+
+  try {
+    const response = await fetch(
+      "https://skkgn-razorpay-backend.vercel.app/api/verify-payment?token=" +
+      encodeURIComponent(token)
+    );
+
+    const data = await response.json();
+
+    if (
+      !response.ok ||
+      !data.ok ||
+      data.consultation !== true ||
+      !data.bookingId
+    ) {
+      throw new Error(
+        data.error || "Payment verification failed."
+      );
+    }
+
+    alert(
+      "Payment Successful!\n\n" +
+      "Your consultation booking has been recorded.\n" +
+      "Booking ID: " + data.bookingId
+    );
+
+  } catch (error) {
+    console.error("Payment verification error:", error);
+
+    alert(
+      "Payment return received, but verification could not be completed.\n\n" +
+      "Please contact SK KGN TEAM with your payment details."
+    );
+
+  } finally {
+    window.history.replaceState(
+      {},
+      document.title,
+      window.location.pathname
+    );
+  }
+}
+
+/* ADVOCATE CARD */
 function createAdvocateCard(a) {
   const card = document.createElement("article");
   card.className = "advocate-card";
@@ -928,16 +1219,14 @@ function createAdvocateCard(a) {
   top.className = "card-top";
 
   const avatar = document.createElement("div");
-avatar.className = "avatar";
+  avatar.className = "avatar";
 
-const img = document.createElement("img");
+  const img = document.createElement("img");
+  img.src = "adv.png";
+  img.alt = "SK KGN TEAM Advocate Logo";
+  img.loading = "lazy";
 
-img.src = "adv.png";
-img.alt = "SK KGN TEAM Advocate Logo";
-img.loading = "lazy";
-
-avatar.appendChild(img);
-
+  avatar.appendChild(img);
   top.appendChild(avatar);
 
   const identity = document.createElement("div");
@@ -1011,11 +1300,21 @@ avatar.appendChild(img);
   button.type = "button";
   button.addEventListener("click", () => openAdvocateProfile(a));
 
+  /* NEW CONSULTATION BUTTON */
+  const consultButton = addText(
+    card, "button", "consult-btn",
+    "Book Consultation – ₹99"
+  );
+
+  consultButton.type = "button";
+  consultButton.addEventListener("click", () => {
+    openConsultationBooking(a);
+  });
+
   return card;
 }
 
 /*
-  IMPORTANT:
   This page reads only the publicAdvocates collection.
   Only documents with status exactly equal to "Approved"
   are displayed. Private application records are not read.
@@ -1029,11 +1328,11 @@ async function getApprovedAdvocates() {
   const snapshot = await getDocs(q);
 
   return snapshot.docs
-    .map(doc => ({ id: doc.id, ...doc.data() }))
+    .map(doc => ({ ...doc.data(), id: doc.id }))
     .filter(a => getName(a) !== "Advocate");
 }
 
-/* Featured profiles */
+/* FEATURED PROFILES */
 async function loadFeaturedAdvocates() {
   featuredSlider.replaceChildren();
 
@@ -1070,7 +1369,7 @@ async function loadFeaturedAdvocates() {
   }
 }
 
-/* Search by state, district and optional legal sector */
+/* SEARCH BY STATE, DISTRICT AND OPTIONAL LEGAL SECTOR */
 $("searchForm").addEventListener("submit", async event => {
   event.preventDefault();
 
@@ -1149,7 +1448,7 @@ $("searchForm").addEventListener("submit", async event => {
   }
 });
 
-/* Reset search filters */
+/* RESET SEARCH FILTERS */
 $("resetButton").addEventListener("click", () => {
   $("searchForm").reset();
 
@@ -1167,7 +1466,7 @@ $("resetButton").addEventListener("click", () => {
   clearStatus();
 });
 
-/* Featured slider controls */
+/* FEATURED SLIDER CONTROLS */
 $("featuredPrev").addEventListener("click", () => {
   featuredSlider.scrollBy({
     left: -featuredSlider.clientWidth * 0.8,
@@ -1182,8 +1481,17 @@ $("featuredNext").addEventListener("click", () => {
   });
 });
 
-/* Start loading */
+/* CLOSE BOTH POPUPS WITH ESCAPE */
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    closeProfile();
+    closeConsultationBooking();
+  }
+});
+
+/* START PAGE */
 loadFeaturedAdvocates();
+verifyConsultationPayment();
 </script>
 
 </body>
