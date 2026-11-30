@@ -136,6 +136,54 @@ h1{
 .primary{background:var(--navy);color:white}
 .secondary{background:#edf2f9;color:var(--navy)}
 .button:disabled{opacity:.6;cursor:wait}
+
+/* COMMON CONSULTATION CARD */
+.common-consult-card{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:20px;
+  margin-top:22px;
+  box-shadow:0 6px 20px #102e6008;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+}
+.common-consult-info h3{
+  margin:0 0 5px;
+  color:var(--navy);
+  font-size:19px;
+}
+.common-consult-info p{
+  margin:0;
+  color:var(--muted);
+  font-size:13px;
+}
+.common-consult-action{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.common-consult-fee{
+  color:var(--navy);
+  font-weight:bold;
+  font-size:20px;
+  white-space:nowrap;
+}
+.common-consult-btn{
+  border:0;
+  border-radius:8px;
+  background:var(--blue);
+  color:white;
+  padding:12px 18px;
+  font-weight:bold;
+  font-size:13px;
+  white-space:nowrap;
+}
+.common-consult-btn:hover{background:#104da9}
+.common-consult-btn:disabled{opacity:.6;cursor:wait}
+
 .results-header,.featured-heading{
   display:flex;
   justify-content:space-between;
@@ -252,22 +300,6 @@ h1{
   font-size:12px;
   font-weight:bold;
 }
-
-/* CONSULTATION BUTTON */
-.consult-btn{
-  display:block;
-  width:100%;
-  margin-top:10px;
-  padding:12px;
-  border:1px solid var(--blue);
-  border-radius:9px;
-  background:var(--blue);
-  color:white;
-  font-size:13px;
-  font-weight:bold;
-}
-.consult-btn:hover{background:#104da9}
-.consult-btn:disabled{opacity:.6;cursor:wait}
 
 .empty-state,.status-message{
   padding:24px;
@@ -456,6 +488,16 @@ h1{
   .hero{padding:35px 0}
   .modal{padding:18px;max-height:88vh}
 }
+@media(max-width:600px){
+  .common-consult-card{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+  .common-consult-action{
+    width:100%;
+    justify-content:space-between;
+  }
+}
 </style>
 </head>
 
@@ -570,6 +612,23 @@ h1{
         </div>
       </form>
 
+      <!-- COMMON CONSULTATION CARD -->
+      <div class="common-consult-card">
+        <div class="common-consult-info">
+          <h3>Book Consultation</h3>
+          <p>Speak with an advocate over a phone call.</p>
+        </div>
+
+        <div class="common-consult-action">
+          <div class="common-consult-fee">₹99</div>
+          <button class="common-consult-btn"
+                  id="commonConsultButton"
+                  type="button">
+            Book Now →
+          </button>
+        </div>
+      </div>
+
       <div class="results-header">
         <h2>Advocates in Your Area</h2>
         <span class="result-count" id="resultCount">Not searched yet</span>
@@ -635,27 +694,27 @@ h1{
   </div>
 </div>
 
-<!-- ADVOCATE CONSULTATION POPUP -->
+<!-- COMMON CONSULTATION POPUP -->
 <div class="modal-backdrop" id="bookingBackdrop"
      role="dialog" aria-modal="true"
      aria-labelledby="bookingTitle">
   <div class="modal booking-modal">
     <div class="modal-head">
       <div>
-        <div class="detail-label">BOOK CONSULTATION</div>
-        <h2 id="bookingTitle">Consult an Advocate</h2>
+        <div class="detail-label">CONSULTATION BOOKING</div>
+        <h2 id="bookingTitle">Book Consultation</h2>
       </div>
       <button class="modal-close" id="bookingClose"
               type="button" aria-label="Close">×</button>
     </div>
 
-    <p class="booking-description" id="bookingAdvocateName">
-      Selected Advocate
+    <p class="booking-description">
+      Our team will coordinate an advocate for your consultation.
     </p>
 
     <form id="consultationForm">
       <div class="booking-field">
-        <label for="customerName">Your Name (Optional)</label>
+        <label for="customerName">Full Name (Optional)</label>
         <input id="customerName" type="text"
                maxlength="80" placeholder="Enter your name">
       </div>
@@ -669,7 +728,11 @@ h1{
                autocomplete="tel" required>
       </div>
 
-      <div class="booking-price">Consultation Fee: ₹99</div>
+      <div class="booking-description">
+        Consultation Mode: <strong>Phone Call Only</strong>
+      </div>
+
+      <div class="booking-price">Platform Fee: ₹99</div>
 
       <button class="booking-submit" id="consultPayButton"
               type="submit">
@@ -1031,26 +1094,14 @@ profileBackdrop.addEventListener("click", event => {
 });
 
 /* ==================================
-   ADVOCATE CONSULTATION BOOKING
+   COMMON CONSULTATION BOOKING
 ================================== */
-
-let selectedAdvocate = null;
 
 const bookingBackdrop = $("bookingBackdrop");
 const consultationForm = $("consultationForm");
 const consultPayButton = $("consultPayButton");
 
-function openConsultationBooking(advocate) {
-  if (!advocate || !advocate.id) {
-    alert("Advocate details are unavailable. Please refresh the page.");
-    return;
-  }
-
-  selectedAdvocate = advocate;
-
-  $("bookingAdvocateName").textContent =
-    "Selected Advocate: " + getName(advocate);
-
+function openConsultationBooking() {
   $("customerName").value = "";
   $("customerMobile").value = "";
 
@@ -1063,8 +1114,12 @@ function openConsultationBooking(advocate) {
 
 function closeConsultationBooking() {
   bookingBackdrop.classList.remove("open");
-  selectedAdvocate = null;
 }
+
+$("commonConsultButton").addEventListener(
+  "click",
+  openConsultationBooking
+);
 
 $("bookingClose").addEventListener(
   "click",
@@ -1085,11 +1140,6 @@ bookingBackdrop.addEventListener("click", event => {
 /* CREATE A FRESH ₹99 PAYMENT LINK */
 consultationForm.addEventListener("submit", async event => {
   event.preventDefault();
-
-  if (!selectedAdvocate || !selectedAdvocate.id) {
-    alert("Please select an advocate first.");
-    return;
-  }
 
   const name = $("customerName").value.trim();
   const mobile = $("customerMobile").value.trim();
@@ -1114,8 +1164,11 @@ consultationForm.addEventListener("submit", async event => {
           purpose: "consultation",
           name: name || "Consultation Customer",
           mobile: mobile,
-          advocateId: selectedAdvocate.id,
-          advocateName: getName(selectedAdvocate),
+
+          /* TEAM WILL ASSIGN THE ADVOCATE */
+          advocateId: "team-assigned",
+          advocateName: "SK KGN TEAM",
+
           returnTo: "advocates"
         })
       }
@@ -1300,16 +1353,7 @@ function createAdvocateCard(a) {
   button.type = "button";
   button.addEventListener("click", () => openAdvocateProfile(a));
 
-  /* NEW CONSULTATION BUTTON */
-  const consultButton = addText(
-    card, "button", "consult-btn",
-    "Book Consultation – ₹99"
-  );
-
-  consultButton.type = "button";
-  consultButton.addEventListener("click", () => {
-    openConsultationBooking(a);
-  });
+  /* No individual consultation button */
 
   return card;
 }
