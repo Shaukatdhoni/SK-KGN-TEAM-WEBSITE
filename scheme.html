@@ -3,1418 +3,618 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#07152f">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Government Schemes in India | SK KGN TEAM</title>
-<meta name="description" content="Explore Government schemes in India, benefits, eligibility and official application links.">
-<link rel="canonical" href="https://skkgnteam.in/scheme.html">
-<link rel="icon" href="/favicon.png">
+<meta name="description" content="Explore government schemes in India, check basic eligibility and find official application links with assistance from SK KGN TEAM.">
+<meta name="theme-color" content="#102b50">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root{
---navy:#07152f;
---blue:#164a9c;
---blue2:#2563eb;
---ink:#142033;
---muted:#68758a;
---line:#e6ebf2;
---bg:#f5f7fb;
---white:#fff;
+ --navy:#102b50;
+ --blue:#2563eb;
+ --light:#eff5ff;
+ --ink:#17243a;
+ --muted:#68778c;
+ --line:#e7edf5;
+ --white:#fff;
 }
-
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
-font-family:"DM Sans",Arial,sans-serif;
-background:var(--bg);
-color:var(--ink);
-line-height:1.55;
+ font-family:'DM Sans',sans-serif;
+ background:#f7f9fc;
+ color:var(--ink);
 }
 a{text-decoration:none;color:inherit}
 button,input,select{font:inherit}
 button{cursor:pointer}
-.wrap{width:min(1160px,92%);margin:auto}
+.container{width:min(1160px,92%);margin:auto}
 
-.topline{
-height:3px;
-background:linear-gradient(90deg,#164a9c,#4b8df0,#164a9c);
-background-size:200% 100%;
-animation:flow 5s linear infinite;
-}
-
+/* HEADER */
 header{
-height:72px;
-background:rgba(255,255,255,.96);
-backdrop-filter:blur(16px);
-border-bottom:1px solid var(--line);
-position:sticky;
-top:0;
-z-index:50;
+ height:72px;background:#fff;border-bottom:1px solid var(--line);
+ display:flex;align-items:center;position:sticky;top:0;z-index:50;
 }
-
-.nav{
-height:100%;
-display:flex;
-align-items:center;
-justify-content:space-between;
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:11px}
+.brand img{width:43px;height:43px;object-fit:contain;border-radius:50%}
+.brand-name{font-family:Manrope,sans-serif;font-weight:800;font-size:17px;color:#101b2c}
+.brand-name span{color:var(--blue)}
+.nav-links{display:flex;align-items:center;gap:25px;font-size:13px;font-weight:700;color:#536176}
+.nav-links a:hover{color:var(--blue)}
+.nav-btn{
+ background:var(--navy);color:#fff;padding:11px 17px;border-radius:7px;
+ font-size:13px;font-weight:700;
 }
+.menu-btn{display:none;border:0;background:none;font-size:25px;color:var(--navy)}
 
-.brand{
-display:flex;
-align-items:center;
-gap:10px;
-}
-
-.brand img{
-width:43px;
-height:43px;
-object-fit:contain;
-border-radius:50%;
-}
-
-.brandname{
-font:800 20px Manrope,sans-serif;
-letter-spacing:-.7px;
-color:#111827;
-}
-
-.brandname span{color:var(--blue)}
-
-.navlinks{
-display:flex;
-align-items:center;
-gap:25px;
-font-size:13px;
-font-weight:700;
-color:#536176;
-}
-
-.navlinks a:hover{color:var(--blue2)}
-
-.navcta{
-padding:10px 16px;
-border-radius:9px;
-background:var(--navy);
-color:white!important;
-}
-
+/* HERO */
 .hero{
-background:
-radial-gradient(circle at 82% 22%,rgba(74,137,226,.24),transparent 27%),
-linear-gradient(120deg,#07152f,#0b2856 62%,#123e78);
-color:white;
-padding:68px 0 76px;
-position:relative;
-overflow:hidden;
+ background:linear-gradient(115deg,#0c2342 0%,#123b70 65%,#1d4e91 100%);
+ color:#fff;padding:65px 0 58px;position:relative;overflow:hidden;
 }
-
-.hero-inner{
-position:relative;
-z-index:1;
-max-width:770px;
+.hero:after{
+ content:"";position:absolute;width:430px;height:430px;border:1px solid #ffffff16;
+ border-radius:50%;right:-90px;top:-190px;
+ box-shadow:0 0 0 55px #ffffff08,0 0 0 110px #ffffff05;
 }
-
+.hero-content{position:relative;z-index:1;max-width:720px}
 .eyebrow{
-font-size:11px;
-letter-spacing:2.2px;
-text-transform:uppercase;
-color:#9fc5ff;
-font-weight:800;
+ font-size:11px;letter-spacing:2px;font-weight:800;color:#a9c9ff;
+ text-transform:uppercase;margin-bottom:16px;
+}
+.hero h1{
+ font-family:Manrope,sans-serif;font-size:clamp(30px,5vw,48px);
+ line-height:1.15;letter-spacing:-1.4px;margin-bottom:15px;
+}
+.hero h1 span{color:#8bb9ff}
+.hero p{color:#d2def0;font-size:15px;line-height:1.7;max-width:590px}
+.hero-actions{display:flex;gap:12px;margin-top:27px;flex-wrap:wrap}
+.primary-btn,.outline-btn{
+ display:inline-flex;align-items:center;justify-content:center;
+ padding:13px 20px;border-radius:7px;font-size:13px;font-weight:800;
+ transition:.2s;
+}
+.primary-btn{background:#fff;color:var(--navy)}
+.outline-btn{border:1px solid #ffffff65;color:#fff}
+.primary-btn:hover,.outline-btn:hover{transform:translateY(-2px)}
+.hero-meta{display:flex;gap:22px;margin-top:30px;flex-wrap:wrap}
+.hero-meta span{font-size:12px;color:#d5e3f7}
+.hero-meta b{color:#fff}
+
+/* SEARCH */
+.search-section{margin-top:-24px;position:relative;z-index:3}
+.search-box{
+ background:#fff;padding:15px;border:1px solid var(--line);
+ border-radius:12px;box-shadow:0 12px 35px #172b4710;
+ display:flex;gap:12px;align-items:center;
+}
+.search-box input{
+ border:0;outline:0;flex:1;min-width:0;padding:10px;
+ font-size:14px;color:var(--ink);
+}
+.search-icon{font-size:19px;padding-left:8px;color:var(--muted)}
+.search-box button{
+ background:var(--blue);color:#fff;border:0;padding:13px 23px;
+ border-radius:7px;font-weight:700;font-size:13px;
 }
 
-h1{
-font:800 clamp(34px,5vw,56px)/1.12 Manrope,sans-serif;
-letter-spacing:-2px;
-margin:18px 0 15px;
+/* MAIN */
+.section{padding:48px 0}
+.section-head{
+ display:flex;justify-content:space-between;align-items:end;
+ gap:15px;margin-bottom:22px;flex-wrap:wrap;
 }
-
-.hero p{
-max-width:610px;
-color:#c7d6eb;
-font-size:15px;
-line-height:1.8;
+.section-head h2{
+ font-family:Manrope,sans-serif;font-size:25px;letter-spacing:-.6px;
+ color:var(--navy);
 }
-
-.hero-search{
-display:flex;
-gap:9px;
-background:white;
-padding:7px;
-border-radius:12px;
-max-width:650px;
-margin-top:28px;
-box-shadow:0 18px 45px rgba(0,0,0,.18);
+.section-head p{font-size:13px;color:var(--muted);margin-top:5px}
+.count{font-size:12px;color:var(--muted)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:23px}
+.filter{
+ border:1px solid #dce5f0;background:#fff;color:#526176;
+ padding:9px 15px;border-radius:30px;font-size:12px;font-weight:700;
+ transition:.2s;
 }
-
-.hero-search input{
-flex:1;
-min-width:0;
-border:0;
-outline:0;
-padding:11px 13px;
-color:var(--ink);
-font-size:14px;
+.filter.active,.filter:hover{
+ background:var(--navy);color:#fff;border-color:var(--navy);
 }
-
-.hero-search button{
-border:0;
-background:var(--blue2);
-color:white;
-font-weight:800;
-padding:0 22px;
-border-radius:8px;
+.scheme-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:17px;
 }
-
-.hero-note{
-font-size:11px;
-color:#9fb4d1;
-margin-top:12px;
+.scheme-card{
+ background:#fff;border:1px solid var(--line);border-radius:11px;
+ padding:20px;transition:.22s;display:flex;flex-direction:column;
+ min-height:210px;
 }
-
-.quickstats{
-display:flex;
-gap:34px;
-margin-top:34px;
+.scheme-card:hover{
+ transform:translateY(-3px);border-color:#b8cdf0;
+ box-shadow:0 12px 28px #142d4b0c;
 }
-
-.stat strong{
-display:block;
-font:800 22px Manrope;
+.card-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.category{
+ font-size:10px;text-transform:uppercase;letter-spacing:.7px;
+ font-weight:800;color:#3569b5;background:#edf4ff;
+ padding:6px 9px;border-radius:4px;
 }
-
-.stat span{
-font-size:11px;
-color:#b8c9e0;
+.scheme-card h3{
+ font-family:Manrope,sans-serif;font-size:16px;line-height:1.4;
+ margin:15px 0 8px;color:#172a45;
 }
-
-main{padding:34px 0 70px}
-
-.truststrip{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:18px;
-background:#fff;
-border:1px solid var(--line);
-padding:16px 20px;
-border-radius:12px;
-margin-top:-55px;
-position:relative;
-z-index:3;
-box-shadow:0 16px 45px rgba(7,21,47,.08);
+.scheme-card p{font-size:12px;line-height:1.6;color:var(--muted)}
+.card-bottom{
+ margin-top:auto;padding-top:17px;display:flex;align-items:center;
+ justify-content:space-between;gap:10px;
 }
-
-.trustitem{
-display:flex;
-align-items:center;
-gap:10px;
-font-size:12px;
-font-weight:700;
-color:#3b4b61;
+.eligibility{font-size:11px;color:#748196}
+.details-btn{
+ border:0;background:none;color:var(--blue);font-weight:800;
+ font-size:12px;white-space:nowrap;
 }
-
-.trusticon{
-width:32px;
-height:32px;
-border-radius:9px;
-background:#edf4ff;
-color:var(--blue);
-display:grid;
-place-items:center;
-}
-
-.sectionhead{
-display:flex;
-align-items:end;
-justify-content:space-between;
-gap:15px;
-margin:48px 0 18px;
-}
-
-.kicker{
-font-size:10px;
-text-transform:uppercase;
-letter-spacing:1.8px;
-color:var(--blue2);
-font-weight:800;
-}
-
-.sectionhead h2{
-font:800 25px Manrope;
-letter-spacing:-.8px;
-margin-top:4px;
-}
-
-.sectionhead p{
-font-size:12px;
-color:var(--muted);
-margin-top:4px;
-}
-
-.categoryrow{
-display:flex;
-gap:8px;
-overflow:auto;
-padding:2px 0 9px;
-scrollbar-width:none;
-}
-
-.cat{
-white-space:nowrap;
-border:1px solid var(--line);
-background:white;
-border-radius:30px;
-padding:9px 15px;
-font-size:12px;
-font-weight:700;
-color:#536176;
-transition:.2s;
-}
-
-.cat.active,.cat:hover{
-background:var(--navy);
-color:white;
-border-color:var(--navy);
-}
-
-.toolbar{
-display:grid;
-grid-template-columns:1fr 190px 170px;
-gap:10px;
-margin:18px 0;
-}
-
-.field{
-height:44px;
-border:1px solid var(--line);
-background:white;
-border-radius:9px;
-padding:0 13px;
-color:var(--ink);
-outline:none;
-width:100%;
-font-size:12px;
-}
-
-.field:focus{
-border-color:#6b9ce8;
-box-shadow:0 0 0 3px rgba(37,99,235,.09);
-}
-
-.grid{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:14px;
-}
-
-.scheme{
-background:white;
-border:1px solid var(--line);
-border-radius:13px;
-padding:18px;
-transition:.25s;
-display:flex;
-flex-direction:column;
-min-height:225px;
-}
-
-.scheme:hover{
-transform:translateY(-4px);
-box-shadow:0 16px 35px rgba(7,21,47,.09);
-border-color:#cbdaf0;
-}
-
-.cardtop{
-display:flex;
-justify-content:space-between;
-align-items:center;
-}
-
-.symbol{
-width:39px;
-height:39px;
-border-radius:11px;
-background:#edf4ff;
-display:grid;
-place-items:center;
-font-size:19px;
-}
-
-.tag{
-font-size:9px;
-font-weight:800;
-color:#2861a8;
-background:#edf4ff;
-padding:5px 8px;
-border-radius:20px;
-}
-
-.scheme h3{
-font:800 15px Manrope;
-line-height:1.4;
-margin:14px 0 6px;
-}
-
-.desc{
-font-size:11px;
-color:var(--muted);
-line-height:1.65;
-}
-
-.meta{
-display:flex;
-gap:7px;
-flex-wrap:wrap;
-margin-top:12px;
-}
-
-.meta span{
-font-size:9px;
-color:#536176;
-background:#f4f6f9;
-padding:5px 7px;
-border-radius:5px;
-}
-
-.cardactions{
-display:flex;
-align-items:center;
-gap:14px;
-margin-top:auto;
-padding-top:17px;
-}
-
-.details{
-border:0;
-background:transparent;
-color:var(--blue);
-font-size:11px;
-font-weight:800;
-}
-
-.official{
-font-size:11px;
-font-weight:800;
-color:#27364d;
-}
-
+.details-btn:hover{text-decoration:underline}
 .empty{
-grid-column:1/-1;
-background:white;
-border:1px dashed #cbd5e1;
-padding:38px;
-text-align:center;
-border-radius:12px;
-color:var(--muted);
-font-size:13px;
+ grid-column:1/-1;background:#fff;border:1px solid var(--line);
+ padding:35px;text-align:center;border-radius:10px;color:var(--muted);
 }
 
-.morebar{
-display:flex;
-align-items:center;
-justify-content:space-between;
-margin-top:18px;
-padding:16px 18px;
-border-radius:11px;
-background:#edf3fb;
-font-size:12px;
-color:#43536a;
-}
-
-.morebar a{
-font-weight:800;
-color:var(--blue);
-}
-
+/* ELIGIBILITY */
+.eligibility-section{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .checker{
-margin-top:54px;
-background:#fff;
-border:1px solid var(--line);
-border-radius:16px;
-overflow:hidden;
-box-shadow:0 16px 45px rgba(7,21,47,.08);
+ display:grid;grid-template-columns:.8fr 1.2fr;gap:35px;align-items:center;
+}
+.checker-intro h2{
+ font-family:Manrope,sans-serif;font-size:27px;color:var(--navy);
+ margin-bottom:12px;
+}
+.checker-intro p{font-size:13px;line-height:1.8;color:var(--muted)}
+.checker-form{
+ background:#f8faff;border:1px solid var(--line);
+ border-radius:12px;padding:23px;
+}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.field label{display:block;font-size:11px;font-weight:800;color:#526176;margin-bottom:7px}
+.field input,.field select{
+ width:100%;padding:12px;border:1px solid #dce4ef;border-radius:7px;
+ background:#fff;outline:none;color:var(--ink);font-size:13px;
+}
+.field input:focus,.field select:focus{border-color:var(--blue)}
+.check-btn{
+ margin-top:17px;width:100%;padding:13px;border:0;border-radius:7px;
+ color:#fff;background:var(--blue);font-weight:800;font-size:13px;
+}
+.result-box{
+ margin-top:16px;padding:14px;border-radius:8px;
+ background:#edf4ff;color:#24456f;font-size:12px;line-height:1.7;
+ display:none;
 }
 
-.checkerhead{
-padding:25px 28px;
-background:linear-gradient(110deg,#0a1c3b,#123e78);
-color:white;
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:15px;
+/* HELP */
+.help-section{padding:44px 0}
+.help-card{
+ background:linear-gradient(110deg,#102b50,#17477f);
+ color:#fff;border-radius:13px;padding:29px 32px;
+ display:flex;align-items:center;justify-content:space-between;gap:25px;
 }
-
-.checkerhead h2{
-font:800 22px Manrope;
+.help-card h2{font-family:Manrope,sans-serif;font-size:23px;margin-bottom:7px}
+.help-card p{font-size:13px;color:#d3e1f4;line-height:1.6;max-width:580px}
+.help-actions{display:flex;gap:10px;flex-wrap:wrap}
+.help-actions a{
+ padding:12px 17px;border-radius:7px;background:#fff;color:var(--navy);
+ font-size:12px;font-weight:800;white-space:nowrap;
 }
+.help-actions a.secondary{background:transparent;border:1px solid #ffffff65;color:#fff}
 
-.checkerhead p{
-font-size:11px;
-color:#c1d2e8;
-margin-top:5px;
-}
+/* FOOTER */
+footer{background:#0b1d34;color:#d6e0ee;padding:32px 0 20px}
+.footer-top{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.footer-brand{font-family:Manrope,sans-serif;font-size:17px;font-weight:800;color:#fff}
+.footer-brand span{color:#78aaff}
+.footer-note{font-size:11px;color:#aebdd0;margin-top:8px;line-height:1.7;max-width:490px}
+.footer-links{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:#d4deec}
+.footer-links a:hover{color:#8bb9ff}
+.copyright{border-top:1px solid #ffffff1c;margin-top:23px;padding-top:17px;font-size:10px;color:#91a4bd}
 
-.checkerbody{padding:25px 28px}
-
-.formgrid{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:15px;
-}
-
-.formgroup label{
-display:block;
-font-size:11px;
-font-weight:800;
-color:#42516a;
-margin-bottom:7px;
-}
-
-.formgroup select{
-height:43px;
-width:100%;
-border:1px solid var(--line);
-border-radius:8px;
-padding:0 10px;
-background:#fff;
-color:var(--ink);
-font-size:12px;
-outline:none;
-}
-
-.checkbtn{
-margin-top:19px;
-border:0;
-border-radius:8px;
-background:var(--blue2);
-color:white;
-padding:12px 19px;
-font-size:12px;
-font-weight:800;
-}
-
-.checkresult{
-display:none;
-margin-top:20px;
-border-top:1px solid var(--line);
-padding-top:18px;
-}
-
-.checkresult.show{display:block;animation:rise .35s ease}
-
-.matchlist{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:9px;
-}
-
-.match{
-border:1px solid var(--line);
-border-radius:9px;
-padding:12px;
-font-size:11px;
-}
-
-.match strong{
-display:block;
-font-size:12px;
-margin-bottom:4px;
-}
-
-.match small{color:var(--muted)}
-
-.states{
-display:grid;
-grid-template-columns:repeat(4,1fr);
-gap:10px;
-}
-
-.statebox{
-background:white;
-border:1px solid var(--line);
-border-radius:10px;
-padding:13px 14px;
-display:flex;
-justify-content:space-between;
-align-items:center;
-font-size:11px;
-font-weight:800;
-transition:.2s;
-}
-
-.statebox:hover{
-border-color:#9db9e5;
-color:var(--blue);
-transform:translateY(-2px);
-}
-
-.notice{
-margin-top:34px;
-padding:16px 18px;
-border-left:3px solid #e0a33a;
-background:#fff9ec;
-color:#65512c;
-border-radius:0 9px 9px 0;
-font-size:11px;
-line-height:1.7;
-}
-
-footer{
-background:#061329;
-color:#b8c6d9;
-padding:30px 0;
-}
-
-.foot{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:20px;
-}
-
-.footbrand{
-font:800 17px Manrope;
-color:white;
-}
-
-.footbrand span{color:#6ea5f5}
-
-.foot p{
-font-size:10px;
-margin-top:5px;
-}
-
-.footlinks{
-display:flex;
-gap:18px;
-font-size:11px;
-}
-
-.modalback{
-position:fixed;
-inset:0;
-background:rgba(4,13,29,.62);
-z-index:100;
-display:none;
-align-items:center;
-justify-content:center;
-padding:18px;
-}
-
-.modalback.open{display:flex}
-
+/* MODAL */
 .modal{
-width:min(560px,100%);
-max-height:85vh;
-overflow:auto;
-background:white;
-border-radius:15px;
-padding:24px;
-box-shadow:0 25px 80px rgba(0,0,0,.28);
-animation:rise .25s ease;
+ display:none;position:fixed;inset:0;background:#08182dcc;
+ z-index:100;align-items:center;justify-content:center;padding:18px;
 }
-
-.modalhead{
-display:flex;
-justify-content:space-between;
-gap:15px;
-align-items:start;
+.modal.show{display:flex}
+.modal-content{
+ background:#fff;border-radius:12px;width:min(500px,100%);
+ padding:25px;max-height:85vh;overflow:auto;animation:rise .2s ease;
 }
-
-.modal h3{
-font:800 21px Manrope;
-}
-
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.modal-head{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.modal-head h2{font-family:Manrope,sans-serif;font-size:20px;color:var(--navy)}
 .close{
-border:0;
-background:#f1f4f8;
-width:32px;
-height:32px;
-border-radius:8px;
-font-size:19px;
+ border:0;background:#eef2f7;width:31px;height:31px;border-radius:50%;
+ font-size:18px;color:#34445b;
+}
+.modal-category{margin:17px 0 10px}
+.modal-content p{font-size:13px;line-height:1.8;color:#5d6b80}
+.modal-content h4{font-size:12px;margin:17px 0 7px;color:var(--navy)}
+.modal-link{
+ display:inline-block;margin-top:20px;background:var(--blue);color:#fff;
+ padding:12px 17px;border-radius:7px;font-size:12px;font-weight:800;
 }
 
-.modal p{
-font-size:12px;
-color:var(--muted);
-margin:10px 0 15px;
-}
-
-.modal h4{
-font-size:12px;
-margin:15px 0 5px;
-}
-
-.modal ul{
-padding-left:18px;
-color:#46546a;
-font-size:12px;
-line-height:1.8;
-}
-
-.modalcta{
-display:inline-block;
-background:var(--blue2);
-color:white;
-padding:11px 16px;
-border-radius:8px;
-font-size:12px;
-font-weight:800;
-margin-top:18px;
-}
-
-@keyframes rise{
-from{opacity:0;transform:translateY(12px)}
-to{opacity:1;transform:none}
-}
-
-@keyframes flow{
-to{background-position:200% 0}
-}
-
+/* MOBILE */
 @media(max-width:850px){
-.grid{grid-template-columns:repeat(2,1fr)}
-.states{grid-template-columns:repeat(3,1fr)}
-.navlinks{gap:14px}
-.formgrid{grid-template-columns:repeat(2,1fr)}
+ .scheme-grid{grid-template-columns:repeat(2,1fr)}
+ .checker{grid-template-columns:1fr;gap:22px}
 }
-
 @media(max-width:600px){
-header{height:62px}
-.brand img{width:37px;height:37px}
-.brandname{font-size:18px}
-.navlinks a:not(.navcta){display:none}
-.navcta{padding:9px 12px;font-size:11px}
-.hero{padding:52px 0 70px}
-h1{letter-spacing:-1.3px}
-.hero p{font-size:13px}
-.hero-search{gap:4px}
-.hero-search button{padding:0 13px;font-size:11px}
-.quickstats{gap:20px}
-.stat strong{font-size:19px}
-.truststrip{display:grid;grid-template-columns:1fr 1fr;gap:13px;padding:14px}
-.trustitem{font-size:10px}
-.sectionhead{margin-top:38px}
-.sectionhead h2{font-size:21px}
-.toolbar{grid-template-columns:1fr 1fr}
-.toolbar input{grid-column:1/-1}
-.grid{grid-template-columns:1fr}
-.scheme{min-height:195px}
-.states{grid-template-columns:repeat(2,1fr)}
-.checkerhead{padding:20px}
-.checkerhead h2{font-size:19px}
-.checkerbody{padding:19px}
-.formgrid{grid-template-columns:1fr 1fr;gap:12px}
-.matchlist{grid-template-columns:1fr}
-.foot{align-items:flex-start;flex-direction:column}
-.footlinks{flex-wrap:wrap}
-.morebar{align-items:flex-start;flex-direction:column;gap:7px}
-}
-
-@media(prefers-reduced-motion:reduce){
-*,*:before,*:after{
-scroll-behavior:auto!important;
-animation-duration:.01ms!important;
-transition-duration:.01ms!important;
-}
+ header{height:64px}
+ .brand img{width:38px;height:38px}
+ .brand-name{font-size:15px}
+ .nav-links{
+  display:none;position:absolute;top:64px;left:0;right:0;
+  background:#fff;padding:18px 5%;border-bottom:1px solid var(--line);
+  flex-direction:column;align-items:flex-start;
+ }
+ .nav-links.open{display:flex}
+ .menu-btn{display:block}
+ .nav-btn{display:none}
+ .hero{padding:48px 0 44px}
+ .hero h1{font-size:34px}
+ .hero p{font-size:13px}
+ .hero-meta{gap:12px}
+ .search-box{padding:9px;gap:5px}
+ .search-box input{font-size:12px}
+ .search-box button{padding:12px;font-size:11px}
+ .section{padding:37px 0}
+ .section-head h2{font-size:22px}
+ .scheme-grid{grid-template-columns:1fr;gap:12px}
+ .scheme-card{min-height:190px}
+ .form-grid{grid-template-columns:1fr}
+ .checker-form{padding:17px}
+ .help-card{padding:23px;align-items:flex-start;flex-direction:column}
+ .help-card h2{font-size:21px}
+ .footer-top{flex-direction:column}
 }
 </style>
 </head>
 
 <body>
-<div class="topline"></div>
 
 <header>
-<div class="wrap nav">
-<a class="brand" href="index.html">
-<img src="/Logo.jpg" alt="SK KGN TEAM">
-<span class="brandname">SK <span>KGN TEAM</span></span>
-</a>
+ <div class="container nav">
+  <a class="brand" href="index.html">
+   <img src="Logo.jpg" alt="SK KGN TEAM">
+   <div class="brand-name">SK <span>KGN TEAM</span></div>
+  </a>
 
-<nav class="navlinks">
-<a href="index.html">Home</a>
-<a href="#directory">Schemes</a>
-<a href="#eligibility">Eligibility</a>
-<a href="#states">State schemes</a>
-<a class="navcta" href="https://www.myscheme.gov.in/" target="_blank" rel="noopener">Explore all schemes ↗</a>
-</nav>
-</div>
+  <nav class="nav-links" id="navLinks">
+   <a href="index.html">Home</a>
+   <a href="#schemes">Schemes</a>
+   <a href="#eligibility">Check Eligibility</a>
+   <a href="#help">Get Assistance</a>
+  </nav>
+
+  <a class="nav-btn" href="#schemes">Explore Schemes →</a>
+  <button class="menu-btn" onclick="toggleMenu()" aria-label="Open menu">☰</button>
+ </div>
 </header>
 
 <section class="hero">
-<div class="wrap">
-<div class="hero-inner">
-<div class="eyebrow">Government schemes • India</div>
+ <div class="container">
+  <div class="hero-content">
+   <div class="eyebrow">Government Scheme Directory</div>
+   <h1>Find the Right Scheme.<br><span>Know Your Benefits.</span></h1>
+   <p>Explore selected government schemes, understand basic eligibility and visit official portals for application.</p>
 
-<h1>Find the support<br>you may be eligible for.</h1>
+   <div class="hero-actions">
+    <a href="#schemes" class="primary-btn">Explore Schemes →</a>
+    <a href="#eligibility" class="outline-btn">Check Eligibility</a>
+   </div>
 
-<p>Explore public welfare programmes, understand the benefits and check the basic eligibility conditions before visiting the official application portal.</p>
-
-<div class="hero-search">
-<input id="heroSearch" type="search" placeholder="Search by scheme, benefit or keyword…" aria-label="Search schemes">
-<button id="searchBtn">Search ↗</button>
-</div>
-
-<div class="hero-note">Central schemes · State schemes · Benefits · Eligibility · Official links</div>
-
-<div class="quickstats">
-<div class="stat"><strong>28+</strong><span>Major programmes</span></div>
-<div class="stat"><strong>All India</strong><span>Central coverage</span></div>
-<div class="stat"><strong>Free</strong><span>Scheme discovery</span></div>
-</div>
-</div>
-</div>
+   <div class="hero-meta">
+    <span>✓ <b>Central Schemes</b></span>
+    <span>✓ <b>Eligibility Guide</b></span>
+    <span>✓ <b>Official Links</b></span>
+   </div>
+  </div>
+ </div>
 </section>
 
-<main class="wrap">
-
-<div class="truststrip">
-<div class="trustitem"><span class="trusticon">⌕</span>Search schemes by need</div>
-<div class="trustitem"><span class="trusticon">✓</span>Understand eligibility</div>
-<div class="trustitem"><span class="trusticon">↗</span>Visit official portals</div>
-<div class="trustitem"><span class="trusticon">▣</span>Central & state coverage</div>
+<div class="container search-section">
+ <div class="search-box">
+  <span class="search-icon">⌕</span>
+  <input id="searchInput" type="search" placeholder="Search schemes by name or benefit..." oninput="renderSchemes()">
+  <button onclick="renderSchemes()">Search</button>
+ </div>
 </div>
 
-<section id="directory">
-<div class="sectionhead">
-<div>
-<div class="kicker">Scheme directory</div>
-<h2>Explore popular schemes</h2>
-<p>Browse by category or search for a specific benefit.</p>
-</div>
-</div>
+<section class="section" id="schemes">
+ <div class="container">
+  <div class="section-head">
+   <div>
+    <h2>Explore Government Schemes</h2>
+    <p>Browse selected schemes by category.</p>
+   </div>
+   <span class="count" id="schemeCount">28 schemes</span>
+  </div>
 
-<div class="categoryrow" id="categories">
-<button class="cat active" data-cat="All">All schemes</button>
-<button class="cat" data-cat="Farmers">Farmers</button>
-<button class="cat" data-cat="Women">Women</button>
-<button class="cat" data-cat="Health">Health</button>
-<button class="cat" data-cat="Housing">Housing</button>
-<button class="cat" data-cat="Education">Education</button>
-<button class="cat" data-cat="Employment">Employment</button>
-<button class="cat" data-cat="Business">Business</button>
-<button class="cat" data-cat="Social security">Social security</button>
-<button class="cat" data-cat="Food">Food & essentials</button>
-</div>
+  <div class="filters" id="filters">
+   <button class="filter active" data-category="All">All Schemes</button>
+   <button class="filter" data-category="Agriculture">Agriculture</button>
+   <button class="filter" data-category="Finance">Finance</button>
+   <button class="filter" data-category="Health">Health</button>
+   <button class="filter" data-category="Education">Education</button>
+   <button class="filter" data-category="Women">Women</button>
+   <button class="filter" data-category="Housing">Housing</button>
+   <button class="filter" data-category="Food">Food</button>
+   <button class="filter" data-category="Employment">Employment</button>
+  </div>
 
-<div class="toolbar">
-<input class="field" id="searchInput" placeholder="Search schemes, benefits, keywords…">
-
-<select class="field" id="categoryFilter">
-<option value="All">All categories</option>
-<option>Farmers</option>
-<option>Women</option>
-<option>Health</option>
-<option>Housing</option>
-<option>Education</option>
-<option>Employment</option>
-<option>Business</option>
-<option>Social security</option>
-<option>Food</option>
-</select>
-
-<select class="field" id="typeFilter">
-<option value="All">All scheme types</option>
-<option value="Central">Central government</option>
-<option value="State">State government</option>
-</select>
-</div>
-
-<div class="grid" id="schemeGrid"></div>
-
-<div class="morebar">
-<span>Looking for a scheme not listed here?</span>
-<a href="https://www.myscheme.gov.in/" target="_blank" rel="noopener">Search the national scheme finder ↗</a>
-</div>
+  <div class="scheme-grid" id="schemeGrid"></div>
+ </div>
 </section>
 
-<section class="checker" id="eligibility">
-<div class="checkerhead">
-<div>
-<div class="eyebrow">Quick assessment</div>
-<h2>Check your basic eligibility</h2>
-<p>Answer a few questions to find schemes worth exploring.</p>
-</div>
-<div style="font-size:32px;opacity:.8">⌕</div>
-</div>
+<section class="section eligibility-section" id="eligibility">
+ <div class="container checker">
+  <div class="checker-intro">
+   <div class="eyebrow" style="color:#3971bd">Eligibility Guide</div>
+   <h2>Check schemes that may suit you.</h2>
+   <p>Enter a few basic details to see selected schemes that may be relevant. Final eligibility is decided by the concerned government department.</p>
+  </div>
 
-<div class="checkerbody">
-<div class="formgrid">
-
-<div class="formgroup">
-<label for="age">Your age group</label>
-<select id="age">
-<option value="">Select age</option>
-<option value="child">Below 18</option>
-<option value="young">18–25</option>
-<option value="adult">26–59</option>
-<option value="senior">60 or above</option>
-</select>
-</div>
-
-<div class="formgroup">
-<label for="gender">Gender (where relevant)</label>
-<select id="gender">
-<option value="">Prefer not to say</option>
-<option value="woman">Woman</option>
-<option value="man">Man</option>
-<option value="other">Other</option>
-</select>
-</div>
-
-<div class="formgroup">
-<label for="state">State / Union Territory</label>
-<select id="state">
-<option value="">Select state / UT</option>
-<option>Andhra Pradesh</option>
-<option>Arunachal Pradesh</option>
-<option>Assam</option>
-<option>Bihar</option>
-<option>Chhattisgarh</option>
-<option>Goa</option>
-<option>Gujarat</option>
-<option>Haryana</option>
-<option>Himachal Pradesh</option>
-<option>Jharkhand</option>
-<option>Karnataka</option>
-<option>Kerala</option>
-<option>Madhya Pradesh</option>
-<option>Maharashtra</option>
-<option>Manipur</option>
-<option>Meghalaya</option>
-<option>Mizoram</option>
-<option>Nagaland</option>
-<option>Odisha</option>
-<option>Punjab</option>
-<option>Rajasthan</option>
-<option>Sikkim</option>
-<option>Tamil Nadu</option>
-<option>Telangana</option>
-<option>Tripura</option>
-<option>Uttar Pradesh</option>
-<option>Uttarakhand</option>
-<option>West Bengal</option>
-<option>Andaman and Nicobar Islands</option>
-<option>Chandigarh</option>
-<option>Dadra and Nagar Haveli and Daman and Diu</option>
-<option>Delhi</option>
-<option>Jammu and Kashmir</option>
-<option>Ladakh</option>
-<option>Lakshadweep</option>
-<option>Puducherry</option>
-</select>
-</div>
-
-<div class="formgroup">
-<label for="occupation">Your current situation</label>
-<select id="occupation">
-<option value="">Choose one</option>
-<option value="farmer">Farmer / agricultural worker</option>
-<option value="student">Student</option>
-<option value="employed">Salaried / employed</option>
-<option value="self">Self-employed / business</option>
-<option value="unemployed">Unemployed / job seeker</option>
-<option value="homemaker">Homemaker</option>
-<option value="artisan">Traditional artisan / craft worker</option>
-<option value="other">Other</option>
-</select>
-</div>
-
-<div class="formgroup">
-<label for="income">Approx. annual family income</label>
-<select id="income">
-<option value="">Choose income range</option>
-<option value="low">Below ₹1 lakh</option>
-<option value="mid">₹1–2.5 lakh</option>
-<option value="upper">₹2.5–5 lakh</option>
-<option value="high">Above ₹5 lakh</option>
-<option value="na">Not sure / prefer not to say</option>
-</select>
-</div>
-
-<div class="formgroup">
-<label for="social">Any applicable category</label>
-<select id="social">
-<option value="">Prefer not to say</option>
-<option value="scst">SC / ST</option>
-<option value="obc">OBC</option>
-<option value="minority">Minority community</option>
-<option value="disability">Person with benchmark disability</option>
-<option value="none">None / not applicable</option>
-</select>
-</div>
-
-</div>
-
-<button class="checkbtn" id="checkBtn">Show relevant schemes →</button>
-
-<div class="checkresult" id="checkResult" aria-live="polite"></div>
-
-<p style="font-size:10px;color:#7b8798;margin-top:14px">
-This tool gives indicative matches only. It does not verify documents, land records, household databases, income certificates or current government rules. Final eligibility is decided by the concerned department.
-</p>
-</div>
+  <div class="checker-form">
+   <div class="form-grid">
+    <div class="field">
+     <label>Your Age</label>
+     <input type="number" id="age" min="1" max="120" placeholder="Enter age">
+    </div>
+    <div class="field">
+     <label>Gender</label>
+     <select id="gender">
+      <option value="">Prefer not to say</option>
+      <option value="woman">Woman</option>
+      <option value="man">Man</option>
+     </select>
+    </div>
+    <div class="field">
+     <label>Occupation</label>
+     <select id="occupation">
+      <option value="">Select occupation</option>
+      <option value="farmer">Farmer</option>
+      <option value="student">Student</option>
+      <option value="worker">Worker</option>
+      <option value="business">Business / Self-employed</option>
+      <option value="general">Other</option>
+     </select>
+    </div>
+    <div class="field">
+     <label>Annual Family Income</label>
+     <select id="income">
+      <option value="">Select income range</option>
+      <option value="low">Below ₹1 lakh</option>
+      <option value="middle">₹1–3 lakh</option>
+      <option value="high">Above ₹3 lakh</option>
+     </select>
+    </div>
+    <div class="field">
+     <label>State / UT</label>
+     <select id="state">
+      <option value="">Select State / UT</option>
+      <option>Andhra Pradesh</option><option>Arunachal Pradesh</option>
+      <option>Assam</option><option>Bihar</option><option>Chhattisgarh</option>
+      <option>Goa</option><option>Gujarat</option><option>Haryana</option>
+      <option>Himachal Pradesh</option><option>Jharkhand</option>
+      <option>Karnataka</option><option>Kerala</option><option>Madhya Pradesh</option>
+      <option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option>
+      <option>Mizoram</option><option>Nagaland</option><option>Odisha</option>
+      <option>Punjab</option><option>Rajasthan</option><option>Sikkim</option>
+      <option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option>
+      <option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option>
+      <option>Andaman and Nicobar Islands</option><option>Chandigarh</option>
+      <option>Dadra and Nagar Haveli and Daman and Diu</option>
+      <option>Delhi</option><option>Jammu and Kashmir</option>
+      <option>Ladakh</option><option>Lakshadweep</option><option>Puducherry</option>
+     </select>
+    </div>
+    <div class="field">
+     <label>Social Category</label>
+     <select id="social">
+      <option value="">Prefer not to say</option>
+      <option value="general">General</option>
+      <option value="obc">OBC</option>
+      <option value="sc">SC</option>
+      <option value="st">ST</option>
+     </select>
+    </div>
+   </div>
+   <button class="check-btn" onclick="checkEligibility()">Find Relevant Schemes →</button>
+   <div class="result-box" id="eligibilityResult"></div>
+  </div>
+ </div>
 </section>
 
-<section id="states">
-<div class="sectionhead">
-<div>
-<div class="kicker">Across the country</div>
-<h2>Explore state government schemes</h2>
-<p>Choose your state to find its official scheme resources.</p>
-</div>
-</div>
-<div class="states" id="stateLinks"></div>
+<section class="help-section" id="help">
+ <div class="container">
+  <div class="help-card">
+   <div>
+    <h2>Need Help with a Scheme?</h2>
+    <p>Need help understanding a scheme, checking its application process or finding the right official portal? Contact our team for assistance.</p>
+   </div>
+   <div class="help-actions">
+    <a href="https://wa.me/917007027158?text=Hello%20SK%20KGN%20TEAM%2C%20I%20need%20assistance%20regarding%20a%20government%20scheme." target="_blank" rel="noopener">Get Assistance →</a>
+    <a class="secondary" href="https://www.myscheme.gov.in/" target="_blank" rel="noopener">Apply / Official Portal</a>
+   </div>
+  </div>
+ </div>
 </section>
-
-<div class="notice">
-<strong>Important:</strong> SK KGN TEAM is an independent private citizen-services platform, not a government department or official government website. Scheme details, benefits, income limits, deadlines and application windows may change. Always confirm the latest conditions on the linked government portal before applying. We do not guarantee approval or benefit disbursal.
-</div>
-
-</main>
 
 <footer>
-<div class="wrap foot">
-<div>
-<div class="footbrand">SK <span>KGN TEAM</span></div>
-<p>Your Voice. Your Right. Our Assistance.</p>
-<p>Independent citizen information & assistance platform.</p>
-</div>
-<div class="footlinks">
-<a href="index.html">Home</a>
-<a href="about.html">About</a>
-<a href="privacy.html">Privacy</a>
-<a href="terms.html">Terms</a>
-<a href="https://www.myscheme.gov.in/" target="_blank" rel="noopener">myScheme ↗</a>
-</div>
-</div>
+ <div class="container">
+  <div class="footer-top">
+   <div>
+    <div class="footer-brand">SK <span>KGN TEAM</span></div>
+    <p class="footer-note">Your Voice. Your Right. Our Assistance.<br>
+    Independent private assistance platform. Not affiliated with any government department.</p>
+   </div>
+   <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="#schemes">Schemes</a>
+    <a href="#eligibility">Eligibility</a>
+    <a href="#help">Contact</a>
+    <a href="https://www.myscheme.gov.in/" target="_blank" rel="noopener">myScheme Portal</a>
+   </div>
+  </div>
+  <div class="copyright">© 2026 SK KGN TEAM. All rights reserved.</div>
+ </div>
 </footer>
 
-<div class="modalback" id="modalBack" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-<div class="modal">
-<div class="modalhead">
-<div>
-<div class="kicker">Scheme overview</div>
-<h3 id="modalTitle"></h3>
-</div>
-<button class="close" id="closeModal" aria-label="Close">×</button>
-</div>
-<p id="modalDesc"></p>
-<h4>Who may be eligible</h4>
-<ul id="modalEligibility"></ul>
-<h4>Key benefit</h4>
-<p id="modalBenefit"></p>
-<div id="modalExtra"></div>
-<a class="modalcta" id="modalLink" href="#" target="_blank" rel="noopener">Open official portal ↗</a>
-<p style="font-size:10px;margin-top:13px">Check the latest scheme guidelines and application status on the official portal.</p>
-</div>
+<div class="modal" id="schemeModal" onclick="outsideClose(event)">
+ <div class="modal-content">
+  <div class="modal-head">
+   <h2 id="modalTitle"></h2>
+   <button class="close" onclick="closeModal()" aria-label="Close">×</button>
+  </div>
+  <div class="modal-category" id="modalCategory"></div>
+  <p id="modalDescription"></p>
+  <h4>Who may benefit?</h4>
+  <p id="modalEligibility"></p>
+  <h4>Application</h4>
+  <p id="modalProcess"></p>
+  <a class="modal-link" id="modalLink" href="#" target="_blank" rel="noopener">Visit Official Website →</a>
+ </div>
 </div>
 
 <script>
 const schemes = [
-{
-id:1,name:"PM-KISAN Samman Nidhi",cat:"Farmers",icon:"🌾",type:"Central",
-desc:"Income support for eligible landholding farmer families through direct benefit transfer.",
-benefit:"₹6,000 per year in three instalments, subject to scheme rules.",
-elig:["Eligible landholding farmer families, subject to exclusions and land-record verification.","Aadhaar-linked and bank details and e-KYC requirements apply."],
-extra:"Institutional landholders and specified higher-income / office-holder categories are excluded under scheme rules.",
-url:"https://pmkisan.gov.in/",age:["adult","senior"],occ:["farmer"]
-},
-{
-id:2,name:"Pradhan Mantri Fasal Bima Yojana",cat:"Farmers",icon:"🌱",type:"Central",
-desc:"Crop insurance support against specified natural risks and crop losses.",
-benefit:"Insurance cover for notified crops and risks; premium and claim rules vary.",
-elig:["Farmers growing notified crops in notified areas during the notified season.","Tenant and sharecropper coverage depends on state notification and accepted documents."],
-extra:"Enrollment windows, crops and notified areas change by season.",
-url:"https://pmfby.gov.in/",occ:["farmer"]
-},
-{
-id:3,name:"Kisan Credit Card (KCC)",cat:"Farmers",icon:"💳",type:"Central",
-desc:"Institutional credit facility for eligible farmers and certain allied activities.",
-benefit:"Short-term credit for cultivation and eligible allied needs.",
-elig:["Farmers, joint borrowers, tenant farmers and sharecroppers may qualify under bank norms.","Dairy and fisheries activities may be covered under applicable guidelines."],
-extra:"Credit approval and limit are subject to bank assessment.",
-url:"https://www.myscheme.gov.in/"
-},
-{
-id:4,name:"PMAY – Urban 2.0",cat:"Housing",icon:"🏠",type:"Central",
-desc:"Housing assistance framework for eligible urban households.",
-benefit:"Assistance through applicable verticals for eligible urban families.",
-elig:["Eligible urban families meeting income and other scheme conditions.","Prescribed pucca-house ownership conditions apply."],
-extra:"Check the current vertical, income slab and city coverage.",
-url:"https://pmay-urban.gov.in/"
-},
-{
-id:5,name:"PMAY – Gramin",cat:"Housing",icon:"🏡",type:"Central",
-desc:"Rural housing assistance for eligible houseless households and households living in kutcha houses.",
-benefit:"Financial assistance for construction of a pucca house as per applicable norms.",
-elig:["Rural households identified and verified through the prescribed selection process.","Priority and exclusion criteria apply."],
-extra:"Check beneficiary lists through the official portal or local authorities.",
-url:"https://pmayg.nic.in/"
-},
-{
-id:6,name:"Ayushman Bharat – PM-JAY",cat:"Health",icon:"⚕️",type:"Central",
-desc:"Cashless hospitalisation cover for eligible families at empanelled hospitals.",
-benefit:"Health cover up to ₹5 lakh per eligible family per year for specified care.",
-elig:["Eligibility is based on government-defined beneficiary databases and applicable expansions.","Identity verification is required at the point of service."],
-extra:"Use the official beneficiary portal to check whether your family is included.",
-url:"https://pmjay.gov.in/"
-},
-{
-id:7,name:"Pradhan Mantri Ujjwala Yojana",cat:"Women",icon:"🔥",type:"Central",
-desc:"LPG connection support for eligible adult women from poor households.",
-benefit:"Deposit-free LPG connection support as per current provisions.",
-elig:["Adult woman from a poor household without an existing LPG connection in the household.","Required KYC and supporting documents apply."],
-extra:"Confirm current benefits with an authorised LPG distributor.",
-url:"https://www.pmuy.gov.in/",gender:["woman"]
-},
-{
-id:8,name:"Sukanya Samriddhi Yojana",cat:"Women",icon:"👧",type:"Central",
-desc:"Long-term small-savings account for the future of a girl child.",
-benefit:"Government-notified interest on deposits, subject to change.",
-elig:["Account can generally be opened for a girl child before she turns 10.","Deposit, account limits and withdrawal rules apply."],
-extra:"This is a savings scheme, not a direct cash grant.",
-url:"https://www.indiapost.gov.in/"
-},
-{
-id:9,name:"PM Matru Vandana Yojana",cat:"Women",icon:"🤱",type:"Central",
-desc:"Maternity benefit programme for eligible pregnant and lactating women.",
-benefit:"Cash incentive under notified conditions and current guidelines.",
-elig:["Eligible pregnant and lactating women who meet scheme conditions.","Specified exclusions and registration conditions apply."],
-extra:"Register through the designated portal or health facility.",
-url:"https://pmmvy.wcd.gov.in/",gender:["woman"]
-},
-{
-id:10,name:"National Scholarship Portal",cat:"Education",icon:"🎓",type:"Central",
-desc:"Single-window platform for multiple central and state scholarship programmes.",
-benefit:"Scholarship support varies by scheme, course, category and income.",
-elig:["Students enrolled in eligible institutions and courses.","Income, marks, category, domicile and renewal conditions differ."],
-extra:"Check the active academic-year scheme list and application dates.",
-url:"https://scholarships.gov.in/",age:["child","young","adult"],occ:["student"]
-},
-{
-id:11,name:"PM Vishwakarma",cat:"Business",icon:"🛠️",type:"Central",
-desc:"Support for traditional artisans and craftspeople working with hands and tools.",
-benefit:"Skill training, toolkit incentive, concessional credit and market support.",
-elig:["Traditional artisan / craftsperson in one of the notified trades.","Age 18 or above and other household restrictions apply."],
-extra:"Registration and verification follow the prescribed local process.",
-url:"https://pmvishwakarma.gov.in/",age:["young","adult","senior"],occ:["artisan","self"]
-},
-{
-id:12,name:"PMEGP",cat:"Business",icon:"🏭",type:"Central",
-desc:"Credit-linked subsidy programme to support new micro-enterprises.",
-benefit:"Margin-money subsidy varies by category and project location.",
-elig:["Individuals above 18 and eligible institutions may apply.","Project cost, education threshold and new-unit conditions apply."],
-extra:"This is not a free loan. Bank appraisal and repayment obligations apply.",
-url:"https://www.kviconline.gov.in/pmegpeportal/"
-},
-{
-id:13,name:"PM SVANidhi",cat:"Business",icon:"🛒",type:"Central",
-desc:"Working-capital support for eligible street vendors.",
-benefit:"Collateral-free working-capital loan tranches and incentives under current guidelines.",
-elig:["Street vendors meeting identification / recommendation and verification requirements.","Repayment history affects access to subsequent tranches."],
-extra:"Loan approval is subject to lender checks; it is repayable credit.",
-url:"https://pmsvanidhi.mohua.gov.in/",occ:["self"]
-},
-{
-id:14,name:"Pradhan Mantri Mudra Yojana",cat:"Business",icon:"📈",type:"Central",
-desc:"Loans through eligible lenders for income-generating micro and small businesses.",
-benefit:"Business loans under applicable categories and lending guidelines.",
-elig:["Non-corporate, non-farm micro and small business activities may be considered.","Lender credit assessment and repayment capacity apply."],
-extra:"MUDRA is a loan programme, not an automatic subsidy.",
-url:"https://www.mudra.org.in/",occ:["self"]
-},
-{
-id:15,name:"Atal Pension Yojana",cat:"Social security",icon:"🧓",type:"Central",
-desc:"Contributory pension scheme for eligible subscribers.",
-benefit:"Guaranteed minimum monthly pension slabs after age 60, subject to rules.",
-elig:["Indian citizen aged 18–40 with eligible savings bank / post office account.","Income-tax payer restrictions apply under current rules."],
-extra:"Regular contributions are required.",
-url:"https://www.npscra.nsdl.co.in/"
-},
-{
-id:16,name:"PM Shram Yogi Maandhan",cat:"Social security",icon:"👷",type:"Central",
-desc:"Voluntary contributory pension scheme for eligible unorganised workers.",
-benefit:"Assured monthly pension of ₹3,000 after age 60, subject to conditions.",
-elig:["Generally unorganised workers aged 18–40 within prescribed income limits.","Specified social-security coverage and income-tax restrictions apply."],
-extra:"Monthly contribution is required; matching contribution follows scheme rules.",
-url:"https://maandhan.in/",age:["young","adult"],occ:["unemployed","self","homemaker","other"]
-},
-{
-id:17,name:"National Food Security / One Nation One Ration Card",cat:"Food",icon:"🌾",type:"Central",
-desc:"Foodgrain entitlement and portability for eligible ration-card beneficiaries.",
-benefit:"Access to entitled foodgrains through the public distribution system.",
-elig:["Households included under the applicable NFSA state / UT beneficiary list.","Ration-card and authentication rules apply."],
-extra:"New ration-card inclusion is handled by the state / UT food department.",
-url:"https://nfsa.gov.in/"
-},
-{
-id:18,name:"PM Surya Ghar: Muft Bijli Yojana",cat:"Social security",icon:"☀️",type:"Central",
-desc:"Rooftop solar support for eligible residential electricity consumers.",
-benefit:"Central financial assistance for eligible residential rooftop solar installations.",
-elig:["Residential household with a valid electricity connection and eligible rooftop installation.","Approved vendor and technical procedures apply."],
-extra:"Subsidy is subject to verification and commissioning requirements.",
-url:"https://pmsuryaghar.gov.in/"
-},
-{
-id:19,name:"MGNREGA",cat:"Employment",icon:"🧑‍🌾",type:"Central",
-desc:"Rural wage employment guarantee for eligible rural households.",
-benefit:"Up to 100 days of wage employment per rural household per financial year.",
-elig:["Adult members of a rural household willing to do unskilled manual work.","Job card and work demand process through the Gram Panchayat."],
-extra:"Work availability and wage payment follow statutory and state rules.",
-url:"https://nrega.nic.in/",occ:["unemployed","farmer","other"]
-},
-{
-id:20,name:"PM Kaushal Vikas Yojana",cat:"Employment",icon:"🧰",type:"Central",
-desc:"Skill training and certification support through approved training arrangements.",
-benefit:"Training and assessment support in notified job roles.",
-elig:["Eligibility varies by training batch, job role, age and programme guidelines.","Candidate must meet selected course requirements."],
-extra:"Check current active courses and authorised training centres.",
-url:"https://www.skillindiadigital.gov.in/",age:["young","adult"],occ:["unemployed","student"]
-},
-{
-id:21,name:"National Social Assistance Programme",cat:"Social security",icon:"🤝",type:"Central",
-desc:"Social assistance pensions for eligible elderly persons, widows and persons with disabilities.",
-benefit:"Central assistance combined with possible state top-ups.",
-elig:["Eligibility depends on age, widowhood / disability status and poverty criteria.","State pension rules and verification requirements apply."],
-extra:"Apply through the state social welfare / pension portal.",
-url:"https://nsap.nic.in/",age:["senior"]
-},
-{
-id:22,name:"PMFME",cat:"Business",icon:"🥫",type:"Central",
-desc:"Support for eligible micro food-processing enterprises and producer groups.",
-benefit:"Credit-linked subsidy and capacity-building support under current guidelines.",
-elig:["Existing or eligible micro food-processing units and specified groups.","Project, credit, contribution and state conditions apply."],
-extra:"Check whether the programme is accepting applications in your state.",
-url:"https://pmfme.mofpi.gov.in/"
-},
-{
-id:23,name:"Stand-Up India",cat:"Business",icon:"🚀",type:"Central",
-desc:"Bank loans to support eligible greenfield enterprises promoted by women and SC / ST entrepreneurs.",
-benefit:"Composite bank loan for eligible greenfield projects within scheme parameters.",
-elig:["Eligible SC / ST borrower or woman borrower aged over 18.","Greenfield project and ownership conditions apply."],
-extra:"Loan sanction is subject to bank appraisal and project viability.",
-url:"https://www.standupmitra.in/"
-},
-{
-id:24,name:"PM Jeevan Jyoti Bima Yojana",cat:"Social security",icon:"🛡️",type:"Central",
-desc:"Renewable one-year life insurance cover through participating banks and insurers.",
-benefit:"Life cover of ₹2 lakh for death due to any cause during the policy period, subject to terms.",
-elig:["Generally available to eligible bank / post-office account holders aged 18–50 at entry.","Annual premium and auto-debit conditions apply."],
-extra:"Insurance cover is subject to policy terms and claim documentation.",
-url:"https://jansuraksha.gov.in/"
-},
-{
-id:25,name:"PM Suraksha Bima Yojana",cat:"Social security",icon:"⛑️",type:"Central",
-desc:"Low-cost accident insurance through participating banks and insurers.",
-benefit:"Accident death / disability cover under current policy terms.",
-elig:["Eligible bank / post-office account holders generally aged 18–70.","Annual premium and auto-debit consent required."],
-extra:"Review policy terms and exclusions before enrolling.",
-url:"https://jansuraksha.gov.in/"
-},
-{
-id:26,name:"PM Jan Dhan Yojana",cat:"Social security",icon:"🏦",type:"Central",
-desc:"Financial inclusion programme facilitating access to basic banking services.",
-benefit:"Basic savings account, eligible RuPay card and linked benefits subject to conditions.",
-elig:["Individuals without a bank account may approach a participating bank.","Overdraft and insurance features have separate eligibility conditions."],
-extra:"A bank account is not an automatic grant or assured overdraft.",
-url:"https://pmjdy.gov.in/"
-},
-{
-id:27,name:"PM Poshan",cat:"Food",icon:"🥗",type:"Central",
-desc:"School meal programme for eligible children in government and government-aided schools.",
-benefit:"Hot cooked meal / nutritional support on school days as per programme norms.",
-elig:["Children enrolled in eligible classes and schools covered by the programme.","School and state implementation rules apply."],
-extra:"Contact school administration for local implementation details.",
-url:"https://pmposhan.education.gov.in/"
-},
-{
-id:28,name:"National Means-cum-Merit Scholarship",cat:"Education",icon:"📚",type:"Central",
-desc:"Scholarship support to meritorious students from economically weaker sections.",
-benefit:"Annual scholarship support subject to current selection and renewal conditions.",
-elig:["Students studying in eligible classes in qualifying schools.","Income ceiling, qualifying marks and state-level selection test conditions apply."],
-extra:"Check the current notification and state quota / application dates.",
-url:"https://scholarships.gov.in/",age:["child"],occ:["student"]
-}
+ {name:"PM-KISAN Samman Nidhi",cat:"Agriculture",desc:"Eligible landholding farmer families receive financial assistance of ₹6,000 per year in three instalments.",elig:"Eligible landholding farmer families, subject to exclusion rules.",process:"Check beneficiary status and registration through the official PM-KISAN portal.",url:"https://pmkisan.gov.in/",age:[18,100],occ:["farmer"]},
+ {name:"Pradhan Mantri Fasal Bima Yojana",cat:"Agriculture",desc:"Crop insurance support against specified natural risks and crop losses.",elig:"Eligible farmers growing notified crops in notified areas.",process:"Contact the bank, insurer or authorised channel during the notified enrolment period.",url:"https://pmfby.gov.in/",age:[18,100],occ:["farmer"]},
+ {name:"Kisan Credit Card",cat:"Agriculture",desc:"Credit facility for eligible farmers to meet agricultural and allied activity expenses.",elig:"Eligible farmers and certain allied activity participants.",process:"Apply through a participating bank.",url:"https://www.myscheme.gov.in/",age:[18,75],occ:["farmer"]},
+ {name:"PM Krishi Sinchai Yojana",cat:"Agriculture",desc:"Supports improved irrigation and water-use efficiency in agriculture.",elig:"Eligibility depends on the relevant component and state implementation.",process:"Check current component and application process through official channels.",url:"https://pmksy.gov.in/",age:[18,100],occ:["farmer"]},
+ {name:"PM Mudra Yojana",cat:"Finance",desc:"Loans for eligible non-corporate, non-farm micro and small business activities.",elig:"Eligible small business owners and entrepreneurs.",process:"Approach a participating bank or lending institution.",url:"https://www.mudra.org.in/",age:[18,100],occ:["business"]},
+ {name:"PM Jan Dhan Yojana",cat:"Finance",desc:"Promotes access to basic banking services and eligible account-linked benefits.",elig:"Individuals eligible to open a basic bank account.",process:"Visit a participating bank branch or authorised banking outlet.",url:"https://pmjdy.gov.in/",age:[10,100],occ:["general","worker","business","farmer","student"]},
+ {name:"Atal Pension Yojana",cat:"Finance",desc:"Pension scheme for eligible subscribers, subject to current enrolment rules.",elig:"Eligible Indian citizens aged 18–40 who meet scheme conditions.",process:"Enquire at a participating bank or post office.",url:"https://www.npscra.nsdl.co.in/",age:[18,40],occ:["general","worker","business","farmer"]},
+ {name:"PM Jeevan Jyoti Bima Yojana",cat:"Finance",desc:"Life insurance cover through an eligible participating bank account.",elig:"Eligible account holders aged 18–50, subject to terms.",process:"Enrol through a participating bank.",url:"https://jansuraksha.gov.in/",age:[18,50],occ:["general","worker","business","farmer"]},
+ {name:"PM Suraksha Bima Yojana",cat:"Finance",desc:"Accident insurance cover for eligible bank account holders.",elig:"Eligible account holders aged 18–70.",process:"Enrol through a participating bank.",url:"https://jansuraksha.gov.in/",age:[18,70],occ:["general","worker","business","farmer"]},
+ {name:"Ayushman Bharat PM-JAY",cat:"Health",desc:"Hospitalisation health cover for eligible beneficiary families.",elig:"Families identified under applicable eligibility databases and rules.",process:"Check beneficiary eligibility through the official portal or authorised centre.",url:"https://pmjay.gov.in/",age:[1,100],occ:["general","worker","business","farmer","student"]},
+ {name:"Ayushman Arogya Mandir",cat:"Health",desc:"Primary healthcare services through designated public health facilities.",elig:"Services available to the public through participating facilities.",process:"Visit a nearby government health facility.",url:"https://aam.mohfw.gov.in/",age:[1,100],occ:["general","worker","business","farmer","student"]},
+ {name:"PM Matru Vandana Yojana",cat:"Women",desc:"Maternity benefit support for eligible pregnant and lactating women.",elig:"Women meeting the scheme's current eligibility and exclusion conditions.",process:"Apply through the designated local health or Anganwadi channel.",url:"https://pmmvy.wcd.gov.in/",age:[18,100],gender:"woman",occ:["general","worker","business","farmer"]},
+ {name:"Sukanya Samriddhi Yojana",cat:"Women",desc:"Savings scheme for the future of an eligible girl child.",elig:"Account may be opened for a girl child under the prescribed age limit.",process:"Visit an authorised bank or post office.",url:"https://www.indiapost.gov.in/",age:[0,10],occ:["general","worker","business","farmer"]},
+ {name:"Beti Bachao Beti Padhao",cat:"Women",desc:"Programme focused on the protection, education and empowerment of girls.",elig:"Programme activities and services vary by location and implementation.",process:"Check local programme information through official government channels.",url:"https://wcd.gov.in/",age:[0,100],gender:"woman",occ:["general","worker","business","farmer","student"]},
+ {name:"Stand-Up India",cat:"Women",desc:"Bank loans to support eligible women and SC/ST entrepreneurs setting up greenfield enterprises.",elig:"Eligible women or SC/ST entrepreneurs meeting lending conditions.",process:"Check participating bank and current scheme availability.",url:"https://www.standupmitra.in/",age:[18,100],occ:["business"]},
+ {name:"PM Awas Yojana - Urban",cat:"Housing",desc:"Housing assistance under applicable urban housing programme components.",elig:"Eligibility depends on the current component, household and local rules.",process:"Check current urban housing programme details through official portals.",url:"https://pmay-urban.gov.in/",age:[18,100],occ:["general","worker","business","farmer"]},
+ {name:"PM Awas Yojana - Gramin",cat:"Housing",desc:"Housing assistance for eligible rural households under programme criteria.",elig:"Eligible rural households identified under applicable selection criteria.",process:"Contact the Gram Panchayat or authorised rural development office.",url:"https://pmayg.nic.in/",age:[18,100],occ:["general","worker","business","farmer"]},
+ {name:"One Nation One Ration Card",cat:"Food",desc:"Enables eligible ration card beneficiaries to access foodgrain entitlements across locations.",elig:"Eligible National Food Security Act ration card beneficiaries.",process:"Use the portability facility at an enabled fair price shop.",url:"https://nfsa.gov.in/",age:[1,100],occ:["general","worker","business","farmer","student"]},
+ {name:"National Food Security Act",cat:"Food",desc:"Subsidised foodgrain entitlements for eligible households.",elig:"Households identified under applicable state and national criteria.",process:"Check ration card status with the state food department.",url:"https://nfsa.gov.in/",age:[1,100],occ:["general","worker","business","farmer","student"]},
+ {name:"PM Ujjwala Yojana",cat:"Women",desc:"LPG connection support for eligible adult women from qualifying households.",elig:"Adult women meeting current household and deprivation criteria.",process:"Apply through an authorised LPG distributor or official portal.",url:"https://www.pmuy.gov.in/",age:[18,100],gender:"woman",occ:["general","worker","business","farmer"]},
+ {name:"National Scholarship Portal",cat:"Education",desc:"A central platform for selected government scholarship applications.",elig:"Eligibility varies by scholarship, course, category and income.",process:"Search the relevant scholarship and apply through the portal.",url:"https://scholarships.gov.in/",age:[1,100],occ:["student"]},
+ {name:"PM Vidyalaxmi",cat:"Education",desc:"Education loan support framework for eligible students in listed institutions.",elig:"Students meeting the scheme's institution and other conditions.",process:"Review participating institutions and apply through the official portal.",url:"https://pmvidyalaxmi.co.in/",age:[16,40],occ:["student"]},
+ {name:"PM POSHAN",cat:"Education",desc:"School meal programme for eligible children in covered schools.",elig:"Children enrolled in covered government and government-aided schools.",process:"Contact the school administration.",url:"https://pmposhan.education.gov.in/",age:[5,18],occ:["student"]},
+ {name:"Skill India / PMKVY",cat:"Employment",desc:"Skill training and certification opportunities through approved programmes.",elig:"Eligibility varies by training course and current programme guidelines.",process:"Find an approved training centre and available course.",url:"https://www.skillindiadigital.gov.in/",age:[15,45],occ:["worker","general","student"]},
+ {name:"PM SVANidhi",cat:"Employment",desc:"Working capital support for eligible street vendors.",elig:"Street vendors meeting the current scheme and verification criteria.",process:"Apply through the official portal or an authorised lending institution.",url:"https://pmsvanidhi.mohua.gov.in/",age:[18,100],occ:["business","worker"]},
+ {name:"e-Shram",cat:"Employment",desc:"National database registration for eligible unorganised workers.",elig:"Eligible unorganised workers meeting current registration conditions.",process:"Register through the official portal or an authorised CSC.",url:"https://eshram.gov.in/",age:[16,59],occ:["worker"]},
+ {name:"National Career Service",cat:"Employment",desc:"Employment and career services including job search and registration.",elig:"Job seekers and employers can use relevant services.",process:"Create a profile and explore available services.",url:"https://www.ncs.gov.in/",age:[15,100],occ:["worker","general","student"]},
+ {name:"PM Vishwakarma",cat:"Employment",desc:"Support for eligible traditional artisans and craftspeople.",elig:"Artisans in notified traditional trades who meet scheme conditions.",process:"Check trade eligibility and register through the official channel.",url:"https://pmvishwakarma.gov.in/",age:[18,100],occ:["worker","business"]}
 ];
 
-const stateNames=[
-"Andhra Pradesh","Arunachal Pradesh","Assam","Bihar",
-"Chhattisgarh","Goa","Gujarat","Haryana",
-"Himachal Pradesh","Jharkhand","Karnataka","Kerala",
-"Madhya Pradesh","Maharashtra","Manipur","Meghalaya",
-"Mizoram","Nagaland","Odisha","Punjab",
-"Rajasthan","Sikkim","Tamil Nadu","Telangana",
-"Tripura","Uttar Pradesh","Uttarakhand","West Bengal",
-"Andaman and Nicobar Islands","Chandigarh",
-"Dadra and Nagar Haveli and Daman and Diu",
-"Delhi","Jammu and Kashmir","Ladakh",
-"Lakshadweep","Puducherry"
-];
+let activeCategory="All";
 
-const grid=document.getElementById("schemeGrid");
-const search=document.getElementById("searchInput");
-const catFilter=document.getElementById("categoryFilter");
-const typeFilter=document.getElementById("typeFilter");
+function renderSchemes(){
+ const search=document.getElementById("searchInput").value.toLowerCase().trim();
+ const filtered=schemes.filter(s=>{
+  const matchCat=activeCategory==="All"||s.cat===activeCategory;
+  const matchSearch=(s.name+" "+s.desc+" "+s.cat).toLowerCase().includes(search);
+  return matchCat&&matchSearch;
+ });
+ document.getElementById("schemeCount").textContent=filtered.length+" schemes";
+ const grid=document.getElementById("schemeGrid");
 
-function render(){
-const q=search.value.trim().toLowerCase();
-const c=catFilter.value;
-const t=typeFilter.value;
+ if(!filtered.length){
+  grid.innerHTML='<div class="empty">No matching schemes found. Try another search or category.</div>';
+  return;
+ }
 
-const list=schemes.filter(s=>
-(c==="All"||s.cat===c)&&
-(t==="All"||s.type===t)&&
-(!q||(s.name+" "+s.desc+" "+s.cat+" "+s.benefit).toLowerCase().includes(q))
-);
-
-grid.innerHTML=list.length?list.map(s=>`
-<article class="scheme">
-<div class="cardtop">
-<div class="symbol">${s.icon}</div>
-<span class="tag">${s.type.toUpperCase()}</span>
-</div>
-<h3>${s.name}</h3>
-<p class="desc">${s.desc}</p>
-<div class="meta">
-<span>${s.cat}</span>
-<span>Eligibility details</span>
-</div>
-<div class="cardactions">
-<button class="details" data-id="${s.id}">View details ↗</button>
-<a class="official" href="${s.url}" target="_blank" rel="noopener">Official site ↗</a>
-</div>
-</article>
-`).join(""):`
-<div class="empty">No matching scheme found. Try another keyword or explore the national scheme finder.</div>
-`;
+ grid.innerHTML=filtered.map(s=>{
+  const index=schemes.indexOf(s);
+  return `
+   <article class="scheme-card">
+    <div class="card-top"><span class="category">${s.cat}</span></div>
+    <h3>${s.name}</h3>
+    <p>${s.desc}</p>
+    <div class="card-bottom">
+     <span class="eligibility">Eligibility varies by scheme</span>
+     <button class="details-btn" onclick="openScheme(${index})">View Details →</button>
+    </div>
+   </article>`;
+ }).join("");
 }
 
-grid.addEventListener("click",e=>{
-const b=e.target.closest("[data-id]");
-if(!b)return;
-
-const s=schemes.find(x=>x.id===Number(b.dataset.id));
-
-document.getElementById("modalTitle").textContent=s.name;
-document.getElementById("modalDesc").textContent=s.desc;
-document.getElementById("modalBenefit").textContent=s.benefit;
-
-document.getElementById("modalEligibility").innerHTML=
-s.elig.map(x=>`<li>${x}</li>`).join("");
-
-document.getElementById("modalExtra").innerHTML=
-s.extra?`<h4>Important note</h4><p>${s.extra}</p>`:"";
-
-document.getElementById("modalLink").href=s.url;
-document.getElementById("modalBack").classList.add("open");
+document.querySelectorAll(".filter").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  activeCategory=btn.dataset.category;
+  renderSchemes();
+ });
 });
 
+function openScheme(index){
+ const s=schemes[index];
+ document.getElementById("modalTitle").textContent=s.name;
+ document.getElementById("modalCategory").innerHTML='<span class="category">'+s.cat+'</span>';
+ document.getElementById("modalDescription").textContent=s.desc;
+ document.getElementById("modalEligibility").textContent=s.elig;
+ document.getElementById("modalProcess").textContent=s.process;
+ document.getElementById("modalLink").href=s.url;
+ document.getElementById("schemeModal").classList.add("show");
+ document.body.style.overflow="hidden";
+}
 function closeModal(){
-document.getElementById("modalBack").classList.remove("open");
+ document.getElementById("schemeModal").classList.remove("show");
+ document.body.style.overflow="";
+}
+function outsideClose(e){
+ if(e.target.id==="schemeModal")closeModal();
+}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+
+function checkEligibility(){
+ const age=Number(document.getElementById("age").value);
+ const gender=document.getElementById("gender").value;
+ const occupation=document.getElementById("occupation").value;
+ const income=document.getElementById("income").value;
+ const state=document.getElementById("state").value;
+ const social=document.getElementById("social").value;
+ const result=document.getElementById("eligibilityResult");
+
+ if(!age||age<1||age>120){
+  result.style.display="block";
+  result.textContent="Please enter a valid age.";
+  return;
+ }
+
+ const matches=schemes.filter(s=>{
+  const ageMatch=!s.age||(age>=s.age[0]&&age<=s.age[1]);
+  const genderMatch=!s.gender||!gender||s.gender===gender;
+  const occupationMatch=!occupation||!s.occ||s.occ.includes(occupation)||s.occ.includes("general");
+  return ageMatch&&genderMatch&&occupationMatch;
+ });
+
+ result.style.display="block";
+ if(matches.length){
+  result.innerHTML="<strong>"+matches.length+" potentially relevant schemes found.</strong><br>"+matches.slice(0,7).map(s=>"• "+s.name).join("<br>")+
+  "<br><br><a href='https://www.myscheme.gov.in/' target='_blank' rel='noopener'><strong>Check official eligibility on myScheme →</strong></a>";
+ }else{
+  result.textContent="No close matches found in this selected directory. Check the official myScheme portal for other options.";
+ }
+}
+function toggleMenu(){
+ document.getElementById("navLinks").classList.toggle("open");
 }
 
-document.getElementById("closeModal").onclick=closeModal;
-
-document.getElementById("modalBack").addEventListener("click",e=>{
-if(e.target.id==="modalBack")closeModal();
-});
-
-document.addEventListener("keydown",e=>{
-if(e.key==="Escape")closeModal();
-});
-
-[search,catFilter,typeFilter].forEach(el=>
-el.addEventListener(el===search?"input":"change",render)
-);
-
-document.getElementById("categories").addEventListener("click",e=>{
-const b=e.target.closest("[data-cat]");
-if(!b)return;
-
-document.querySelectorAll(".cat").forEach(x=>x.classList.remove("active"));
-b.classList.add("active");
-
-catFilter.value=b.dataset.cat==="All"?"All":b.dataset.cat;
-render();
-});
-
-function doSearch(){
-search.value=document.getElementById("heroSearch").value;
-render();
-document.getElementById("directory").scrollIntoView({behavior:"smooth"});
-}
-
-document.getElementById("searchBtn").onclick=doSearch;
-
-document.getElementById("heroSearch").addEventListener("keydown",e=>{
-if(e.key==="Enter")doSearch();
-});
-
-document.getElementById("stateLinks").innerHTML=stateNames.map(n=>`
-<a class="statebox" href="https://www.myscheme.gov.in/" target="_blank" rel="noopener">
-${n}<span>↗</span>
-</a>
-`).join("");
-
-document.getElementById("checkBtn").addEventListener("click",()=>{
-const v=id=>document.getElementById(id).value;
-
-const age=v("age");
-const gender=v("gender");
-const occ=v("occupation");
-const income=v("income");
-const social=v("social");
-
-if(!age||!occ||!income){
-const result=document.getElementById("checkResult");
-result.classList.add("show");
-result.innerHTML=`
-<div class="resulttitle">Complete the required fields</div>
-<p style="font-size:11px;color:#68758a">
-Please select your age, current situation and family income to get indicative matches.
-</p>`;
-return;
-}
-
-const matches=schemes.filter(s=>
-(!s.age||s.age.includes(age))&&
-(!s.occ||s.occ.includes(occ))&&
-(!s.gender||s.gender.includes(gender))
-);
-
-const result=document.getElementById("checkResult");
-result.classList.add("show");
-
-result.innerHTML=`
-<div class="resulttitle">${matches.length} schemes to explore</div>
-<p style="font-size:11px;color:#68758a;margin-bottom:12px">
-These are broad matches based on the details selected. Income and state rules are not fully evaluated by this quick tool.
-</p>
-<div class="matchlist">
-${matches.slice(0,8).map(s=>`
-<div class="match">
-<strong>${s.name}</strong>
-<small>${s.cat} · ${s.benefit}</small><br>
-<a href="${s.url}" target="_blank" rel="noopener"
-style="display:inline-block;margin-top:7px;color:#2563eb;font-weight:800">
-Official information ↗
-</a>
-</div>
-`).join("")||`
-<div class="match">No broad match found. Search the national scheme directory for more options.</div>
-`}
-</div>
-<p style="font-size:10px;color:#68758a;margin-top:12px">
-This is not an eligibility decision. Review the full official criteria, documents and state-specific rules.
-</p>
-`;
-});
-
-render();
+renderSchemes();
 </script>
 </body>
 </html>
