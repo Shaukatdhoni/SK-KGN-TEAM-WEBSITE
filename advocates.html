@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Find Approved Advocates in India | SK KGN TEAM</title>
+
 <meta name="description" content="Search approved advocate profiles by state, district and legal sector across India through the SK KGN TEAM advocate network.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://skkgnteam.in/advocates.html">
@@ -45,7 +46,6 @@ body{
 button,input,select{font:inherit}
 button{cursor:pointer}
 .container{width:min(1120px,92%);margin:auto}
-
 .topbar{background:var(--navy);color:white}
 .nav{
   min-height:72px;
@@ -77,7 +77,6 @@ button{cursor:pointer}
   padding:8px 12px;
   font-size:12px;
 }
-
 .hero{
   padding:48px 0;
   color:white;
@@ -98,7 +97,6 @@ h1{
 .section{padding:35px 0 45px}
 .heading h2{color:var(--navy);margin-bottom:4px}
 .heading p{color:var(--muted);font-size:13px}
-
 .search-panel,.featured-section{
   background:white;
   border:1px solid var(--line);
@@ -139,44 +137,9 @@ h1{
 .secondary{background:#edf2f9;color:var(--navy)}
 .button:disabled{opacity:.6;cursor:wait}
 
-/* FEATURED ADVOCATES */
-.featured-section{margin-top:28px}
-.featured-heading{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  flex-wrap:wrap;
-  margin:0 0 15px;
-}
-.featured-heading h2{color:var(--navy);margin:0}
-.featured-heading small{color:var(--muted);font-size:12px}
-.featured-slider{
-  display:flex;
-  gap:14px;
-  overflow-x:auto;
-  padding:5px 2px 14px;
-  scroll-snap-type:x mandatory;
-  scrollbar-width:thin;
-  scrollbar-color:#bdc9da transparent;
-  -webkit-overflow-scrolling:touch;
-}
-.featured-slider .advocate-card{
-  flex:0 0 32%;
-  scroll-snap-align:start;
-}
-.slider-controls{display:flex;gap:7px}
-.slider-controls button{
-  width:36px;height:36px;
-  border:1px solid var(--line);
-  background:white;
-  border-radius:50%;
-  color:var(--navy);
-}
-
 /* COMMON CONSULTATION CARD */
 .common-consult-card{
-  background:white;
+  background:#fff;
   border:1px solid var(--line);
   border-radius:14px;
   padding:20px;
@@ -221,16 +184,18 @@ h1{
 .common-consult-btn:hover{background:#104da9}
 .common-consult-btn:disabled{opacity:.6;cursor:wait}
 
-/* RESULTS */
-.results-header{
+.results-header,.featured-heading{
   display:flex;
   justify-content:space-between;
   align-items:center;
   gap:12px;
   flex-wrap:wrap;
-  margin:30px 0 15px;
+  margin:28px 0 15px;
 }
-.results-header h2{color:var(--navy);margin:0}
+.results-header h2,.featured-heading h2{
+  color:var(--navy);
+  margin:0;
+}
 .result-count{
   background:#e7eef9;
   color:var(--navy);
@@ -243,8 +208,6 @@ h1{
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:16px;
 }
-
-/* ADVOCATE CARD */
 .advocate-card{
   background:white;
   border:1px solid var(--line);
@@ -252,33 +215,32 @@ h1{
   padding:19px;
   overflow-wrap:anywhere;
   min-width:0;
-  display:flex;
-  flex-direction:column;
 }
-.card-top{
-  display:flex;
-  gap:12px;
-  align-items:center;
-  min-height:68px;
-}
+.card-top{display:flex;gap:12px;align-items:flex-start}
 .avatar{
-  width:58px;height:58px;
+  width:54px;height:54px;
   flex-shrink:0;
   display:grid;
   place-items:center;
-  background:linear-gradient(145deg,#eaf1fc,#dce8f8);
+  background:#eaf1fc;
   color:var(--navy);
-  border:1px solid #dce6f4;
-  border-radius:14px;
-  font-size:32px;
+  border-radius:13px;
+  font-size:21px;
+  font-weight:bold;
   overflow:hidden;
 }
-.avatar img{width:100%;height:100%;object-fit:cover}
+.avatar img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  padding:3px;
+  background:#ffffff;
+}
 .identity{min-width:0}
 .advocate-name{
   font-size:17px;
   color:var(--navy);
-  margin:0 0 4px;
+  margin:0 0 5px;
   overflow-wrap:anywhere;
 }
 .location{font-size:12px;color:#53627a}
@@ -290,9 +252,9 @@ h1{
   padding:4px 8px;
   font-size:10px;
   font-weight:bold;
-  margin-top:6px;
+  margin-top:7px;
 }
-.divider{border:0;border-top:1px solid #e9edf4;margin:15px 0}
+.divider{border:0;border-top:1px solid #e9edf4;margin:16px 0}
 .detail-label{
   font-size:10px;
   letter-spacing:1px;
@@ -308,27 +270,12 @@ h1{
   padding:5px 9px;
   border-radius:7px;
 }
-.profile-meta{
-  display:flex;
-  flex-wrap:wrap;
-  gap:7px;
-  margin-top:12px;
-}
-.meta-tag{
-  font-size:11px;
-  color:#40526e;
-  background:#f1f4f8;
-  border:1px solid #e6ebf2;
-  border-radius:7px;
-  padding:5px 9px;
-}
 .experience{font-size:12px;margin-top:12px}
 .introduction{
   font-size:13px;
   color:#5d687a;
   white-space:pre-line;
   overflow-wrap:anywhere;
-  margin:12px 0 0;
 }
 .mobile-info{
   font-size:12px;
@@ -337,10 +284,14 @@ h1{
   padding:10px;
   border-radius:8px;
 }
-.mobile-number{font-weight:bold;letter-spacing:.5px;color:var(--navy)}
+.mobile-number{
+  font-weight:bold;
+  letter-spacing:.5px;
+  color:var(--navy);
+}
 .contact-button{
   display:inline-block;
-  margin-top:15px;
+  margin-top:14px;
   border:0;
   border-radius:8px;
   background:var(--navy);
@@ -348,7 +299,6 @@ h1{
   padding:10px 15px;
   font-size:12px;
   font-weight:bold;
-  align-self:flex-start;
 }
 
 .empty-state,.status-message{
@@ -362,6 +312,25 @@ h1{
 }
 .status-message{background:#edf3fc;text-align:left}
 .status-message.error{background:#fff0ef;color:#a62d27}
+.featured-section{margin-top:35px}
+.featured-heading{margin-top:0}
+.featured-slider{
+  display:flex;
+  gap:14px;
+  overflow-x:auto;
+  padding:5px 2px 14px;
+  scroll-snap-type:x mandatory;
+}
+.featured-slider .advocate-card{
+  flex:0 0 32%;
+  scroll-snap-align:start;
+}
+.slider-controls button{
+  width:36px;height:36px;
+  border:1px solid var(--line);
+  background:white;
+  border-radius:50%;
+}
 .notice{
   font-size:11px;
   background:#edf3fc;
@@ -385,7 +354,6 @@ h1{
 .footer strong{color:white}
 [hidden]{display:none!important}
 
-/* PROFILE POPUP */
 .modal-backdrop{
   display:none;
   position:fixed;
@@ -434,16 +402,16 @@ h1{
   margin-bottom:12px;
 }
 .profile-photo{
-  width:82px;height:82px;
-  flex:0 0 82px;
+  width:76px;height:76px;
+  flex:0 0 76px;
   border-radius:16px;
-  background:linear-gradient(145deg,#eaf1fc,#dce8f8);
-  border:1px solid #dce6f4;
+  background:#eaf1fc;
   display:grid;
   place-items:center;
   overflow:hidden;
   color:var(--navy);
-  font-size:43px;
+  font-size:28px;
+  font-weight:bold;
 }
 .profile-photo img{width:100%;height:100%;object-fit:cover}
 .profile-row{
@@ -460,7 +428,7 @@ h1{
   margin-bottom:3px;
 }
 
-/* BOOKING POPUP */
+/* CONSULTATION FORM */
 .booking-modal{width:min(420px,100%)}
 .booking-modal h2{font-size:21px}
 .booking-description{
@@ -521,14 +489,13 @@ h1{
   .modal{padding:18px;max-height:88vh}
 }
 @media(max-width:600px){
-  .common-consult-card{align-items:flex-start;flex-direction:column}
-  .common-consult-action{width:100%;justify-content:space-between}
-}
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{
-    scroll-behavior:auto!important;
-    animation:none!important;
-    transition:none!important;
+  .common-consult-card{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+  .common-consult-action{
+    width:100%;
+    justify-content:space-between;
   }
 }
 </style>
@@ -645,29 +612,13 @@ h1{
         </div>
       </form>
 
-      <!-- FEATURED ADVOCATES -->
-      <section class="featured-section">
-        <div class="featured-heading">
-          <div>
-            <h2>Featured Advocates</h2>
-            <small>Latest approved profiles across the network.</small>
-          </div>
-          <div class="slider-controls">
-            <button id="featuredPrev" type="button" aria-label="Previous advocates">←</button>
-            <button id="featuredNext" type="button" aria-label="Next advocates">→</button>
-          </div>
-        </div>
-        <div class="featured-slider" id="featuredSlider">
-          <p>Loading approved profiles...</p>
-        </div>
-      </section>
-
-      <!-- BOOK CONSULTATION: CORRECT POSITION -->
+      <!-- COMMON CONSULTATION CARD -->
       <div class="common-consult-card">
         <div class="common-consult-info">
           <h3>Book Consultation</h3>
-          <p>Consultation Mode: <strong>Phone Call Only</strong></p>
+          <p>Speak with an advocate over a phone call.</p>
         </div>
+
         <div class="common-consult-action">
           <div class="common-consult-fee">₹99</div>
           <button class="common-consult-btn"
@@ -691,6 +642,22 @@ h1{
       </div>
 
       <div class="results-grid" id="resultsGrid"></div>
+
+      <section class="featured-section">
+        <div class="featured-heading">
+          <div>
+            <h2>Featured Advocates</h2>
+            <small>Latest approved profiles across the network.</small>
+          </div>
+          <div class="slider-controls">
+            <button id="featuredPrev" type="button" aria-label="Previous advocates">←</button>
+            <button id="featuredNext" type="button" aria-label="Next advocates">→</button>
+          </div>
+        </div>
+        <div class="featured-slider" id="featuredSlider">
+          <p>Loading approved profiles...</p>
+        </div>
+      </section>
 
       <div class="notice">
         <strong>Note:</strong> Advocate listings are provided for informational purposes and are subject to applicable BAR COUNCIL laws and professional regulations.
@@ -767,11 +734,13 @@ h1{
 
       <div class="booking-price">Platform Fee: ₹99</div>
 
-      <button class="booking-submit" id="consultPayButton" type="submit">
+      <button class="booking-submit" id="consultPayButton"
+              type="submit">
         Pay ₹99 &amp; Continue →
       </button>
 
-      <button class="booking-cancel" id="bookingCancel" type="button">
+      <button class="booking-cancel" id="bookingCancel"
+              type="button">
         Cancel
       </button>
     </form>
@@ -786,7 +755,7 @@ import {
   getFirestore, collection, getDocs, query, where
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-/* EXISTING FIREBASE CONFIGURATION - UNCHANGED */
+/* EXISTING FIREBASE CONFIGURATION */
 const firebaseConfig = {
   apiKey: "AIzaSyAOdyFtVEoAeVd1TnWjaYXRkPBPTZ9oHKVQ",
   authDomain: "sk-kgn-team.firebaseapp.com",
@@ -831,9 +800,12 @@ function normalize(value) {
 
 function addText(parent, tag, className, value) {
   const el = document.createElement(tag);
+
   if (className) el.className = className;
+
   el.textContent = value;
   parent.appendChild(el);
+
   return el;
 }
 
@@ -852,7 +824,7 @@ function clearStatus() {
 function getSectors(a) {
   for (const value of [a.practiceAreas, a.legalSectors]) {
     if (Array.isArray(value) && value.length) {
-      return value.map(x => text(x)).filter(Boolean);
+      return value.map(x => String(x).trim()).filter(Boolean);
     }
   }
 
@@ -865,42 +837,6 @@ function getSectors(a) {
     : [];
 }
 
-function getGender(a) {
-  const value = text(
-    a.gender || a.sex || a.advocateGender
-  ).toLowerCase();
-
-  if (/^(male|man|m)$/.test(value)) return "Male";
-  if (/^(female|woman|f)$/.test(value)) return "Female";
-
-  return "";
-}
-
-function getAvatar(a) {
-  return getGender(a) === "Female" ? "👩🏻‍⚖️" : "👨🏻‍⚖️";
-}
-
-function getLanguages(a) {
-  const value =
-    a.languages ||
-    a.language ||
-    a.knownLanguages ||
-    a.languagesKnown ||
-    a.preferredLanguages;
-
-  if (Array.isArray(value)) {
-    return [...new Set(value.map(v => text(v)).filter(Boolean))];
-  }
-
-  if (typeof value === "string" && value.trim()) {
-    return [...new Set(
-      value.split(/[,;|]/).map(v => v.trim()).filter(Boolean)
-    )];
-  }
-
-  return [];
-}
-
 function matchesSector(a, sector) {
   if (!sector) return true;
 
@@ -911,11 +847,30 @@ function matchesSector(a, sector) {
 
     if (actual === wanted) return true;
 
-    if (wanted === "property / land" && /property|land/i.test(actual)) return true;
-    if (wanted === "family matters" && /family|matrimonial/i.test(actual)) return true;
-    if (wanted === "consumer matters" && /consumer/i.test(actual)) return true;
-    if (wanted === "corporate / commercial law" && /corporate|commercial/i.test(actual)) return true;
-    if (wanted === "labour & employment law" && /labour|labor|employment/i.test(actual)) return true;
+    if (
+      wanted === "property / land" &&
+      /property|land/i.test(actual)
+    ) return true;
+
+    if (
+      wanted === "family matters" &&
+      /family|matrimonial/i.test(actual)
+    ) return true;
+
+    if (
+      wanted === "consumer matters" &&
+      /consumer/i.test(actual)
+    ) return true;
+
+    if (
+      wanted === "corporate / commercial law" &&
+      /corporate|commercial/i.test(actual)
+    ) return true;
+
+    if (
+      wanted === "labour & employment law" &&
+      /labour|labor|employment/i.test(actual)
+    ) return true;
 
     return false;
   });
@@ -923,12 +878,23 @@ function matchesSector(a, sector) {
 
 function dateValue(value) {
   if (!value) return 0;
-  if (typeof value.toMillis === "function") return value.toMillis();
-  if (typeof value.toDate === "function") return value.toDate().getTime();
-  if (typeof value.seconds === "number") return value.seconds * 1000;
+
+  if (typeof value.toMillis === "function") {
+    return value.toMillis();
+  }
+
+  if (typeof value.toDate === "function") {
+    return value.toDate().getTime();
+  }
+
+  if (typeof value.seconds === "number") {
+    return value.seconds * 1000;
+  }
+
   if (typeof value === "number") return value;
 
   const date = Date.parse(value);
+
   return Number.isNaN(date) ? 0 : date;
 }
 
@@ -1006,8 +972,11 @@ function getExperience(a) {
   return text(a.experience || a.experienceYears);
 }
 
+/* PUBLIC DISPLAY: MASK MOBILE NUMBER */
 function getMaskedMobile(a) {
-  if (a.mobileMasked) return String(a.mobileMasked);
+  if (a.mobileMasked) {
+    return String(a.mobileMasked);
+  }
 
   const raw = [
     a.mobile,
@@ -1017,7 +986,9 @@ function getMaskedMobile(a) {
     a.contactNumber,
     a.telephone
   ].find(v =>
-    v !== undefined && v !== null && String(v).trim() !== ""
+    v !== undefined &&
+    v !== null &&
+    String(v).trim() !== ""
   );
 
   if (raw === undefined) return "";
@@ -1043,6 +1014,7 @@ function openAdvocateProfile(a) {
   details.replaceChildren();
 
   const photo = getPhoto(a);
+
   const hero = document.createElement("div");
   hero.className = "profile-hero";
 
@@ -1057,38 +1029,46 @@ function openAdvocateProfile(a) {
 
     img.onerror = () => {
       imageBox.replaceChildren();
-      imageBox.textContent = getAvatar(a);
+      imageBox.textContent = getName(a).charAt(0).toUpperCase();
     };
 
     imageBox.appendChild(img);
   } else {
-    imageBox.textContent = getAvatar(a);
+    imageBox.textContent = getName(a).charAt(0).toUpperCase();
   }
 
   hero.appendChild(imageBox);
 
   const heading = document.createElement("div");
-  addText(heading, "div", "approved-label", "✓ APPROVED ADVOCATE");
 
-  const place = [getDistrict(a), getState(a)].filter(Boolean).join(", ");
-  if (place) addText(heading, "div", "location", "📍 " + place);
+  addText(
+    heading, "div", "approved-label",
+    "✓ APPROVED ADVOCATE"
+  );
+
+  addText(
+    heading, "div", "location",
+    [getDistrict(a), getState(a)].filter(Boolean).join(", ")
+  );
 
   hero.appendChild(heading);
   details.appendChild(hero);
 
   function row(label, value) {
     const v = text(value);
+
     if (!v) return;
 
     const item = document.createElement("div");
     item.className = "profile-row";
+
     addText(item, "strong", "", label);
     addText(item, "span", "", v);
+
     details.appendChild(item);
   }
 
-  row("Gender", getGender(a));
-  row("Languages", getLanguages(a).join(", "));
+  row("Full Name", getName(a));
   row("State", getState(a));
   row("District", getDistrict(a));
   row("Court / Practice Location", getCourt(a));
@@ -1113,7 +1093,10 @@ profileBackdrop.addEventListener("click", event => {
   if (event.target === profileBackdrop) closeProfile();
 });
 
-/* COMMON CONSULTATION BOOKING */
+/* ==================================
+   COMMON CONSULTATION BOOKING
+================================== */
+
 const bookingBackdrop = $("bookingBackdrop");
 const consultationForm = $("consultationForm");
 const consultPayButton = $("consultPayButton");
@@ -1121,8 +1104,10 @@ const consultPayButton = $("consultPayButton");
 function openConsultationBooking() {
   $("customerName").value = "";
   $("customerMobile").value = "";
+
   consultPayButton.disabled = false;
   consultPayButton.textContent = "Pay ₹99 & Continue →";
+
   bookingBackdrop.classList.add("open");
   $("customerMobile").focus();
 }
@@ -1132,20 +1117,27 @@ function closeConsultationBooking() {
 }
 
 $("commonConsultButton").addEventListener(
-  "click", openConsultationBooking
+  "click",
+  openConsultationBooking
 );
+
 $("bookingClose").addEventListener(
-  "click", closeConsultationBooking
+  "click",
+  closeConsultationBooking
 );
+
 $("bookingCancel").addEventListener(
-  "click", closeConsultationBooking
+  "click",
+  closeConsultationBooking
 );
 
 bookingBackdrop.addEventListener("click", event => {
-  if (event.target === bookingBackdrop) closeConsultationBooking();
+  if (event.target === bookingBackdrop) {
+    closeConsultationBooking();
+  }
 });
 
-/* CREATE PAYMENT LINK */
+/* CREATE A FRESH ₹99 PAYMENT LINK */
 consultationForm.addEventListener("submit", async event => {
   event.preventDefault();
 
@@ -1165,13 +1157,18 @@ consultationForm.addEventListener("submit", async event => {
       "https://skkgn-razorpay-backend.vercel.app/api/create-payment-link",
       {
         method: "POST",
-        headers: {"Content-Type":"application/json"},
+        headers: {
+          "Content-Type": "application/json"
+        },
         body: JSON.stringify({
           purpose: "consultation",
           name: name || "Consultation Customer",
           mobile: mobile,
-          advocateId: "TEAM_ASSIGNMENT_PENDING",
-          advocateName: "To Be Assigned By SK KGN TEAM",
+
+          /* TEAM WILL ASSIGN THE ADVOCATE */
+          advocateId: "team-assigned",
+          advocateName: "SK KGN TEAM",
+
           returnTo: "advocates"
         })
       }
@@ -1180,22 +1177,30 @@ consultationForm.addEventListener("submit", async event => {
     const data = await response.json();
 
     if (!response.ok || !data.ok || !data.shortUrl) {
-      throw new Error(data.error || "Payment link could not be created.");
+      throw new Error(
+        data.error || "Payment link could not be created."
+      );
     }
 
     window.location.href = data.shortUrl;
 
   } catch (error) {
     console.error("Consultation payment error:", error);
-    alert(error.message || "Unable to start payment. Please try again.");
+
+    alert(
+      error.message ||
+      "Unable to start payment. Please try again."
+    );
+
     consultPayButton.disabled = false;
     consultPayButton.textContent = "Pay ₹99 & Continue →";
   }
 });
 
-/* VERIFY PAYMENT AFTER RAZORPAY RETURNS */
+/* VERIFY PAYMENT AFTER RAZORPAY RETURNS TO THIS PAGE */
 async function verifyConsultationPayment() {
   const params = new URLSearchParams(window.location.search);
+
   const paymentStatus = params.get("payment");
   const token = params.get("token");
 
@@ -1203,12 +1208,17 @@ async function verifyConsultationPayment() {
     alert("Payment was not completed. You can try again.");
 
     window.history.replaceState(
-      {}, document.title, window.location.pathname
+      {},
+      document.title,
+      window.location.pathname
     );
+
     return;
   }
 
-  if (paymentStatus !== "verified" || !token) return;
+  if (paymentStatus !== "verified" || !token) {
+    return;
+  }
 
   try {
     const response = await fetch(
@@ -1224,7 +1234,9 @@ async function verifyConsultationPayment() {
       data.consultation !== true ||
       !data.bookingId
     ) {
-      throw new Error(data.error || "Payment verification failed.");
+      throw new Error(
+        data.error || "Payment verification failed."
+      );
     }
 
     alert(
@@ -1243,7 +1255,9 @@ async function verifyConsultationPayment() {
 
   } finally {
     window.history.replaceState(
-      {}, document.title, window.location.pathname
+      {},
+      document.title,
+      window.location.pathname
     );
   }
 }
@@ -1253,41 +1267,36 @@ function createAdvocateCard(a) {
   const card = document.createElement("article");
   card.className = "advocate-card";
 
+  const name = getName(a);
   const top = document.createElement("div");
   top.className = "card-top";
 
   const avatar = document.createElement("div");
   avatar.className = "avatar";
 
-  const photo = getPhoto(a);
+  const img = document.createElement("img");
+  img.src = "adv.png";
+  img.alt = "SK KGN TEAM Advocate Logo";
+  img.loading = "lazy";
 
-  if (photo) {
-    const img = document.createElement("img");
-    img.src = photo;
-    img.alt = getName(a) + " profile photo";
-    img.loading = "lazy";
-
-    img.onerror = () => {
-      avatar.replaceChildren();
-      avatar.textContent = getAvatar(a);
-    };
-
-    avatar.appendChild(img);
-  } else {
-    avatar.textContent = getAvatar(a);
-  }
-
+  avatar.appendChild(img);
   top.appendChild(avatar);
 
   const identity = document.createElement("div");
   identity.className = "identity";
 
-  addText(identity, "h3", "advocate-name", getName(a));
+  addText(identity, "h3", "advocate-name", name);
 
-  const place = [getDistrict(a), getState(a)].filter(Boolean).join(", ");
-  if (place) addText(identity, "div", "location", "📍 " + place);
+  addText(
+    identity, "div", "location",
+    "📍 " + [getDistrict(a), getState(a)]
+      .filter(Boolean).join(", ")
+  );
 
-  addText(identity, "span", "approved-label", "✓ APPROVED PROFILE");
+  addText(
+    identity, "span", "approved-label",
+    "✓ APPROVED PROFILE"
+  );
 
   top.appendChild(identity);
   card.appendChild(top);
@@ -1296,43 +1305,26 @@ function createAdvocateCard(a) {
   divider.className = "divider";
   card.appendChild(divider);
 
-  const sectors = getSectors(a);
+  addText(card, "div", "detail-label", "LEGAL SECTOR");
 
-  if (sectors.length) {
-    addText(card, "div", "detail-label", "LEGAL EXPERTISE");
+  const sectors = document.createElement("div");
+  sectors.className = "sector-list";
 
-    const sectorBox = document.createElement("div");
-    sectorBox.className = "sector-list";
+  const list = getSectors(a);
 
-    sectors.forEach(sector => {
-      addText(sectorBox, "span", "sector-tag", sector);
-    });
+  (list.length ? list : ["Not specified"]).forEach(sector => {
+    addText(sectors, "span", "sector-tag", sector);
+  });
 
-    card.appendChild(sectorBox);
-  }
-
-  const gender = getGender(a);
-  const languages = getLanguages(a);
-
-  if (gender || languages.length) {
-    const meta = document.createElement("div");
-    meta.className = "profile-meta";
-
-    if (gender) {
-      addText(meta, "span", "meta-tag", "Gender: " + gender);
-    }
-
-    if (languages.length) {
-      addText(meta, "span", "meta-tag", "Languages: " + languages.join(", "));
-    }
-
-    card.appendChild(meta);
-  }
+  card.appendChild(sectors);
 
   const experience = getExperience(a);
 
   if (experience) {
-    addText(card, "div", "experience", "💼 Experience: " + experience);
+    addText(
+      card, "div", "experience",
+      "💼 Experience: " + experience
+    );
   }
 
   const intro = getBio(a);
@@ -1346,21 +1338,30 @@ function createAdvocateCard(a) {
   if (mobile) {
     const mobileRow = document.createElement("div");
     mobileRow.className = "mobile-info";
+
     addText(mobileRow, "span", "", "📱 Mobile: ");
     addText(mobileRow, "span", "mobile-number", mobile);
+
     card.appendChild(mobileRow);
   }
 
-  const button = addText(card, "button", "contact-button", "View Full Profile →");
+  const button = addText(
+    card, "button", "contact-button",
+    "View Full Profile →"
+  );
+
   button.type = "button";
   button.addEventListener("click", () => openAdvocateProfile(a));
+
+  /* No individual consultation button */
 
   return card;
 }
 
 /*
-  Existing publicAdvocates collection and Approved query
-  are kept unchanged.
+  This page reads only the publicAdvocates collection.
+  Only documents with status exactly equal to "Approved"
+  are displayed. Private application records are not read.
 */
 async function getApprovedAdvocates() {
   const q = query(
@@ -1371,14 +1372,18 @@ async function getApprovedAdvocates() {
   const snapshot = await getDocs(q);
 
   return snapshot.docs
-    .map(doc => ({...doc.data(), id:doc.id}))
+    .map(doc => ({ ...doc.data(), id: doc.id }))
     .filter(a => getName(a) !== "Advocate");
 }
 
-/* FEATURED ADVOCATES */
+/* FEATURED PROFILES */
 async function loadFeaturedAdvocates() {
   featuredSlider.replaceChildren();
-  addText(featuredSlider, "p", "", "Loading approved profiles...");
+
+  addText(
+    featuredSlider, "p", "",
+    "Loading approved profiles..."
+  );
 
   try {
     const advocates = sortNewest(await getApprovedAdvocates());
@@ -1396,11 +1401,9 @@ async function loadFeaturedAdvocates() {
     advocates.forEach(a => {
       featuredSlider.appendChild(createAdvocateCard(a));
     });
-
-    startFeaturedAutoScroll();
-
   } catch (error) {
     console.error("Featured advocates loading failed:", error);
+
     featuredSlider.replaceChildren();
 
     addText(
@@ -1409,79 +1412,6 @@ async function loadFeaturedAdvocates() {
     );
   }
 }
-
-/* FEATURED AUTO-SCROLL
-   Stops permanently after user interaction.
-*/
-let featuredAutoTimer = null;
-let featuredAutoStopped = false;
-let featuredDirection = 1;
-
-function stopFeaturedAutoScroll() {
-  featuredAutoStopped = true;
-
-  if (featuredAutoTimer) {
-    clearInterval(featuredAutoTimer);
-    featuredAutoTimer = null;
-  }
-}
-
-function startFeaturedAutoScroll() {
-  if (
-    featuredAutoStopped ||
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  ) return;
-
-  if (featuredSlider.scrollWidth <= featuredSlider.clientWidth) return;
-
-  featuredAutoTimer = setInterval(() => {
-    if (featuredAutoStopped) return;
-
-    const maxScroll =
-      featuredSlider.scrollWidth - featuredSlider.clientWidth;
-
-    if (maxScroll <= 0) return;
-
-    let next = featuredSlider.scrollLeft + (featuredDirection * 1);
-
-    if (next >= maxScroll) {
-      featuredDirection = -1;
-      next = maxScroll;
-    } else if (next <= 0) {
-      featuredDirection = 1;
-      next = 0;
-    }
-
-    featuredSlider.scrollLeft = next;
-  }, 25);
-}
-
-/* Any deliberate user interaction stops automatic movement */
-["pointerdown","touchstart","wheel","click","keydown"].forEach(type => {
-  featuredSlider.addEventListener(type, stopFeaturedAutoScroll, {passive:true});
-});
-
-featuredSlider.addEventListener("mouseenter", stopFeaturedAutoScroll);
-featuredSlider.addEventListener("focusin", stopFeaturedAutoScroll);
-
-/* MANUAL SLIDER CONTROLS */
-$("featuredPrev").addEventListener("click", () => {
-  stopFeaturedAutoScroll();
-
-  featuredSlider.scrollBy({
-    left:-featuredSlider.clientWidth * 0.8,
-    behavior:"smooth"
-  });
-});
-
-$("featuredNext").addEventListener("click", () => {
-  stopFeaturedAutoScroll();
-
-  featuredSlider.scrollBy({
-    left:featuredSlider.clientWidth * 0.8,
-    behavior:"smooth"
-  });
-});
 
 /* SEARCH BY STATE, DISTRICT AND OPTIONAL LEGAL SECTOR */
 $("searchForm").addEventListener("submit", async event => {
@@ -1492,7 +1422,10 @@ $("searchForm").addEventListener("submit", async event => {
   const sector = sectorFilter.value.trim();
 
   if (!state || !district) {
-    showStatus("Please select a state and enter a district.", true);
+    showStatus(
+      "Please select a state and enter a district.",
+      true
+    );
     return;
   }
 
@@ -1521,9 +1454,13 @@ $("searchForm").addEventListener("submit", async event => {
 
     if (!matched.length) {
       emptyState.hidden = false;
-      emptyState.querySelector("h3").textContent = "No Approved Advocates Found";
+
+      emptyState.querySelector("h3").textContent =
+        "No Approved Advocates Found";
+
       emptyState.querySelector("p").textContent =
         "No approved profiles match these filters. Check the spelling or try another area.";
+
       return;
     }
 
@@ -1542,7 +1479,10 @@ $("searchForm").addEventListener("submit", async event => {
     );
 
     emptyState.hidden = false;
-    emptyState.querySelector("h3").textContent = "Unable to Load Profiles";
+
+    emptyState.querySelector("h3").textContent =
+      "Unable to Load Profiles";
+
     emptyState.querySelector("p").textContent =
       "Please refresh the page and try again.";
 
@@ -1560,15 +1500,32 @@ $("resetButton").addEventListener("click", () => {
   resultCount.textContent = "Not searched yet";
 
   emptyState.hidden = false;
+
   emptyState.querySelector("h3").textContent =
     "⚖️ Find Advocates in Your District";
+
   emptyState.querySelector("p").textContent =
     "Select a state and district, then tap Search Advocates.";
 
   clearStatus();
 });
 
-/* CLOSE POPUPS WITH ESCAPE */
+/* FEATURED SLIDER CONTROLS */
+$("featuredPrev").addEventListener("click", () => {
+  featuredSlider.scrollBy({
+    left: -featuredSlider.clientWidth * 0.8,
+    behavior: "smooth"
+  });
+});
+
+$("featuredNext").addEventListener("click", () => {
+  featuredSlider.scrollBy({
+    left: featuredSlider.clientWidth * 0.8,
+    behavior: "smooth"
+  });
+});
+
+/* CLOSE BOTH POPUPS WITH ESCAPE */
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") {
     closeProfile();
