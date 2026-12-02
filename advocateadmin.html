@@ -12,11 +12,12 @@
   --blue:#2563eb;
   --blue-dark:#1d4ed8;
   --blue-soft:#eff6ff;
+  --navy:#10264b;
   --ink:#111827;
   --text:#374151;
   --muted:#6b7280;
   --line:#e5e7eb;
-  --bg:#f5f7fb;
+  --bg:#f3f6fb;
   --white:#fff;
   --green:#15803d;
   --green-bg:#f0fdf4;
@@ -36,6 +37,34 @@ button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
 
+/* GLOBAL BUTTONS */
+.btn{
+  border:0;
+  border-radius:8px;
+  padding:11px 16px;
+  font-size:12px;
+  font-weight:800;
+  transition:background .2s,transform .2s,box-shadow .2s;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn-light{
+  background:#edf4ff;
+  color:#1d4ed8;
+  border:1px solid #dbeafe;
+}
+.btn-light:hover{background:#dbeafe}
+.btn-primary{
+  background:#2563eb;
+  color:#fff;
+}
+.btn-primary:hover{background:#1d4ed8}
+.btn-danger{
+  background:#fff1f2;
+  color:#be123c;
+  border:1px solid #fecdd3;
+}
+.btn-danger:hover{background:#ffe4e6}
+.btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
 
 /* LOGIN */
 .login-screen{
@@ -206,113 +235,250 @@ button{cursor:pointer}
   .login-card{animation:none}
 }
 
-/* APP */
+/* APP LAYOUT */
 .app{display:none;min-height:100vh}
 .sidebar{
-  position:fixed;inset:0 auto 0 0;width:250px;
-  background:#fff;border-right:1px solid var(--line);
-  padding:22px 15px;z-index:30;
-  display:flex;flex-direction:column;
+  position:fixed;
+  inset:0 auto 0 0;
+  width:250px;
+  background:linear-gradient(180deg,#fff 0%,#f8fbff 100%);
+  border-right:1px solid #e3eaf4;
+  padding:22px 15px;
+  z-index:30;
+  display:flex;
+  flex-direction:column;
 }
 .brand{
-  display:flex;align-items:center;gap:11px;
-  padding:2px 8px 24px;border-bottom:1px solid var(--line)
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:2px 8px 24px;
+  border-bottom:1px solid var(--line);
 }
-.brand .logo-mark{margin:0;width:43px;height:43px}
-.brand strong{font-size:14px}
-.brand small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.sidebar-logo{
+  width:45px;
+  height:45px;
+  object-fit:contain;
+  flex-shrink:0;
+  border-radius:10px;
+  background:#fff;
+  border:1px solid #e5eaf2;
+  padding:3px;
+}
+.brand strong{font-size:14px;color:#10264b;letter-spacing:.2px}
+.brand small{
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  margin-top:5px;
+}
 .nav-label{
-  font-size:10px;font-weight:800;letter-spacing:1px;
-  color:#9ca3af;padding:24px 10px 10px
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.2px;
+  color:#9ca3af;
+  padding:24px 10px 10px;
 }
 .nav-btn{
-  width:100%;display:flex;align-items:center;gap:11px;
-  border:0;background:transparent;text-align:left;
-  padding:12px 11px;border-radius:8px;
-  color:var(--text);font-size:12px;font-weight:700;
-  margin-bottom:4px
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:11px;
+  border:0;
+  background:transparent;
+  text-align:left;
+  padding:12px 11px;
+  border-radius:8px;
+  color:var(--text);
+  font-size:12px;
+  font-weight:700;
+  margin-bottom:5px;
+  transition:.2s;
 }
-.nav-btn:hover{background:#f6f8fc}
-.nav-btn.active{background:var(--blue-soft);color:var(--blue)}
+.nav-btn:hover{
+  background:#f0f5ff;
+  color:#1d4ed8;
+}
+.nav-btn.active{
+  background:#eaf2ff;
+  color:#1d4ed8;
+  box-shadow:inset 3px 0 #2563eb;
+}
 .nav-icon{width:19px;text-align:center;font-size:16px}
 .nav-count{
-  margin-left:auto;background:#eef0f4;color:#4b5563;
-  border-radius:20px;padding:3px 7px;font-size:10px
+  margin-left:auto;
+  background:#eef0f4;
+  color:#4b5563;
+  border-radius:20px;
+  padding:3px 7px;
+  font-size:10px;
+}
+.nav-btn.active .nav-count{
+  background:#dbeafe;
+  color:#1d4ed8;
 }
 .sidebar-bottom{margin-top:auto}
 .logout{
-  width:100%;padding:12px;border:0;border-radius:8px;
-  background:var(--red-bg);color:var(--red);
-  font-weight:700;font-size:12px
+  width:100%;
+  padding:12px;
+  border:1px solid #fee2e2;
+  border-radius:8px;
+  background:#fff5f5;
+  color:var(--red);
+  font-weight:700;
+  font-size:12px;
+  transition:.2s;
 }
-.main{margin-left:250px;padding:27px;max-width:1700px}
+.logout:hover{background:#fee2e2}
+.main{
+  margin-left:250px;
+  padding:27px;
+  max-width:1700px;
+}
 .topbar{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:15px;margin-bottom:25px
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:25px;
+  padding:3px 0 18px;
+  border-bottom:1px solid #e6ebf2;
 }
 .topbar-left{display:flex;align-items:center;gap:12px}
-.topbar h1{font-size:24px}
+.topbar h1{font-size:24px;color:#10264b;letter-spacing:-.5px}
 .topbar p{font-size:12px;color:var(--muted);margin-top:6px}
 .admin-label{
-  background:var(--blue-soft);color:var(--blue);
-  border-radius:7px;padding:9px 12px;font-size:11px;font-weight:800
+  background:#eaf2ff;
+  color:#1d4ed8;
+  border:1px solid #dbeafe;
+  border-radius:7px;
+  padding:9px 12px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.3px;
 }
 .mobile-menu{
-  display:none;border:1px solid var(--line);
-  background:white;border-radius:7px;padding:8px 11px
+  display:none;
+  border:1px solid var(--line);
+  background:white;
+  border-radius:7px;
+  padding:8px 11px;
 }
 
 /* STATS */
 .stats{
-  display:grid;grid-template-columns:repeat(4,1fr);
-  gap:14px;margin-bottom:22px
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  margin-bottom:22px;
 }
 .stat{
-  background:#fff;border:1px solid var(--line);
-  border-radius:11px;padding:18px;box-shadow:0 2px 8px rgba(0,0,0,.015)
+  position:relative;
+  background:#fff;
+  border:1px solid #e5eaf2;
+  border-radius:11px;
+  padding:19px;
+  box-shadow:0 4px 15px rgba(15,23,42,.025);
+  overflow:hidden;
+  transition:transform .2s,box-shadow .2s;
 }
-.stat small{font-size:10px;font-weight:800;color:var(--muted);letter-spacing:.4px}
-.stat strong{display:block;font-size:27px;margin-top:10px}
-.stat-line{width:29px;height:3px;border-radius:5px;background:var(--blue);margin-top:11px}
+.stat:hover{
+  transform:translateY(-2px);
+  box-shadow:0 9px 22px rgba(15,23,42,.06);
+}
+.stat small{
+  font-size:10px;
+  font-weight:800;
+  color:var(--muted);
+  letter-spacing:.5px;
+}
+.stat strong{
+  display:block;
+  font-size:28px;
+  margin-top:10px;
+  color:#10264b;
+}
+.stat-line{
+  width:34px;
+  height:3px;
+  border-radius:5px;
+  background:var(--blue);
+  margin-top:12px;
+}
 
 /* PANELS */
 .panel{
-  background:white;border:1px solid var(--line);
-  border-radius:11px;overflow:hidden
+  background:white;
+  border:1px solid #e4eaf2;
+  border-radius:11px;
+  overflow:hidden;
+  box-shadow:0 4px 16px rgba(15,23,42,.025);
 }
 .panel-head{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:12px;flex-wrap:wrap;padding:19px 20px;
-  border-bottom:1px solid var(--line)
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  padding:19px 20px;
+  border-bottom:1px solid var(--line);
+  background:linear-gradient(90deg,#fff,#fbfdff);
 }
-.panel-head h2{font-size:16px}
+.panel-head h2{font-size:16px;color:#10264b}
 .panel-head p{font-size:11px;color:var(--muted);margin-top:5px}
 .filters{
-  display:grid;grid-template-columns:2fr 1fr 1fr;
-  gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:10px;
+  padding:14px 18px;
+  border-bottom:1px solid var(--line);
+  background:#fbfcfe;
 }
 .filters input,.filters select{
-  width:100%;padding:10px 11px;border:1px solid var(--line);
-  border-radius:7px;background:white;outline:none;font-size:12px
+  width:100%;
+  min-height:39px;
+  padding:10px 11px;
+  border:1px solid #dfe5ee;
+  border-radius:7px;
+  background:white;
+  outline:none;
+  font-size:12px;
+  color:#374151;
 }
-.filters input:focus,.filters select:focus{border-color:var(--blue)}
+.filters input:focus,.filters select:focus{
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px rgba(37,99,235,.08);
+}
 .table-wrap{overflow-x:auto;width:100%}
 table{width:100%;border-collapse:collapse;min-width:760px}
 th{
-  background:#f8fafc;color:#6b7280;text-align:left;
-  padding:13px 15px;font-size:10px;letter-spacing:.5px;
-  text-transform:uppercase;white-space:nowrap
+  background:#f5f8fc;
+  color:#64748b;
+  text-align:left;
+  padding:13px 15px;
+  font-size:10px;
+  letter-spacing:.5px;
+  text-transform:uppercase;
+  white-space:nowrap;
 }
 td{
-  border-top:1px solid #f0f1f3;padding:14px 15px;
-  font-size:12px;color:var(--text);vertical-align:middle
+  border-top:1px solid #edf0f4;
+  padding:14px 15px;
+  font-size:12px;
+  color:var(--text);
+  vertical-align:middle;
 }
-tbody tr:hover{background:#fafcff}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:#f8fbff}
 .person-name{font-weight:700;color:var(--ink);font-size:12px}
 .sub{font-size:10px;color:var(--muted);margin-top:4px}
 .status{
-  display:inline-block;border-radius:20px;padding:5px 9px;
-  font-size:10px;font-weight:800;white-space:nowrap
+  display:inline-block;
+  border-radius:20px;
+  padding:5px 9px;
+  font-size:10px;
+  font-weight:800;
+  white-space:nowrap;
 }
 .pending{background:var(--orange-bg);color:var(--orange)}
 .approved{background:var(--green-bg);color:var(--green)}
@@ -320,62 +486,112 @@ tbody tr:hover{background:#fafcff}
 .paid{background:var(--green-bg);color:var(--green)}
 .unknown{background:#f3f4f6;color:#4b5563}
 .action{
-  border:0;border-radius:6px;padding:7px 10px;
-  color:var(--blue);background:var(--blue-soft);
-  font-size:10px;font-weight:800;white-space:nowrap
+  border:1px solid #dbeafe;
+  border-radius:6px;
+  padding:7px 10px;
+  color:var(--blue);
+  background:var(--blue-soft);
+  font-size:10px;
+  font-weight:800;
+  white-space:nowrap;
+  transition:.2s;
 }
+.action:hover{background:#dbeafe}
 .empty{padding:40px 15px;text-align:center;color:var(--muted);font-size:12px}
 .loading{padding:35px;text-align:center;color:var(--muted);font-size:12px}
 
-/* MODAL */
+/* MODALS */
 .backdrop{
-  display:none;position:fixed;inset:0;z-index:100;
-  background:rgba(15,23,42,.52);padding:18px;
-  overflow-y:auto;align-items:center;justify-content:center
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:rgba(15,23,42,.58);
+  padding:18px;
+  overflow-y:auto;
+  align-items:center;
+  justify-content:center;
 }
 .modal{
-  width:100%;max-width:720px;background:#fff;
-  border-radius:12px;overflow:hidden;margin:auto
+  width:100%;
+  max-width:720px;
+  background:#fff;
+  border-radius:13px;
+  overflow:hidden;
+  margin:auto;
+  box-shadow:0 25px 70px rgba(0,0,0,.2);
 }
 .modal-head{
-  padding:18px 21px;border-bottom:1px solid var(--line);
-  display:flex;justify-content:space-between;align-items:center
+  padding:18px 21px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#fbfdff;
 }
-.modal-head h2{font-size:17px}
+.modal-head h2{font-size:17px;color:#10264b}
 .modal-head p{font-size:10px;color:var(--muted);margin-top:5px}
 .close{
-  width:31px;height:31px;border:0;border-radius:7px;
-  background:#f3f4f6;font-size:19px
+  width:31px;
+  height:31px;
+  border:0;
+  border-radius:7px;
+  background:#f0f3f8;
+  font-size:19px;
+  color:#475569;
 }
+.close:hover{background:#e2e8f0}
 .modal-body{padding:21px}
 .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
 .detail{
-  min-width:0;padding-bottom:10px;border-bottom:1px solid #f0f1f3
+  min-width:0;
+  padding-bottom:10px;
+  border-bottom:1px solid #edf0f3;
 }
-.detail small{display:block;font-size:10px;color:var(--muted);margin-bottom:6px}
-.detail strong{font-size:12px;overflow-wrap:anywhere}
+.detail small{
+  display:block;
+  font-size:10px;
+  color:var(--muted);
+  margin-bottom:6px;
+}
+.detail strong{
+  font-size:12px;
+  overflow-wrap:anywhere;
+  color:#1f2937;
+}
 .detail a{color:var(--blue);font-size:12px;overflow-wrap:anywhere}
-.remark{margin-top:20px}
-.remark label{display:block;font-size:11px;font-weight:700;margin-bottom:7px}
-.remark textarea{
-  width:100%;min-height:75px;border:1px solid var(--line);
-  border-radius:8px;padding:10px;resize:vertical;outline:none
-}
 .modal-foot{
-  padding:15px 20px;border-top:1px solid var(--line);
-  display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap
+  padding:15px 20px;
+  border-top:1px solid var(--line);
+  display:flex;
+  justify-content:flex-end;
+  gap:8px;
+  flex-wrap:wrap;
+  background:#fbfcfe;
 }
 .toast{
-  position:fixed;bottom:20px;right:20px;z-index:200;
-  background:#111827;color:#fff;border-radius:8px;
-  padding:13px 17px;font-size:12px;display:none;
-  max-width:calc(100% - 40px)
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  z-index:200;
+  background:#111827;
+  color:#fff;
+  border-radius:8px;
+  padding:13px 17px;
+  font-size:12px;
+  display:none;
+  max-width:calc(100% - 40px);
 }
+
 @media(max-width:1050px){
   .stats{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:700px){
-  .sidebar{transform:translateX(-105%);transition:.2s;box-shadow:8px 0 25px #0001}
+  .sidebar{
+    transform:translateX(-105%);
+    transition:.2s;
+    box-shadow:8px 0 25px #0001;
+  }
   .sidebar.open{transform:translateX(0)}
   .main{margin-left:0;padding:17px 12px}
   .mobile-menu{display:block}
@@ -390,6 +606,8 @@ tbody tr:hover{background:#fafcff}
 }
 @media(max-width:380px){
   .detail-grid{grid-template-columns:1fr}
+  .stats{gap:9px}
+  .stat small{font-size:9px}
 }
 </style>
 </head>
@@ -398,7 +616,6 @@ tbody tr:hover{background:#fafcff}
 
 <section class="login-screen" id="loginScreen">
   <div class="login-card">
-
     <div class="login-brand">
       <img src="Logo.jpg" alt="SK KGN TEAM Logo">
       <div class="login-brand-name">
@@ -415,43 +632,24 @@ tbody tr:hover{background:#fafcff}
     <form id="loginForm">
       <div class="field">
         <label for="loginEmail">Email Address</label>
-        <input
-          type="email"
-          id="loginEmail"
-          placeholder="Enter admin email"
-          required
-          autocomplete="username">
+        <input type="email" id="loginEmail" placeholder="Enter admin email" required autocomplete="username">
       </div>
 
       <div class="field">
         <label for="loginPassword">Password</label>
-        <input
-          type="password"
-          id="loginPassword"
-          placeholder="Enter your password"
-          required
-          autocomplete="current-password">
+        <input type="password" id="loginPassword" placeholder="Enter your password" required autocomplete="current-password">
       </div>
 
-      <button
-        class="btn btn-primary btn-full"
-        id="loginBtn"
-        type="submit">
+      <button class="btn btn-primary btn-full" id="loginBtn" type="submit">
         Sign In to Dashboard
       </button>
 
-      <div
-        class="login-message"
-        id="loginMessage"
-        role="alert"
-        aria-live="polite">
-      </div>
+      <div class="login-message" id="loginMessage" role="alert" aria-live="polite"></div>
     </form>
 
     <div class="login-foot">
       <span>●</span> Authorized Admin Access
     </div>
-
   </div>
 </section>
 
@@ -459,8 +657,8 @@ tbody tr:hover{background:#fafcff}
 
   <aside class="sidebar" id="sidebar">
     <div class="brand">
-      <div class="logo-mark">SK</div>
-      <div>
+      <img src="Logo.jpg" alt="SK KGN TEAM Logo" class="sidebar-logo">
+      <div class="brand-text">
         <strong>SK KGN TEAM</strong>
         <small>Advocate Administration</small>
       </div>
@@ -678,15 +876,10 @@ tbody tr:hover{background:#fafcff}
     </div>
     <div class="modal-body">
       <div class="detail-grid" id="applicationDetails"></div>
-      <div class="remark">
-        <label>Admin Remark</label>
-        <textarea id="adminRemark" placeholder="Write an internal review remark..."></textarea>
-      </div>
     </div>
     <div class="modal-foot">
-      <button class="btn btn-light" id="saveRemark">Save Remark</button>
-      <button class="btn btn-danger" id="rejectApplication">Reject</button>
-      <button class="btn btn-primary" id="approveApplication">Approve & Publish</button>
+      <button class="btn btn-danger" id="rejectApplication">Reject Application</button>
+      <button class="btn btn-primary" id="approveApplication">Approve</button>
     </div>
   </div>
 </div>
@@ -1103,31 +1296,12 @@ function openApplication(id) {
   ];
 
   $("applicationDetails").innerHTML = detailHTML(fields);
-  $("adminRemark").value = a.adminRemark || a.remark || "";
 
   const s = statusOf(a.status);
   $("approveApplication").style.display = s==="Approved"?"none":"inline-block";
   $("rejectApplication").style.display = s==="Rejected"?"none":"inline-block";
   $("applicationModal").style.display = "flex";
 }
-
-/* SAVE REMARK */
-$("saveRemark").addEventListener("click",async()=>{
-  if (!selectedApplication) return;
-  try {
-    const remark = $("adminRemark").value.trim();
-    await updateDoc(doc(db,"advocateApplications",selectedApplication.id),{
-      adminRemark:remark,updatedAt:serverTimestamp()
-    });
-    selectedApplication.adminRemark = remark;
-    toast("Admin remark saved.");
-    closeModal("applicationModal");
-    await loadApplications();
-  } catch(error) {
-    console.error(error);
-    toast("Unable to save remark: "+error.message);
-  }
-});
 
 /* APPROVE & PUBLISH */
 $("approveApplication").addEventListener("click",async()=>{
@@ -1140,8 +1314,6 @@ $("approveApplication").addEventListener("click",async()=>{
   btn.textContent = "Processing...";
 
   try {
-    const remark = $("adminRemark").value.trim();
-
     const publicProfile = {
       applicationId:a.id,
       name:applicantName(a),
@@ -1162,7 +1334,6 @@ $("approveApplication").addEventListener("click",async()=>{
 
     await updateDoc(doc(db,"advocateApplications",a.id),{
       status:"Approved",
-      adminRemark:remark,
       reviewedAt:serverTimestamp(),
       updatedAt:serverTimestamp()
     });
@@ -1178,7 +1349,7 @@ $("approveApplication").addEventListener("click",async()=>{
     toast("Approval failed: "+error.message);
   } finally {
     btn.disabled = false;
-    btn.textContent = "Approve & Publish";
+    btn.textContent = "Approve";
   }
 });
 
@@ -1193,11 +1364,8 @@ $("rejectApplication").addEventListener("click",async()=>{
   btn.textContent = "Processing...";
 
   try {
-    const remark = $("adminRemark").value.trim();
-
     await updateDoc(doc(db,"advocateApplications",a.id),{
       status:"Rejected",
-      adminRemark:remark,
       reviewedAt:serverTimestamp(),
       updatedAt:serverTimestamp()
     });
@@ -1213,7 +1381,7 @@ $("rejectApplication").addEventListener("click",async()=>{
     toast("Rejection failed: "+error.message);
   } finally {
     btn.disabled = false;
-    btn.textContent = "Reject";
+    btn.textContent = "Reject Application";
   }
 });
 
