@@ -3936,93 +3936,97 @@ SK KGN TEAM • Independent Private Assistance Service
 
 <script>
 
+/* 
 /* =========================================================
-   SLIDER
+   HORIZONTAL 3D SLIDER
 ========================================================= */
 
-let currentSlide=0;
+let currentSlide = 0;
 
-const slides=
-document.getElementById("slides");
+const slides = document.getElementById("slides");
+const slideItems = document.querySelectorAll(".slide");
+const dots = document.querySelectorAll(".dot");
 
-const slideItems=
-document.querySelectorAll(".slide");
+function goSlide(index) {
 
-const dots=
-document.querySelectorAll(".dot");
+  if (!slides || !slideItems.length) return;
 
+  currentSlide = (index + slideItems.length) % slideItems.length;
 
-function goSlide(index){
+  const item = slideItems[currentSlide];
 
-  currentSlide=index;
+  slides.scrollTo({
+    left: item.offsetLeft - (slides.clientWidth - item.offsetWidth) / 2,
+    behavior: "smooth"
+  });
 
-  slides.style.transform=
-    `translateX(-${index*100}%)`;
-
-  slideItems.forEach(
-    (slide,i)=>{
-
-      slide.classList.toggle(
-        "active",
-        i===index
-      );
-
-    }
-  );
-
-  dots.forEach(
-    (dot,i)=>{
-
-      dot.classList.toggle(
-        "active",
-        i===index
-      );
-
-    }
-  );
-
+  updateActiveSlide();
 }
 
+function updateActiveSlide() {
 
-let sliderTimer=
-setInterval(
-  ()=>{
+  if (!slides) return;
 
-    goSlide(
-      (currentSlide+1)%4
-    );
+  const center = slides.scrollLeft + slides.clientWidth / 2;
 
-  },
-  4500
-);
+  let nearest = 0;
+  let distance = Infinity;
 
+  slideItems.forEach((slide, i) => {
 
-document.addEventListener(
-  "visibilitychange",
-  ()=>{
+    const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
+    const currentDistance = Math.abs(center - slideCenter);
 
-    if(document.hidden){
-
-      clearInterval(sliderTimer);
-
-    }else{
-
-      sliderTimer=
-        setInterval(
-          ()=>{
-
-            goSlide(
-              (currentSlide+1)%4
-            );
-
-          },
-          4500
-        );
-
+    if (currentDistance < distance) {
+      distance = currentDistance;
+      nearest = i;
     }
 
+  });
+
+  currentSlide = nearest;
+
+  slideItems.forEach((slide, i) => {
+    slide.classList.toggle("active", i === nearest);
+  });
+
+  dots.forEach((dot, i) => {
+    dot.classList.toggle("active", i === nearest);
+  });
+}
+
+let scrollTimer;
+
+slides.addEventListener("scroll", () => {
+
+  clearTimeout(scrollTimer);
+
+  scrollTimer = setTimeout(updateActiveSlide, 50);
+
+}, { passive: true });
+
+let sliderTimer = setInterval(() => {
+
+  if (!document.hidden) {
+    goSlide(currentSlide + 1);
   }
-);
+
+}, 4500);
+
+document.addEventListener("visibilitychange", () => {
+
+  if (document.hidden) {
+    clearInterval(sliderTimer);
+  } else {
+    sliderTimer = setInterval(() => {
+      goSlide(currentSlide + 1);
+    }, 4500);
+  }
+
+});
+
+window.addEventListener("resize", updateActiveSlide);
+
 
 
 /* =========================================================
