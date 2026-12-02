@@ -843,9 +843,8 @@ nav a:hover{
 
 
 
-/* 
- =========================================
-   SK KGN TEAM — 3D HORIZONTAL IMAGE SCROLLER
+/* =========================================
+   SK KGN TEAM — FINAL HORIZONTAL SLIDER
 ========================================= */
 
 .slider-section {
@@ -854,31 +853,38 @@ nav a:hover{
   background: #e9edf0;
 }
 
+/* Full width slider */
+.slider-section > .container {
+  width: 100%;
+  max-width: none;
+  padding-left: 0;
+  padding-right: 0;
+}
+
 .slider {
   position: relative;
   width: 100%;
   overflow: hidden;
   perspective: 1400px;
   background: transparent;
-  border: none;
+  border: 0;
   border-radius: 0;
   box-shadow: none;
   aspect-ratio: auto;
 }
 
-/* Horizontal track */
-
+/* Horizontal scrolling track */
 .slides {
-  --slide-size: clamp(280px, 48vw, 580px);
+  --slide-size: clamp(250px, 45vw, 430px);
 
   display: flex;
   align-items: center;
-  gap: 42px;
+  gap: 32px;
 
   width: 100%;
-  height: clamp(340px, 42vw, 520px);
+  height: 390px;
 
-  padding: 35px calc((100% - var(--slide-size)) / 2);
+  padding: 45px calc((100% - var(--slide-size)) / 2);
 
   overflow-x: auto;
   overflow-y: hidden;
@@ -887,105 +893,78 @@ nav a:hover{
   scroll-behavior: smooth;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
-
-  -webkit-mask-image:
-    linear-gradient(
-      90deg,
-      transparent 0%,
-      #000 13%,
-      #000 87%,
-      transparent 100%
-    );
-  mask-image:
-    linear-gradient(
-      90deg,
-      transparent 0%,
-      #000 13%,
-      #000 87%,
-      transparent 100%
-    );
 }
 
 .slides::-webkit-scrollbar {
   display: none;
 }
 
-/* Image cards */
-
+/* Individual images */
 .slide {
   flex: 0 0 var(--slide-size);
+  height: 270px;
 
-  height: 290px;
   position: relative;
-
   overflow: hidden;
-  border: none !important;
+
+  border: 0 !important;
   border-radius: 0 !important;
   outline: none;
+  box-shadow: none !important;
 
   scroll-snap-align: center;
 
-  transform: scale(.78) rotateY(24deg);
-  opacity: .55;
-  filter: saturate(.85);
+  transform: scale(.80) rotateY(20deg);
+  opacity: .65;
 
   transition:
-    transform .65s cubic-bezier(.22,1,.36,1),
-    opacity .65s ease,
-    filter .65s ease;
-
-  box-shadow: none !important;
+    transform .6s ease,
+    opacity .6s ease;
 }
 
-/* Opposite side perspective */
-
+/* Side images */
 .slide:nth-child(even) {
-  transform: scale(.78) rotateY(-24deg);
+  transform: scale(.80) rotateY(-20deg);
 }
 
 /* Center image */
-
 .slide.active {
   transform: scale(1) rotateY(0deg) !important;
   opacity: 1;
-  filter: saturate(1);
   z-index: 3;
 }
 
-/* Images */
-
+/* Complete image visible */
 .slide img {
   display: block;
   width: 100%;
   height: 100%;
 
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center;
 
-  border: none !important;
+  border: 0 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
 }
 
-/* Center image neighbours */
-
+/* Neighbour perspective */
 .slide:has(+ .slide.active) {
-  transform: scale(.82) rotateY(22deg);
+  transform: scale(.80) rotateY(20deg);
 }
 
 .slide.active + .slide {
-  transform: scale(.82) rotateY(-22deg);
+  transform: scale(.80) rotateY(-20deg);
 }
 
-/* Dots */
-
+/* Navigation dots */
 .dots {
   position: relative;
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   gap: 9px;
-
-  margin-top: 5px;
+  margin-top: 0;
   padding-bottom: 15px;
 }
 
@@ -993,18 +972,17 @@ nav a:hover{
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #9ca8b5;
+  background: #aab4c0;
   transition: .3s;
 }
 
 .dot.active {
-  width: 26px;
+  width: 25px;
   border-radius: 10px;
   background: #164a9c;
 }
 
-/* Mobile */
-
+/* Mobile responsive */
 @media (max-width: 600px) {
 
   .slider-section {
@@ -1028,11 +1006,11 @@ nav a:hover{
     flex-basis: var(--slide-size);
     height: 270px;
 
-    transform: scale(.80) rotateY(22deg);
+    transform: scale(.80) rotateY(20deg);
   }
 
   .slide:nth-child(even) {
-    transform: scale(.80) rotateY(-22deg);
+    transform: scale(.80) rotateY(-20deg);
   }
 
   .slide.active {
@@ -1040,13 +1018,14 @@ nav a:hover{
   }
 
   .slide:has(+ .slide.active) {
-    transform: scale(.80) rotateY(22deg);
+    transform: scale(.80) rotateY(20deg);
   }
 
   .slide.active + .slide {
-    transform: scale(.80) rotateY(-22deg);
+    transform: scale(.80) rotateY(-20deg);
   }
 }
+
 
 
 
