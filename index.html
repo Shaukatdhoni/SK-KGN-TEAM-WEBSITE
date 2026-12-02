@@ -849,8 +849,9 @@ nav a:hover{
 ========================================================= */
 
 .slider-section {
-  padding: 45px 0;
+  padding: 10px 0 0;
   overflow: hidden;
+  background: #f5f6fa;
 }
 
 .slider {
@@ -870,8 +871,9 @@ nav a:hover{
   gap: 28px;
   height: auto;
   width: 100%;
-  padding: 38px 22%;
+  padding: 12px 22%;
   overflow-x: auto;
+  overflow-y: hidden;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   scrollbar-width: none;
@@ -915,13 +917,14 @@ nav a:hover{
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   display: block;
   transform: none;
   transition: transform .7s ease;
 }
 
 .slide.active img {
-  transform: scale(1.02);
+  transform: scale(1);
 }
 
 .dots {
@@ -932,7 +935,8 @@ nav a:hover{
   display: flex;
   justify-content: center;
   gap: 8px;
-  margin-top: 12px;
+  margin-top: 5px;
+  padding-bottom: 5px;
   z-index: 10;
 }
 
@@ -950,14 +954,17 @@ nav a:hover{
   width: 25px;
 }
 
+/* Mobile Responsive */
+
 @media(max-width:600px) {
+
   .slider-section {
-    padding: 25px 0;
+    padding: 5px 0 0;
   }
 
   .slides {
     gap: 18px;
-    padding: 35px 20%;
+    padding: 12px 20%;
   }
 
   .slide {
@@ -972,7 +979,14 @@ nav a:hover{
   .slide.active {
     transform: scale(1) rotateY(0);
   }
+
+  .dots {
+    margin-top: 3px;
+    padding-bottom: 0;
+  }
 }
+
+/* Reduced Motion */
 
 @media(prefers-reduced-motion:reduce) {
   .slides {
@@ -983,6 +997,7 @@ nav a:hover{
     transition: none;
   }
 }
+
 
 
 
