@@ -3949,97 +3949,194 @@ SK KGN TEAM • Independent Private Assistance Service
 
 <script>
 
-/* 
+
 /* =========================================================
-   HORIZONTAL 3D SLIDER
+   SK KGN TEAM — INFINITE 3D HORIZONTAL SLIDER
 ========================================================= */
 
 let currentSlide = 0;
 
 const slides = document.getElementById("slides");
-const slideItems = document.querySelectorAll(".slide");
+const originalSlides = Array.from(
+  document.querySelectorAll("#slides .slide")
+);
 const dots = document.querySelectorAll(".dot");
 
-function goSlide(index) {
+const totalSlides = originalSlides.length;
 
-  if (!slides || !slideItems.length) return;
+let physicalSlides = [];
+let scrollTimer;
+let sliderTimer;
 
-  currentSlide = (index + slideItems.length) % slideItems.length;
+if (slides && totalSlides > 1) {
 
-  const item = slideItems[currentSlide];
+  // Clone last and first images for seamless looping
+  const lastClone = originalSlides[totalSlides - 1].cloneNode(true);
+  const firstClone = originalSlides[0].cloneNode(true);
 
-  slides.scrollTo({
-    left: item.offsetLeft - (slides.clientWidth - item.offsetWidth) / 2,
-    behavior: "smooth"
-  });
+  lastClone.classList.remove("active");
+  firstClone.classList.remove("active");
 
-  updateActiveSlide();
-}
+  slides.insertBefore(lastClone, slides.firstChild);
+  slides.appendChild(firstClone);
 
-function updateActiveSlide() {
+  physicalSlides = Array.from(
+    slides.querySelectorAll(".slide")
+  );
 
-  if (!slides) return;
+  function getSlidePosition(index) {
+    const item = physicalSlides[index];
 
-  const center = slides.scrollLeft + slides.clientWidth / 2;
+    return item.offsetLeft -
+      (slides.clientWidth - item.offsetWidth) / 2;
+  }
 
-  let nearest = 0;
-  let distance = Infinity;
+  function getNearestSlide() {
 
-  slideItems.forEach((slide, i) => {
+    const center = slides.scrollLeft +
+      slides.clientWidth / 2;
 
-    const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
-    const currentDistance = Math.abs(center - slideCenter);
+    let nearest = 0;
+    let distance = Infinity;
 
-    if (currentDistance < distance) {
-      distance = currentDistance;
-      nearest = i;
+    physicalSlides.forEach((item, index) => {
+
+      const itemCenter =
+        item.offsetLeft + item.offsetWidth / 2;
+
+      const currentDistance =
+        Math.abs(center - itemCenter);
+
+      if (currentDistance < distance) {
+        distance = currentDistance;
+        nearest = index;
+      }
+
+    });
+
+    return nearest;
+  }
+
+  function updateActiveSlide() {
+
+    const nearest = getNearestSlide();
+
+    currentSlide =
+      (nearest - 1 + totalSlides) % totalSlides;
+
+    physicalSlides.forEach((item, index) => {
+      item.classList.toggle(
+        "active",
+        index === nearest
+      );
+    });
+
+    dots.forEach((dot, index) => {
+      dot.classList.toggle(
+        "active",
+        index === currentSlide
+      );
+    });
+
+  }
+
+  function resetLoopPosition(index) {
+
+    slides.style.scrollBehavior = "auto";
+
+    slides.scrollLeft = getSlidePosition(index);
+
+    updateActiveSlide();
+
+    requestAnimationFrame(() => {
+      slides.style.scrollBehavior = "";
+    });
+
+  }
+
+  function goSlide(index) {
+
+    if (!slides || totalSlides < 2) return;
+
+    let target;
+
+    if (index >= totalSlides) {
+      target = totalSlides + 1;
+    } else if (index < 0) {
+      target = 0;
+    } else {
+      target = index + 1;
+    }
+
+    slides.scrollTo({
+      left: getSlidePosition(target),
+      behavior: "smooth"
+    });
+
+  }
+
+  // Detect scrolling and reset invisible clone positions
+  slides.addEventListener("scroll", () => {
+
+    clearTimeout(scrollTimer);
+
+    updateActiveSlide();
+
+    scrollTimer = setTimeout(() => {
+
+      const nearest = getNearestSlide();
+
+      if (nearest === 0) {
+        resetLoopPosition(totalSlides);
+      }
+
+      else if (nearest === totalSlides + 1) {
+        resetLoopPosition(1);
+      }
+
+      else {
+        updateActiveSlide();
+      }
+
+    }, 150);
+
+  }, { passive: true });
+
+  // Start from the first original image
+  resetLoopPosition(1);
+
+  // Automatic infinite sliding
+  function startSlider() {
+
+    clearInterval(sliderTimer);
+
+    sliderTimer = setInterval(() => {
+
+      if (!document.hidden) {
+        goSlide(currentSlide + 1);
+      }
+
+    }, 4500);
+
+  }
+
+  startSlider();
+
+  document.addEventListener("visibilitychange", () => {
+
+    if (document.hidden) {
+      clearInterval(sliderTimer);
+    } else {
+      startSlider();
     }
 
   });
 
-  currentSlide = nearest;
-
-  slideItems.forEach((slide, i) => {
-    slide.classList.toggle("active", i === nearest);
+  window.addEventListener("resize", () => {
+    resetLoopPosition(currentSlide + 1);
   });
 
-  dots.forEach((dot, i) => {
-    dot.classList.toggle("active", i === nearest);
-  });
 }
-
-let scrollTimer;
-
-slides.addEventListener("scroll", () => {
-
-  clearTimeout(scrollTimer);
-
-  scrollTimer = setTimeout(updateActiveSlide, 50);
-
-}, { passive: true });
-
-let sliderTimer = setInterval(() => {
-
-  if (!document.hidden) {
-    goSlide(currentSlide + 1);
-  }
-
-}, 4500);
-
-document.addEventListener("visibilitychange", () => {
-
-  if (document.hidden) {
-    clearInterval(sliderTimer);
-  } else {
-    sliderTimer = setInterval(() => {
-      goSlide(currentSlide + 1);
-    }, 4500);
-  }
-
-});
-
-window.addEventListener("resize", updateActiveSlide);
-
 
 
 /* =========================================================
