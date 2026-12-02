@@ -842,74 +842,147 @@ nav a:hover{
 }
 
 
+
 /* =========================================================
-   SLIDER
+   SK KGN TEAM — HORIZONTAL 3D IMAGE SLIDER
 ========================================================= */
 
-.slider-section{
-  padding:35px 0;
+.slider-section {
+  padding: 45px 0;
+  overflow: hidden;
 }
 
-.slider{
-  position:relative;
-  overflow:hidden;
-  border-radius:22px;
-  background:#111827;
-  aspect-ratio:16/5;
-  box-shadow:0 18px 45px rgba(15,23,42,.12);
+.slider {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: transparent;
+  border-radius: 0;
+  aspect-ratio: auto;
+  box-shadow: none;
+  perspective: 1100px;
 }
 
-.slides{
-  display:flex;
-  height:100%;
-  transition:transform .85s cubic-bezier(.22,1,.36,1);
+.slides {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: auto;
+  width: 100%;
+  padding: 38px 22%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
 }
 
-.slide{
-  min-width:100%;
-  height:100%;
-  overflow:hidden;
-  cursor:pointer;
-  position:relative;
+.slides::-webkit-scrollbar {
+  display: none;
 }
 
-.slide img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
-  transform:scale(1.02);
-  transition:transform 5s ease;
+.slide {
+  flex: 0 0 clamp(250px, 55vw, 620px);
+  aspect-ratio: 16 / 9;
+  height: auto;
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  cursor: pointer;
+  scroll-snap-align: center;
+  transform: scale(.82) rotateY(18deg);
+  opacity: .58;
+  filter: saturate(.85);
+  transition:
+    transform .65s cubic-bezier(.22,1,.36,1),
+    opacity .65s ease,
+    filter .65s ease;
 }
 
-.slide.active img{
-  transform:scale(1.08);
+.slide:nth-child(even) {
+  transform: scale(.82) rotateY(-18deg);
 }
 
-.dots{
-  position:absolute;
-  bottom:15px;
-  left:50%;
-  transform:translateX(-50%);
-  display:flex;
-  gap:7px;
-  z-index:10;
+.slide.active {
+  transform: scale(1) rotateY(0);
+  opacity: 1;
+  filter: saturate(1);
+  z-index: 2;
 }
 
-.dot{
-  width:8px;
-  height:8px;
-  border-radius:50%;
-  background:#fff8;
-  cursor:pointer;
-  transition:.35s;
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: none;
+  transition: transform .7s ease;
 }
 
-.dot.active{
-  background:#fff;
-  width:24px;
-  border-radius:10px;
+.slide.active img {
+  transform: scale(1.02);
 }
+
+.dots {
+  position: relative;
+  bottom: auto;
+  left: auto;
+  transform: none;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+  z-index: 10;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 20px;
+  background: #b8c3d1;
+  cursor: pointer;
+  transition: .35s;
+}
+
+.dot.active {
+  background: #164a9c;
+  width: 25px;
+}
+
+@media(max-width:600px) {
+  .slider-section {
+    padding: 25px 0;
+  }
+
+  .slides {
+    gap: 18px;
+    padding: 35px 20%;
+  }
+
+  .slide {
+    flex-basis: 65vw;
+    transform: scale(.82) rotateY(16deg);
+  }
+
+  .slide:nth-child(even) {
+    transform: scale(.82) rotateY(-16deg);
+  }
+
+  .slide.active {
+    transform: scale(1) rotateY(0);
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .slides {
+    scroll-behavior: auto;
+  }
+
+  .slide {
+    transition: none;
+  }
+}
+
 
 
 /* =========================================================
