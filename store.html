@@ -741,8 +741,7 @@ function prepareAcknowledgement(complaint, complaintId, paymentId, data) {
     .trim();
 
   const plan = String(complaint.plan || "");
-  const planAmounts = {
-    Test: "₹1",
+  const planAmounts = {    
     Basic: "₹99",
     Advance: "₹199",
     Premium: "₹299"
