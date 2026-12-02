@@ -1391,6 +1391,15 @@ function maskMobile(number) {
 }
 
 /* APPROVED ADVOCATES */
+function approvedFullMobile(a) {
+  const original = applications.find(x =>
+    x.id === (a.applicationId || a.id)
+  );
+
+  return original
+    ? applicantMobile(original)
+    : val(a,["mobile","phone","mobileNumber","contact","mobileMasked"]);
+}
 function renderApproved() {
   const search = $("approvedSearch").value.toLowerCase().trim();
   const district = $("approvedDistrict").value.toLowerCase().trim();
