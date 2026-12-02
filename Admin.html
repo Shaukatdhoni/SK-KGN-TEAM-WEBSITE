@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,528 +7,689 @@
 
 <style>
 :root {
-  --blue:#2563eb;
-  --blue-dark:#1d4ed8;
-  --blue-light:#eff6ff;
-  --black:#111827;
-  --text:#374151;
-  --muted:#6b7280;
-  --border:#e5e7eb;
-  --bg:#f8fafc;
-  --white:#ffffff;
-  --green:#15803d;
-  --orange:#c2410c;
-  --red:#dc2626;
+  --blue: #2563eb;
+  --blue-dark: #1d4ed8;
+  --blue-light: #eff6ff;
+  --black: #111827;
+  --text: #374151;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --bg: #f8fafc;
+  --white: #ffffff;
+  --green: #15803d;
+  --orange: #c2410c;
+  --red: #dc2626;
 }
 
-*{margin:0;padding:0;box-sizing:border-box}
-
-body{
-  font-family:Arial,Helvetica,sans-serif;
-  background:var(--bg);
-  color:var(--black);
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--black);
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
 
 /* LOGIN */
 
-.login-screen{
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
-  background:#f8fafc;
+.login-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #f8fafc;
 }
 
-.login-card{
-  width:100%;
-  max-width:390px;
-  background:white;
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:35px;
-  box-shadow:0 8px 30px rgba(15,23,42,.06);
+.login-card {
+  width: 100%;
+  max-width: 390px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 35px;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, .06);
 }
 
-.brand-mark{
-  width:48px;
-  height:48px;
-  border-radius:12px;
-  background:var(--blue);
-  color:white;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-weight:800;
-  font-size:17px;
-  margin-bottom:20px;
+.brand-mark {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--blue);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 17px;
+  margin-bottom: 20px;
 }
 
-.login-card h1{font-size:24px;margin-bottom:7px}
-.login-card p{color:var(--muted);font-size:13px;margin-bottom:25px}
-
-.field{margin-bottom:17px}
-.field label{
-  display:block;
-  font-size:13px;
-  font-weight:700;
-  margin-bottom:7px;
+.login-card h1 {
+  font-size: 24px;
+  margin-bottom: 7px;
 }
 
-.field input,.field select,.field textarea{
-  width:100%;
-  padding:12px;
-  border:1px solid var(--border);
-  border-radius:8px;
-  outline:none;
-  background:white;
-  color:var(--black);
+.login-card p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 25px;
 }
 
-.field input:focus,.field select:focus,.field textarea:focus{
-  border-color:var(--blue);
-  box-shadow:0 0 0 3px rgba(37,99,235,.10);
+.field {
+  margin-bottom: 17px;
 }
 
-.btn{
-  border:0;
-  border-radius:8px;
-  padding:11px 16px;
-  font-size:13px;
-  font-weight:700;
-  transition:.2s;
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 7px;
 }
 
-.btn-blue{background:var(--blue);color:white}
-.btn-blue:hover{background:var(--blue-dark)}
-.btn-light{background:var(--blue-light);color:var(--blue)}
-.btn-danger{background:#fef2f2;color:var(--red)}
-.btn-success{background:#f0fdf4;color:var(--green)}
-.btn-full{width:100%}
-.message{font-size:13px;margin-top:14px;color:var(--red)}
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  background: white;
+  color: var(--black);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(37,99,235,.10);
+}
+
+.btn {
+  border: 0;
+  border-radius: 8px;
+  padding: 11px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .2s;
+}
+
+.btn-blue {
+  background: var(--blue);
+  color: white;
+}
+
+.btn-blue:hover {
+  background: var(--blue-dark);
+}
+
+.btn-light {
+  background: var(--blue-light);
+  color: var(--blue);
+}
+
+.btn-danger {
+  background: #fef2f2;
+  color: var(--red);
+}
+
+.btn-success {
+  background: #f0fdf4;
+  color: var(--green);
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.message {
+  font-size: 13px;
+  margin-top: 14px;
+  color: var(--red);
+}
 
 /* DASHBOARD */
 
-.dashboard{display:none;min-height:100vh}
-
-.sidebar{
-  position:fixed;
-  top:0;
-  left:0;
-  bottom:0;
-  width:245px;
-  background:white;
-  border-right:1px solid var(--border);
-  padding:24px 16px;
-  z-index:20;
+.dashboard {
+  display: none;
+  min-height: 100vh;
 }
 
-.sidebar-brand{
-  display:flex;
-  align-items:center;
-  gap:11px;
-  padding:0 8px 27px;
-  border-bottom:1px solid var(--border);
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 245px;
+  background: white;
+  border-right: 1px solid var(--border);
+  padding: 24px 16px;
+  z-index: 20;
 }
 
-.sidebar-brand .brand-mark{margin:0;flex-shrink:0}
-.sidebar-brand strong{font-size:15px}
-
-.sidebar-brand small{
-  display:block;
-  font-size:11px;
-  color:var(--muted);
-  margin-top:4px;
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 8px 27px;
+  border-bottom: 1px solid var(--border);
 }
 
-.nav-heading{
-  font-size:10px;
-  font-weight:800;
-  color:#9ca3af;
-  letter-spacing:1px;
-  padding:24px 10px 10px;
+.sidebar-brand .brand-mark {
+  margin: 0;
+  flex-shrink: 0;
 }
 
-.nav-item{
-  width:100%;
-  display:flex;
-  align-items:center;
-  gap:11px;
-  padding:12px;
-  margin-bottom:5px;
-  border:0;
-  border-radius:8px;
-  color:var(--text);
-  background:transparent;
-  text-align:left;
-  font-size:13px;
-  font-weight:600;
+.sidebar-brand strong {
+  font-size: 15px;
 }
 
-.nav-item:hover{background:#f3f6fb}
-.nav-item.active{background:var(--blue-light);color:var(--blue)}
-
-.nav-count{
-  margin-left:auto;
-  font-size:11px;
-  background:#e5e7eb;
-  padding:3px 7px;
-  border-radius:20px;
+.sidebar-brand small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 4px;
 }
 
-.sidebar-bottom{
-  position:absolute;
-  bottom:20px;
-  left:16px;
-  right:16px;
+.nav-heading {
+  font-size: 10px;
+  font-weight: 800;
+  color: #9ca3af;
+  letter-spacing: 1px;
+  padding: 24px 10px 10px;
 }
 
-.logout-btn{
-  width:100%;
-  background:#fef2f2;
-  color:var(--red);
-  border:0;
-  border-radius:8px;
-  padding:12px;
-  font-weight:700;
+.nav-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px;
+  margin-bottom: 5px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--text);
+  background: transparent;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
 }
 
-.main{
-  margin-left:245px;
-  padding:28px;
-  max-width:1600px;
+.nav-item:hover {
+  background: #f3f6fb;
 }
 
-.topbar{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-  margin-bottom:27px;
+.nav-item.active {
+  background: var(--blue-light);
+  color: var(--blue);
 }
 
-.topbar h1{font-size:25px;font-weight:800}
-.topbar p{color:var(--muted);font-size:13px;margin-top:6px}
+.nav-count {
+  margin-left: auto;
+  font-size: 11px;
+  background: #e5e7eb;
+  padding: 3px 7px;
+  border-radius: 20px;
+}
 
-.admin-badge{
-  background:var(--blue-light);
-  color:var(--blue);
-  font-size:12px;
-  font-weight:700;
-  padding:9px 13px;
-  border-radius:7px;
+.sidebar-bottom {
+  position: absolute;
+  bottom: 20px;
+  left: 16px;
+  right: 16px;
+}
+
+.logout-btn {
+  width: 100%;
+  background: #fef2f2;
+  color: var(--red);
+  border: 0;
+  border-radius: 8px;
+  padding: 12px;
+  font-weight: 700;
+}
+
+.main {
+  margin-left: 245px;
+  padding: 28px;
+  max-width: 1600px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 27px;
+}
+
+.topbar h1 {
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.topbar p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.admin-badge {
+  background: var(--blue-light);
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 9px 13px;
+  border-radius: 7px;
 }
 
 /* STATS */
 
-.stats{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:16px;
-  margin-bottom:25px;
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 25px;
 }
 
-.stat-card{
-  background:white;
-  border:1px solid var(--border);
-  border-radius:11px;
-  padding:19px;
+.stat-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 19px;
 }
 
-.stat-card small{
-  color:var(--muted);
-  font-size:12px;
-  font-weight:600;
+.stat-card small {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
 }
 
-.stat-card h2{font-size:28px;margin-top:11px}
+.stat-card h2 {
+  font-size: 28px;
+  margin-top: 11px;
+}
 
-.stat-card .stat-line{
-  width:30px;
-  height:3px;
-  background:var(--blue);
-  border-radius:10px;
-  margin-top:12px;
+.stat-card .stat-line {
+  width: 30px;
+  height: 3px;
+  background: var(--blue);
+  border-radius: 10px;
+  margin-top: 12px;
 }
 
 /* CONTENT */
 
-.content-card{
-  background:white;
-  border:1px solid var(--border);
-  border-radius:12px;
-  overflow:hidden;
+.content-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
 }
 
-.content-header{
-  padding:20px;
-  border-bottom:1px solid var(--border);
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  flex-wrap:wrap;
+.content-header {
+  padding: 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
 }
 
-.content-header h2{font-size:17px}
-.content-header p{color:var(--muted);font-size:12px;margin-top:5px}
-
-.filters{
-  padding:16px 20px;
-  display:grid;
-  grid-template-columns:2fr 1fr 1fr 1fr;
-  gap:10px;
-  border-bottom:1px solid var(--border);
+.content-header h2 {
+  font-size: 17px;
 }
 
-.filters input,.filters select{
-  width:100%;
-  padding:11px;
-  border:1px solid var(--border);
-  border-radius:8px;
-  outline:none;
-  background:white;
-  font-size:12px;
+.content-header p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 5px;
 }
 
-.filters input:focus,.filters select:focus{border-color:var(--blue)}
-
-.table-wrap{width:100%;overflow-x:auto}
-
-table{
-  width:100%;
-  border-collapse:collapse;
-  min-width:760px;
+.filters {
+  padding: 16px 20px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 10px;
+  border-bottom: 1px solid var(--border);
 }
 
-th{
-  background:#f8fafc;
-  color:#6b7280;
-  font-size:11px;
-  text-transform:uppercase;
-  letter-spacing:.4px;
-  text-align:left;
-  padding:14px 17px;
-  white-space:nowrap;
+.filters input,
+.filters select {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  background: white;
+  font-size: 12px;
 }
 
-td{
-  padding:15px 17px;
-  border-top:1px solid #f0f1f3;
-  font-size:12px;
-  color:var(--text);
+.filters input:focus,
+.filters select:focus {
+  border-color: var(--blue);
 }
 
-tbody tr:hover{background:#fafcff}
-
-.applicant-name{
-  color:var(--black);
-  font-weight:700;
-  font-size:13px;
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
 }
 
-.applicant-sub{
-  color:var(--muted);
-  font-size:11px;
-  margin-top:4px;
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 760px;
 }
 
-.status{
-  display:inline-block;
-  padding:5px 9px;
-  border-radius:20px;
-  font-size:10px;
-  font-weight:800;
+th {
+  background: #f8fafc;
+  color: #6b7280;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+  text-align: left;
+  padding: 14px 17px;
+  white-space: nowrap;
 }
 
-.status-pending{background:#fff7ed;color:var(--orange)}
-.status-approved{background:#f0fdf4;color:var(--green)}
-.status-rejected{background:#fef2f2;color:var(--red)}
-.status-other{background:#f3f4f6;color:#4b5563}
-
-.action-btn{
-  padding:7px 11px;
-  border:0;
-  border-radius:6px;
-  color:var(--blue);
-  background:var(--blue-light);
-  font-size:11px;
-  font-weight:700;
+td {
+  padding: 15px 17px;
+  border-top: 1px solid #f0f1f3;
+  font-size: 12px;
+  color: var(--text);
 }
 
-.empty-state{
-  text-align:center;
-  padding:45px 15px;
-  color:var(--muted);
-  font-size:13px;
+tbody tr:hover {
+  background: #fafcff;
 }
 
-.loading{
-  text-align:center;
-  padding:35px;
-  color:var(--muted);
-  font-size:13px;
+.applicant-name {
+  color: var(--black);
+  font-weight: 700;
+  font-size: 13px;
 }
 
-/* MODALS */
-
-.modal-backdrop{
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:100;
-  background:rgba(15,23,42,.48);
-  padding:20px;
-  overflow-y:auto;
-  align-items:center;
-  justify-content:center;
+.applicant-sub {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 4px;
 }
 
-.modal{
-  background:white;
-  width:100%;
-  max-width:650px;
-  border-radius:13px;
-  overflow:hidden;
-  margin:auto;
+.status {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 800;
 }
 
-.modal-header{
-  padding:20px 23px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  border-bottom:1px solid var(--border);
+.status-pending {
+  background: #fff7ed;
+  color: var(--orange);
 }
 
-.modal-header h2{font-size:18px}
-
-.close-modal{
-  border:0;
-  background:#f3f4f6;
-  width:31px;
-  height:31px;
-  border-radius:7px;
-  font-size:20px;
+.status-approved {
+  background: #f0fdf4;
+  color: var(--green);
 }
 
-.modal-body{padding:22px}
-
-.details-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:17px;
+.status-rejected {
+  background: #fef2f2;
+  color: var(--red);
 }
 
-.detail-item{
-  border-bottom:1px solid #f0f1f3;
-  padding-bottom:11px;
-  min-width:0;
+.status-other {
+  background: #f3f4f6;
+  color: #4b5563;
 }
 
-.detail-item small{
-  display:block;
-  color:var(--muted);
-  font-size:11px;
-  margin-bottom:6px;
+.action-btn {
+  padding: 7px 11px;
+  border: 0;
+  border-radius: 6px;
+  color: var(--blue);
+  background: var(--blue-light);
+  font-size: 11px;
+  font-weight: 700;
 }
 
-.detail-item strong{
-  font-size:13px;
-  overflow-wrap:anywhere;
+.empty-state {
+  text-align: center;
+  padding: 45px 15px;
+  color: var(--muted);
+  font-size: 13px;
 }
 
-.remark-area{margin-top:22px}
-.remark-area label{
-  display:block;
-  font-size:12px;
-  font-weight:700;
-  margin-bottom:8px;
+.loading {
+  text-align: center;
+  padding: 35px;
+  color: var(--muted);
+  font-size: 13px;
 }
 
-.remark-area textarea{
-  width:100%;
-  min-height:80px;
-  resize:vertical;
-  border:1px solid var(--border);
-  border-radius:8px;
-  padding:11px;
-  outline:none;
+/* MODAL */
+
+.modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(15,23,42,.48);
+  padding: 20px;
+  overflow-y: auto;
+  align-items: center;
+  justify-content: center;
 }
 
-.modal-footer{
-  padding:16px 22px;
-  border-top:1px solid var(--border);
-  display:flex;
-  gap:9px;
-  justify-content:flex-end;
-  flex-wrap:wrap;
+.modal {
+  background: white;
+  width: 100%;
+  max-width: 650px;
+  border-radius: 13px;
+  overflow: hidden;
+  margin: auto;
 }
 
-.modal-footer a{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  text-decoration:none;
+.modal-header {
+  padding: 20px 23px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
 }
 
-.toast{
-  position:fixed;
-  bottom:22px;
-  right:22px;
-  z-index:200;
-  background:#111827;
-  color:white;
-  padding:13px 18px;
-  border-radius:8px;
-  font-size:13px;
-  display:none;
-  max-width:calc(100% - 44px);
+.modal-header h2 {
+  font-size: 18px;
 }
 
-.mobile-menu{
-  display:none;
-  border:1px solid var(--border);
-  background:white;
-  border-radius:7px;
-  padding:8px 11px;
-  font-size:18px;
+.close-modal {
+  border: 0;
+  background: #f3f4f6;
+  width: 31px;
+  height: 31px;
+  border-radius: 7px;
+  font-size: 20px;
 }
 
-@media(max-width:1000px){
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .filters{grid-template-columns:1fr 1fr}
+.modal-body {
+  padding: 22px;
 }
 
-@media(max-width:700px){
-  .sidebar{
-    transform:translateX(-100%);
-    transition:.25s;
-    box-shadow:8px 0 25px rgba(0,0,0,.08);
+.details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 17px;
+}
+
+.detail-item {
+  border-bottom: 1px solid #f0f1f3;
+  padding-bottom: 11px;
+  min-width: 0;
+}
+
+.detail-item small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-bottom: 6px;
+}
+
+.detail-item strong {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.remark-area {
+  margin-top: 22px;
+}
+
+.remark-area label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.remark-area textarea {
+  width: 100%;
+  min-height: 80px;
+  resize: vertical;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 11px;
+  outline: none;
+}
+
+.modal-footer {
+  padding: 16px 22px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 9px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.toast {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 200;
+  background: #111827;
+  color: white;
+  padding: 13px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  display: none;
+  max-width: calc(100% - 44px);
+}
+
+.mobile-menu {
+  display: none;
+  border: 1px solid var(--border);
+  background: white;
+  border-radius: 7px;
+  padding: 8px 11px;
+  font-size: 18px;
+}
+
+@media(max-width: 1000px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
   }
 
-  .sidebar.open{transform:translateX(0)}
-  .main{margin-left:0;padding:18px 13px}
-  .mobile-menu{display:block}
-  .topbar{align-items:flex-start}
-  .topbar h1{font-size:21px}
-  .admin-badge{display:none}
-  .stats{gap:10px}
-  .stat-card{padding:14px}
-  .stat-card h2{font-size:24px}
-  .filters{grid-template-columns:1fr;padding:13px}
-  .content-header{padding:16px}
-  .details-grid{grid-template-columns:1fr 1fr;gap:13px}
-  .modal-body{padding:17px}
-  .modal-footer{justify-content:stretch}
-  .modal-footer button,.modal-footer a{flex:1}
+  .filters {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
-@media(max-width:380px){
-  .details-grid{grid-template-columns:1fr}
+@media(max-width: 700px) {
+  .sidebar {
+    transform: translateX(-100%);
+    transition: .25s;
+    box-shadow: 8px 0 25px rgba(0,0,0,.08);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .main {
+    margin-left: 0;
+    padding: 18px 13px;
+  }
+
+  .mobile-menu {
+    display: block;
+  }
+
+  .topbar {
+    align-items: flex-start;
+  }
+
+  .topbar h1 {
+    font-size: 21px;
+  }
+
+  .admin-badge {
+    display: none;
+  }
+
+  .stats {
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 14px;
+  }
+
+  .stat-card h2 {
+    font-size: 24px;
+  }
+
+  .filters {
+    grid-template-columns: 1fr;
+    padding: 13px;
+  }
+
+  .content-header {
+    padding: 16px;
+  }
+
+  .details-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+  }
+
+  .modal-body {
+    padding: 17px;
+  }
+
+  .modal-footer {
+    justify-content: stretch;
+  }
+
+  .modal-footer button {
+    flex: 1;
+  }
+}
+
+@media(max-width: 380px) {
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
 }
 </style>
 </head>
@@ -596,12 +756,6 @@ tbody tr:hover{background:#fafcff}
       ✕ Rejected
     </button>
 
-    <!-- NEW: CONSULTATION NAVIGATION -->
-    <button class="nav-item" data-filter="consultations">
-      ☎ Consultation Bookings
-      <span class="nav-count" id="consultationNavCount">0</span>
-    </button>
-
     <div class="sidebar-bottom">
       <button class="logout-btn" id="logoutBtn">↪ Sign Out</button>
     </div>
@@ -613,16 +767,15 @@ tbody tr:hover{background:#fafcff}
       <div style="display:flex;align-items:flex-start;gap:12px;">
         <button class="mobile-menu" id="mobileMenu">☰</button>
         <div>
-          <h1 id="dashboardTitle">Admin Dashboard</h1>
-          <p id="dashboardSubtitle">Manage advocate registration applications.</p>
+          <h1>Admin Dashboard</h1>
+          <p>Manage advocate registration applications.</p>
         </div>
       </div>
 
       <div class="admin-badge">● ADMIN PANEL</div>
     </header>
 
-    <!-- EXISTING APPLICATION STATS -->
-    <section class="stats" id="applicationStats">
+    <section class="stats">
       <div class="stat-card">
         <small>TOTAL APPLICATIONS</small>
         <h2 id="totalCount">0</h2>
@@ -648,8 +801,7 @@ tbody tr:hover{background:#fafcff}
       </div>
     </section>
 
-    <!-- EXISTING APPLICATIONS SECTION -->
-    <section class="content-card" id="applicationsSection">
+    <section class="content-card">
       <div class="content-header">
         <div>
           <h2 id="listTitle">All Applications</h2>
@@ -700,56 +852,10 @@ tbody tr:hover{background:#fafcff}
       </div>
     </section>
 
-    <!-- NEW: CONSULTATION BOOKINGS SECTION -->
-    <section class="content-card" id="consultationsSection" style="display:none;">
-      <div class="content-header">
-        <div>
-          <h2>Consultation Bookings</h2>
-          <p>View paid legal consultation bookings.</p>
-        </div>
-
-        <button class="btn btn-light" id="refreshConsultations">
-          ↻ Refresh
-        </button>
-      </div>
-
-      <div class="filters" style="grid-template-columns:1fr;">
-        <input
-          type="search"
-          id="consultationSearch"
-          placeholder="Search booking ID, customer, mobile or advocate..."
-        >
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Booking ID</th>
-              <th>Customer</th>
-              <th>Mobile</th>
-              <th>Advocate</th>
-              <th>Platform Fee</th>
-              <th>Payment</th>
-              <th>Booking Status</th>
-              <th>Date</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-
-          <tbody id="consultationsTable">
-            <tr>
-              <td colspan="9" class="loading">Consultation bookings will load here.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
   </main>
 </div>
 
-<!-- EXISTING APPLICATION MODAL -->
+<!-- APPLICATION MODAL -->
 
 <div class="modal-backdrop" id="modalBackdrop">
   <div class="modal">
@@ -775,34 +881,6 @@ tbody tr:hover{background:#fafcff}
       <button class="btn btn-light" id="saveRemarkBtn">Save Remark</button>
       <button class="btn btn-danger" id="rejectBtn">Reject</button>
       <button class="btn btn-blue" id="approveBtn">Approve & Publish</button>
-    </div>
-
-  </div>
-</div>
-
-<!-- NEW: CONSULTATION DETAILS MODAL -->
-
-<div class="modal-backdrop" id="consultationModal">
-  <div class="modal">
-
-    <div class="modal-header">
-      <div>
-        <h2>Consultation Booking Details</h2>
-        <p style="font-size:11px;color:#6b7280;margin-top:5px;"
-           id="consultationModalSubtitle"></p>
-      </div>
-      <button class="close-modal" id="closeConsultationModal">×</button>
-    </div>
-
-    <div class="modal-body">
-      <div class="details-grid" id="consultationDetailsGrid"></div>
-    </div>
-
-    <div class="modal-footer">
-      <a class="btn btn-light" id="consultationCall" href="#">Call Customer</a>
-      <a class="btn btn-success" id="consultationWhatsApp"
-         href="#" target="_blank" rel="noopener">WhatsApp</a>
-      <button class="btn btn-blue" id="closeConsultationButton">Close</button>
     </div>
 
   </div>
@@ -834,10 +912,10 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 
-/* FIREBASE CONFIG - PRESERVED */
+/* FIREBASE CONFIG */
 
 const firebaseConfig = {
-  apiKey: apiKey: "AIzaSyAOdyFtVEoAeVd1TnWjaYXRkPBPTZ9oHKVQ",
+  apiKey: "AIzaSyAOdyFtVEoAeVd1TnWjaXrkPBPTz9oHKVQ",
   authDomain: "sk-kgn-team.firebaseapp.com",
   databaseURL: "https://sk-kgn-team-default-rtdb.asia-southeast1.firebasedatabase.app",
   projectId: "sk-kgn-team",
@@ -863,16 +941,9 @@ const loginBtn = document.getElementById("loginBtn");
 const tableBody = document.getElementById("applicationsTable");
 const modalBackdrop = document.getElementById("modalBackdrop");
 
-const applicationsSection = document.getElementById("applicationsSection");
-const consultationsSection = document.getElementById("consultationsSection");
-const applicationStats = document.getElementById("applicationStats");
-
 let applications = [];
 let selectedApplication = null;
 let currentFilter = "all";
-
-/* NEW: CONSULTATION DATA */
-let consultations = [];
 
 
 /* HELPERS */
@@ -985,7 +1056,7 @@ function getEnrolment(a) {
 }
 
 
-/* LOGIN - PRESERVED */
+/* LOGIN */
 
 loginForm.addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -1023,9 +1094,6 @@ onAuthStateChanged(auth, async (user) => {
   } else {
     dashboard.style.display = "none";
     loginScreen.style.display = "flex";
-
-    consultations = [];
-    document.getElementById("consultationNavCount").textContent = "0";
   }
 });
 
@@ -1037,7 +1105,7 @@ document.getElementById("logoutBtn").addEventListener("click", async () => {
 });
 
 
-/* LOAD APPLICATIONS - PRESERVED */
+/* LOAD APPLICATIONS */
 
 async function loadApplications() {
   tableBody.innerHTML = `
@@ -1069,7 +1137,7 @@ async function loadApplications() {
 }
 
 
-/* STATS - PRESERVED */
+/* STATS */
 
 function updateStats() {
   const total = applications.length;
@@ -1094,301 +1162,17 @@ function updateStats() {
 }
 
 
-/* NEW: CONSULTATION DATE HELPERS */
-
-function getConsultationDate(item) {
-  const raw = item.createdAt || item.timestamp || item.date;
-
-  if (!raw) return null;
-
-  if (typeof raw.toDate === "function") return raw.toDate();
-
-  if (raw.seconds) return new Date(raw.seconds * 1000);
-
-  const date = new Date(raw);
-
-  return isNaN(date.getTime()) ? null : date;
-}
-
-function formatConsultationDate(item) {
-  const date = getConsultationDate(item);
-
-  if (!date) return "—";
-
-  return date.toLocaleString("en-IN", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit"
-  });
-}
-
-
-/* NEW: LOAD CONSULTATION BOOKINGS */
-
-async function loadConsultations() {
-  const table = document.getElementById("consultationsTable");
-
-  table.innerHTML = `
-    <tr>
-      <td colspan="9" class="loading">Loading consultation bookings...</td>
-    </tr>
-  `;
-
-  try {
-    const snapshot = await getDocs(
-      collection(db, "advocateConsultations")
-    );
-
-    consultations = snapshot.docs.map(item => ({
-      id: item.id,
-      ...item.data()
-    }));
-
-    document.getElementById("consultationNavCount").textContent =
-      consultations.length;
-
-    renderConsultations();
-
-  } catch (error) {
-    console.error("Consultation load error:", error);
-
-    table.innerHTML = `
-      <tr>
-        <td colspan="9" class="empty-state">
-          Unable to load consultation bookings.
-          <br><br>
-          ${escapeHTML(error.message)}
-          <br><br>
-          Check Firestore read permissions for advocateConsultations.
-        </td>
-      </tr>
-    `;
-  }
-}
-
-
-/* NEW: RENDER CONSULTATION BOOKINGS */
-
-function renderConsultations() {
-  const table = document.getElementById("consultationsTable");
-
-  const search = document.getElementById("consultationSearch")
-    .value.trim().toLowerCase();
-
-  const records = [...consultations]
-    .filter(item => {
-      const searchable = [
-        item.bookingId,
-        item.customerName,
-        item.customerMobile,
-        item.advocateName,
-        item.advocateId,
-        item.razorpayPaymentId,
-        item.paymentLinkId,
-        item.referenceId
-      ].join(" ").toLowerCase();
-
-      return searchable.includes(search);
-    })
-    .sort((a, b) => {
-      return (getConsultationDate(b)?.getTime() || 0) -
-             (getConsultationDate(a)?.getTime() || 0);
-    });
-
-  if (!records.length) {
-    table.innerHTML = `
-      <tr>
-        <td colspan="9" class="empty-state">
-          No consultation bookings found.
-        </td>
-      </tr>
-    `;
-    return;
-  }
-
-  table.innerHTML = records.map((item, index) => {
-    const paymentStatus = String(item.paymentStatus || "Unknown");
-    const isPaid = paymentStatus.toLowerCase() === "completed";
-
-    const paymentClass = isPaid
-      ? "status-approved"
-      : "status-pending";
-
-    return `
-      <tr>
-        <td>
-          <div class="applicant-name">
-            ${escapeHTML(item.bookingId || item.id)}
-          </div>
-        </td>
-
-        <td>
-          <div class="applicant-name">
-            ${escapeHTML(item.customerName || "—")}
-          </div>
-        </td>
-
-        <td>${escapeHTML(item.customerMobile || "—")}</td>
-
-        <td>${escapeHTML(item.advocateName || "—")}</td>
-
-        <td><strong>₹${escapeHTML(item.amount ?? 99)}</strong></td>
-
-        <td>
-          <span class="status ${paymentClass}">
-            ${escapeHTML(paymentStatus)}
-          </span>
-        </td>
-
-        <td>
-          <span class="status status-other">
-            ${escapeHTML(item.status || "—")}
-          </span>
-        </td>
-
-        <td>${escapeHTML(formatConsultationDate(item))}</td>
-
-        <td>
-          <button class="action-btn" data-consultation-id="${escapeHTML(item.id)}">
-            View Details
-          </button>
-        </td>
-      </tr>
-    `;
-  }).join("");
-
-  table.querySelectorAll("[data-consultation-id]").forEach(button => {
-    button.addEventListener("click", () => {
-      const item = consultations.find(
-        record => record.id === button.dataset.consultationId
-      );
-
-      if (item) openConsultationDetails(item);
-    });
-  });
-}
-
-
-/* NEW: CONSULTATION DETAILS */
-
-function openConsultationDetails(item) {
-  const fields = [
-    ["Booking ID", item.bookingId || item.id],
-    ["Customer Name", item.customerName],
-    ["Customer Mobile", item.customerMobile],
-    ["Advocate Name", item.advocateName],
-    ["Advocate ID", item.advocateId],
-    ["Platform Fee", "₹" + (item.amount ?? 99)],
-    ["Currency", item.currency || "INR"],
-    ["Payment Status", item.paymentStatus],
-    ["Booking Status", item.status],
-    ["Booking Date", formatConsultationDate(item)],
-    ["Razorpay Payment ID", item.razorpayPaymentId],
-    ["Payment Link ID", item.paymentLinkId],
-    ["Reference ID", item.referenceId]
-  ];
-
-  document.getElementById("consultationModalSubtitle").textContent =
-    "Booking ID: " + (item.bookingId || item.id);
-
-  document.getElementById("consultationDetailsGrid").innerHTML =
-    fields.map(([label, val]) => `
-      <div class="detail-item">
-        <small>${escapeHTML(label)}</small>
-        <strong>${escapeHTML(val || "—")}</strong>
-      </div>
-    `).join("");
-
-  const number = String(item.customerMobile || "").replace(/\D/g, "");
-
-  const callLink = document.getElementById("consultationCall");
-  const whatsappLink = document.getElementById("consultationWhatsApp");
-
-  callLink.href = number ? "tel:" + number : "#";
-
-  const whatsappNumber =
-    number.length === 10 ? "91" + number : number;
-
-  const whatsappText = encodeURIComponent(
-    `Hello ${item.customerName || "Customer"}, your SK KGN TEAM legal consultation booking ${item.bookingId || item.id} has been received. Our team will contact you regarding the consultation.`
-  );
-
-  whatsappLink.href = whatsappNumber
-    ? "https://wa.me/" + whatsappNumber + "?text=" + whatsappText
-    : "#";
-
-  document.getElementById("consultationModal").style.display = "flex";
-}
-
-
-/* NEW: CLOSE CONSULTATION MODAL */
-
-function closeConsultationDetails() {
-  document.getElementById("consultationModal").style.display = "none";
-}
-
-document.getElementById("closeConsultationModal")
-  .addEventListener("click", closeConsultationDetails);
-
-document.getElementById("closeConsultationButton")
-  .addEventListener("click", closeConsultationDetails);
-
-document.getElementById("consultationModal")
-  .addEventListener("click", event => {
-    if (event.target.id === "consultationModal") {
-      closeConsultationDetails();
-    }
-  });
-
-document.getElementById("consultationSearch")
-  .addEventListener("input", renderConsultations);
-
-document.getElementById("refreshConsultations")
-  .addEventListener("click", loadConsultations);
-
-
 /* FILTERS AND NAVIGATION */
 
 document.querySelectorAll(".nav-item").forEach(button => {
-  button.addEventListener("click", async () => {
+  button.addEventListener("click", () => {
     document.querySelectorAll(".nav-item").forEach(item =>
       item.classList.remove("active")
     );
 
     button.classList.add("active");
 
-    const selectedView = button.dataset.filter;
-
-    document.getElementById("sidebar").classList.remove("open");
-
-    if (selectedView === "consultations") {
-      applicationStats.style.display = "none";
-      applicationsSection.style.display = "none";
-      consultationsSection.style.display = "block";
-
-      document.getElementById("dashboardTitle").textContent =
-        "Consultation Bookings";
-
-      document.getElementById("dashboardSubtitle").textContent =
-        "View and manage paid consultation booking records.";
-
-      await loadConsultations();
-      return;
-    }
-
-    consultationsSection.style.display = "none";
-    applicationStats.style.display = "grid";
-    applicationsSection.style.display = "block";
-
-    document.getElementById("dashboardTitle").textContent =
-      "Admin Dashboard";
-
-    document.getElementById("dashboardSubtitle").textContent =
-      "Manage advocate registration applications.";
-
-    currentFilter = selectedView;
+    currentFilter = button.dataset.filter;
 
     document.getElementById("statusFilter").value = currentFilter;
     document.getElementById("listTitle").textContent =
@@ -1397,6 +1181,8 @@ document.querySelectorAll(".nav-item").forEach(button => {
         : currentFilter + " Applications";
 
     renderApplications();
+
+    document.getElementById("sidebar").classList.remove("open");
   });
 });
 
@@ -1413,7 +1199,7 @@ document.getElementById("sortFilter").addEventListener("change", renderApplicati
 document.getElementById("refreshBtn").addEventListener("click", loadApplications);
 
 
-/* RENDER APPLICATION TABLE - PRESERVED */
+/* RENDER TABLE */
 
 function renderApplications() {
   const search = document.getElementById("searchInput").value.toLowerCase().trim();
@@ -1512,7 +1298,7 @@ function renderApplications() {
 }
 
 
-/* OPEN APPLICATION MODAL - PRESERVED */
+/* OPEN MODAL */
 
 function openApplication(id) {
   selectedApplication = applications.find(a => a.id === id);
@@ -1578,7 +1364,7 @@ modalBackdrop.addEventListener("click", e => {
 });
 
 
-/* SAVE REMARK - PRESERVED */
+/* SAVE REMARK */
 
 document.getElementById("saveRemarkBtn").addEventListener("click", async () => {
   if (!selectedApplication) return;
@@ -1607,7 +1393,7 @@ document.getElementById("saveRemarkBtn").addEventListener("click", async () => {
 });
 
 
-/* APPROVE AND PUBLISH - PRESERVED */
+/* APPROVE AND PUBLISH */
 
 document.getElementById("approveBtn").addEventListener("click", async () => {
   if (!selectedApplication) return;
@@ -1679,7 +1465,7 @@ document.getElementById("approveBtn").addEventListener("click", async () => {
 });
 
 
-/* REJECT APPLICATION - PRESERVED */
+/* REJECT APPLICATION */
 
 document.getElementById("rejectBtn").addEventListener("click", async () => {
   if (!selectedApplication) return;
@@ -1725,7 +1511,7 @@ document.getElementById("rejectBtn").addEventListener("click", async () => {
 });
 
 
-/* MASK MOBILE - PRESERVED */
+/* MASK MOBILE */
 
 function maskMobile(number) {
   const digits = String(number || "").replace(/\D/g, "");
@@ -1738,7 +1524,7 @@ function maskMobile(number) {
 }
 
 
-/* MOBILE MENU - PRESERVED */
+/* MOBILE MENU */
 
 document.getElementById("mobileMenu").addEventListener("click", () => {
   document.getElementById("sidebar").classList.toggle("open");
