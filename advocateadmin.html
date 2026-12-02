@@ -1,0 +1,1251 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>Advocate Administration | SK KGN TEAM</title>
+
+<style>
+:root{
+  --blue:#2563eb;
+  --blue-dark:#1d4ed8;
+  --blue-soft:#eff6ff;
+  --ink:#111827;
+  --text:#374151;
+  --muted:#6b7280;
+  --line:#e5e7eb;
+  --bg:#f5f7fb;
+  --white:#fff;
+  --green:#15803d;
+  --green-bg:#f0fdf4;
+  --orange:#c2410c;
+  --orange-bg:#fff7ed;
+  --red:#dc2626;
+  --red-bg:#fef2f2;
+  --shadow:0 8px 30px rgba(15,23,42,.05);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+
+/* LOGIN */
+.login-screen{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:#f5f7fb;
+}
+.login-card{
+  width:100%;
+  max-width:410px;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:34px;
+  box-shadow:var(--shadow);
+}
+.logo-mark{
+  width:48px;height:48px;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:11px;
+  background:var(--blue);
+  color:white;font-weight:800;font-size:18px;
+  margin-bottom:23px;
+}
+.login-card h1{font-size:25px;margin-bottom:8px}
+.login-card>p{font-size:13px;color:var(--muted);margin-bottom:27px}
+.field{margin-bottom:17px}
+.field label{
+  display:block;font-size:12px;font-weight:700;
+  margin-bottom:7px;color:var(--text)
+}
+.field input,.field textarea,.field select{
+  width:100%;padding:12px;
+  border:1px solid var(--line);border-radius:8px;
+  outline:none;background:white;color:var(--ink)
+}
+.field input:focus,.field textarea:focus{
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px rgba(37,99,235,.09)
+}
+.btn{
+  border:0;border-radius:8px;padding:11px 15px;
+  font-size:12px;font-weight:700;
+  transition:.15s;
+}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn-primary{background:var(--blue);color:white}
+.btn-primary:hover{background:var(--blue-dark)}
+.btn-light{background:var(--blue-soft);color:var(--blue)}
+.btn-danger{background:var(--red-bg);color:var(--red)}
+.btn-success{background:var(--green-bg);color:var(--green)}
+.btn-full{width:100%}
+.login-message{font-size:12px;color:var(--red);margin-top:13px;line-height:1.5}
+
+/* APP */
+.app{display:none;min-height:100vh}
+.sidebar{
+  position:fixed;inset:0 auto 0 0;width:250px;
+  background:#fff;border-right:1px solid var(--line);
+  padding:22px 15px;z-index:30;
+  display:flex;flex-direction:column;
+}
+.brand{
+  display:flex;align-items:center;gap:11px;
+  padding:2px 8px 24px;border-bottom:1px solid var(--line)
+}
+.brand .logo-mark{margin:0;width:43px;height:43px}
+.brand strong{font-size:14px}
+.brand small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.nav-label{
+  font-size:10px;font-weight:800;letter-spacing:1px;
+  color:#9ca3af;padding:24px 10px 10px
+}
+.nav-btn{
+  width:100%;display:flex;align-items:center;gap:11px;
+  border:0;background:transparent;text-align:left;
+  padding:12px 11px;border-radius:8px;
+  color:var(--text);font-size:12px;font-weight:700;
+  margin-bottom:4px
+}
+.nav-btn:hover{background:#f6f8fc}
+.nav-btn.active{background:var(--blue-soft);color:var(--blue)}
+.nav-icon{width:19px;text-align:center;font-size:16px}
+.nav-count{
+  margin-left:auto;background:#eef0f4;color:#4b5563;
+  border-radius:20px;padding:3px 7px;font-size:10px
+}
+.sidebar-bottom{margin-top:auto}
+.logout{
+  width:100%;padding:12px;border:0;border-radius:8px;
+  background:var(--red-bg);color:var(--red);
+  font-weight:700;font-size:12px
+}
+.main{margin-left:250px;padding:27px;max-width:1700px}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:15px;margin-bottom:25px
+}
+.topbar-left{display:flex;align-items:center;gap:12px}
+.topbar h1{font-size:24px}
+.topbar p{font-size:12px;color:var(--muted);margin-top:6px}
+.admin-label{
+  background:var(--blue-soft);color:var(--blue);
+  border-radius:7px;padding:9px 12px;font-size:11px;font-weight:800
+}
+.mobile-menu{
+  display:none;border:1px solid var(--line);
+  background:white;border-radius:7px;padding:8px 11px
+}
+
+/* STATS */
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:14px;margin-bottom:22px
+}
+.stat{
+  background:#fff;border:1px solid var(--line);
+  border-radius:11px;padding:18px;box-shadow:0 2px 8px rgba(0,0,0,.015)
+}
+.stat small{font-size:10px;font-weight:800;color:var(--muted);letter-spacing:.4px}
+.stat strong{display:block;font-size:27px;margin-top:10px}
+.stat-line{width:29px;height:3px;border-radius:5px;background:var(--blue);margin-top:11px}
+
+/* PANELS */
+.panel{
+  background:white;border:1px solid var(--line);
+  border-radius:11px;overflow:hidden
+}
+.panel-head{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;flex-wrap:wrap;padding:19px 20px;
+  border-bottom:1px solid var(--line)
+}
+.panel-head h2{font-size:16px}
+.panel-head p{font-size:11px;color:var(--muted);margin-top:5px}
+.filters{
+  display:grid;grid-template-columns:2fr 1fr 1fr;
+  gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)
+}
+.filters input,.filters select{
+  width:100%;padding:10px 11px;border:1px solid var(--line);
+  border-radius:7px;background:white;outline:none;font-size:12px
+}
+.filters input:focus,.filters select:focus{border-color:var(--blue)}
+.table-wrap{overflow-x:auto;width:100%}
+table{width:100%;border-collapse:collapse;min-width:760px}
+th{
+  background:#f8fafc;color:#6b7280;text-align:left;
+  padding:13px 15px;font-size:10px;letter-spacing:.5px;
+  text-transform:uppercase;white-space:nowrap
+}
+td{
+  border-top:1px solid #f0f1f3;padding:14px 15px;
+  font-size:12px;color:var(--text);vertical-align:middle
+}
+tbody tr:hover{background:#fafcff}
+.person-name{font-weight:700;color:var(--ink);font-size:12px}
+.sub{font-size:10px;color:var(--muted);margin-top:4px}
+.status{
+  display:inline-block;border-radius:20px;padding:5px 9px;
+  font-size:10px;font-weight:800;white-space:nowrap
+}
+.pending{background:var(--orange-bg);color:var(--orange)}
+.approved{background:var(--green-bg);color:var(--green)}
+.rejected,.failed{background:var(--red-bg);color:var(--red)}
+.paid{background:var(--green-bg);color:var(--green)}
+.unknown{background:#f3f4f6;color:#4b5563}
+.action{
+  border:0;border-radius:6px;padding:7px 10px;
+  color:var(--blue);background:var(--blue-soft);
+  font-size:10px;font-weight:800;white-space:nowrap
+}
+.empty{padding:40px 15px;text-align:center;color:var(--muted);font-size:12px}
+.loading{padding:35px;text-align:center;color:var(--muted);font-size:12px}
+
+/* MODAL */
+.backdrop{
+  display:none;position:fixed;inset:0;z-index:100;
+  background:rgba(15,23,42,.52);padding:18px;
+  overflow-y:auto;align-items:center;justify-content:center
+}
+.modal{
+  width:100%;max-width:720px;background:#fff;
+  border-radius:12px;overflow:hidden;margin:auto
+}
+.modal-head{
+  padding:18px 21px;border-bottom:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center
+}
+.modal-head h2{font-size:17px}
+.modal-head p{font-size:10px;color:var(--muted);margin-top:5px}
+.close{
+  width:31px;height:31px;border:0;border-radius:7px;
+  background:#f3f4f6;font-size:19px
+}
+.modal-body{padding:21px}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.detail{
+  min-width:0;padding-bottom:10px;border-bottom:1px solid #f0f1f3
+}
+.detail small{display:block;font-size:10px;color:var(--muted);margin-bottom:6px}
+.detail strong{font-size:12px;overflow-wrap:anywhere}
+.detail a{color:var(--blue);font-size:12px;overflow-wrap:anywhere}
+.remark{margin-top:20px}
+.remark label{display:block;font-size:11px;font-weight:700;margin-bottom:7px}
+.remark textarea{
+  width:100%;min-height:75px;border:1px solid var(--line);
+  border-radius:8px;padding:10px;resize:vertical;outline:none
+}
+.modal-foot{
+  padding:15px 20px;border-top:1px solid var(--line);
+  display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap
+}
+.toast{
+  position:fixed;bottom:20px;right:20px;z-index:200;
+  background:#111827;color:#fff;border-radius:8px;
+  padding:13px 17px;font-size:12px;display:none;
+  max-width:calc(100% - 40px)
+}
+@media(max-width:1050px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:700px){
+  .sidebar{transform:translateX(-105%);transition:.2s;box-shadow:8px 0 25px #0001}
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-left:0;padding:17px 12px}
+  .mobile-menu{display:block}
+  .topbar h1{font-size:20px}
+  .admin-label{display:none}
+  .filters{grid-template-columns:1fr;padding:12px}
+  .panel-head{padding:15px}
+  .stat{padding:14px}
+  .stat strong{font-size:23px}
+  .detail-grid{gap:12px}
+  .modal-body{padding:16px}
+}
+@media(max-width:380px){
+  .detail-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<section class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <div class="logo-mark">SK</div>
+    <h1>Admin Login</h1>
+    <p>SK KGN TEAM · Advocate Administration</p>
+    <form id="loginForm">
+      <div class="field">
+        <label>Email Address</label>
+        <input type="email" id="loginEmail" placeholder="Admin email" required autocomplete="username">
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="loginPassword" placeholder="Enter password" required autocomplete="current-password">
+      </div>
+      <button class="btn btn-primary btn-full" id="loginBtn" type="submit">Sign In</button>
+      <div class="login-message" id="loginMessage"></div>
+    </form>
+  </div>
+</section>
+
+<div class="app" id="app">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="logo-mark">SK</div>
+      <div>
+        <strong>SK KGN TEAM</strong>
+        <small>Advocate Administration</small>
+      </div>
+    </div>
+
+    <div class="nav-label">WORKSPACE</div>
+
+    <button class="nav-btn active" data-view="overview">
+      <span class="nav-icon">▦</span> Dashboard
+    </button>
+    <button class="nav-btn" data-view="applications">
+      <span class="nav-icon">▤</span> Advocate Applications
+      <span class="nav-count" id="pendingNav">0</span>
+    </button>
+    <button class="nav-btn" data-view="approved">
+      <span class="nav-icon">✓</span> Approved Advocates
+    </button>
+    <button class="nav-btn" data-view="consultations">
+      <span class="nav-icon">▣</span> Consultation Bookings
+      <span class="nav-count" id="consultNav">0</span>
+    </button>
+
+    <div class="sidebar-bottom">
+      <button class="logout" id="logoutBtn">↪ Sign Out</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu" id="mobileMenu">☰</button>
+        <div>
+          <h1 id="pageTitle">Dashboard</h1>
+          <p id="pageSubtitle">Advocate registrations and consultation overview.</p>
+        </div>
+      </div>
+      <div class="admin-label">● ADMIN PANEL</div>
+    </header>
+
+    <section id="overviewView">
+      <div class="stats">
+        <div class="stat">
+          <small>TOTAL APPLICATIONS</small>
+          <strong id="totalCount">0</strong>
+          <div class="stat-line"></div>
+        </div>
+        <div class="stat">
+          <small>PENDING REVIEW</small>
+          <strong id="pendingCount">0</strong>
+          <div class="stat-line" style="background:#f59e0b"></div>
+        </div>
+        <div class="stat">
+          <small>APPROVED ADVOCATES</small>
+          <strong id="approvedCount">0</strong>
+          <div class="stat-line" style="background:#16a34a"></div>
+        </div>
+        <div class="stat">
+          <small>CONSULTATION BOOKINGS</small>
+          <strong id="consultationCount">0</strong>
+          <div class="stat-line" style="background:#7c3aed"></div>
+        </div>
+      </div>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Recent Advocate Applications</h2>
+            <p>Latest registration submissions.</p>
+          </div>
+          <button class="btn btn-light" id="overviewApplicationsBtn">View Applications</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Applicant</th>
+                <th>District / State</th>
+                <th>Practice Area</th>
+                <th>Submitted</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="recentTable">
+              <tr><td colspan="6" class="loading">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <section class="panel hidden" id="applicationsView">
+      <div class="panel-head">
+        <div>
+          <h2 id="applicationHeading">All Applications</h2>
+          <p>Review advocate registration details and application status.</p>
+        </div>
+        <button class="btn btn-light" id="refreshApplications">↻ Refresh</button>
+      </div>
+      <div class="filters">
+        <input type="search" id="appSearch" placeholder="Search name, email, mobile...">
+        <input type="text" id="districtSearch" placeholder="Filter district">
+        <select id="appStatus">
+          <option value="all">All Status</option>
+          <option value="Pending">Pending</option>
+          <option value="Approved">Approved</option>
+          <option value="Rejected">Rejected</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Applicant</th>
+              <th>District / State</th>
+              <th>Practice Area</th>
+              <th>Submitted</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="applicationsTable">
+            <tr><td colspan="6" class="loading">Loading applications...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="approvedView">
+      <div class="panel-head">
+        <div>
+          <h2>Approved Advocates</h2>
+          <p>Profiles currently stored in the public advocates collection.</p>
+        </div>
+        <button class="btn btn-light" id="refreshApproved">↻ Refresh</button>
+      </div>
+      <div class="filters">
+        <input type="search" id="approvedSearch" placeholder="Search advocate, mobile, district...">
+        <input type="text" id="approvedDistrict" placeholder="Filter district">
+        <select id="approvedSort">
+          <option value="newest">Recently Updated</option>
+          <option value="name">Name A-Z</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Advocate</th>
+              <th>District / State</th>
+              <th>Practice Area</th>
+              <th>Experience</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="approvedTable">
+            <tr><td colspan="6" class="loading">Loading advocates...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="consultationsView">
+      <div class="panel-head">
+        <div>
+          <h2>Consultation Bookings</h2>
+          <p>₹99 platform-fee bookings and verified payment records.</p>
+        </div>
+        <button class="btn btn-light" id="refreshConsultations">↻ Refresh</button>
+      </div>
+      <div class="filters">
+        <input type="search" id="consultSearch" placeholder="Search customer, mobile, advocate, payment ID...">
+        <select id="paymentFilter">
+          <option value="all">All Payment Status</option>
+          <option value="Completed">Completed</option>
+          <option value="Pending">Pending</option>
+          <option value="Failed">Failed</option>
+        </select>
+        <select id="consultSort">
+          <option value="newest">Newest First</option>
+          <option value="oldest">Oldest First</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Customer</th>
+              <th>Selected Advocate</th>
+              <th>Platform Fee</th>
+              <th>Payment Status</th>
+              <th>Booking Date</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="consultationsTable">
+            <tr><td colspan="6" class="loading">Open this section to load bookings...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ADVOCATE DETAILS MODAL -->
+<div class="backdrop" id="applicationModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h2>Advocate Application</h2>
+        <p id="applicationModalSub"></p>
+      </div>
+      <button class="close" data-close="applicationModal">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="detail-grid" id="applicationDetails"></div>
+      <div class="remark">
+        <label>Admin Remark</label>
+        <textarea id="adminRemark" placeholder="Write an internal review remark..."></textarea>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-light" id="saveRemark">Save Remark</button>
+      <button class="btn btn-danger" id="rejectApplication">Reject</button>
+      <button class="btn btn-primary" id="approveApplication">Approve & Publish</button>
+    </div>
+  </div>
+</div>
+
+<!-- APPROVED ADVOCATE DETAILS -->
+<div class="backdrop" id="approvedModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h2>Approved Advocate Details</h2>
+        <p id="approvedModalSub"></p>
+      </div>
+      <button class="close" data-close="approvedModal">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="detail-grid" id="approvedDetails"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-light" data-close="approvedModal">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONSULTATION DETAILS -->
+<div class="backdrop" id="consultModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h2>Consultation Booking Details</h2>
+        <p id="consultModalSub"></p>
+      </div>
+      <button class="close" data-close="consultModal">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="detail-grid" id="consultDetails"></div>
+      <p style="font-size:11px;color:#6b7280;margin-top:18px">
+        Payment status is recorded by the payment verification backend. This panel does not modify payment records.
+      </p>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-light" data-close="consultModal">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+  getFirestore, collection, getDocs, doc, updateDoc,
+  setDoc, deleteDoc, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* VERIFIED CONFIG FROM advocates.html */
+const firebaseConfig = {
+  apiKey: "AIzaSyAOdyFtVEoAeVd1TnWjaYXRkPBPTZ9oHKVQ",
+  authDomain: "sk-kgn-team.firebaseapp.com",
+  databaseURL: "https://sk-kgn-team-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "sk-kgn-team",
+  storageBucket: "sk-kgn-team.firebasestorage.app",
+  messagingSenderId: "228612697498",
+  appId: "1:228612697498:web:a304b57bf5a59d2933de23",
+  measurementId: "G-BXWT6BPTB6"
+};
+
+const appFirebase = initializeApp(firebaseConfig);
+const auth = getAuth(appFirebase);
+const db = getFirestore(appFirebase);
+
+const $ = id => document.getElementById(id);
+
+let applications = [];
+let approvedAdvocates = [];
+let consultations = [];
+let selectedApplication = null;
+let consultationsLoaded = false;
+let approvedLoaded = false;
+let currentView = "overview";
+
+function val(obj, keys, fallback = "—") {
+  for (const key of keys) {
+    const v = obj?.[key];
+    if (v !== undefined && v !== null && String(v).trim() !== "") {
+      if (Array.isArray(v)) return v.join(", ");
+      if (typeof v === "object" && typeof v.toDate === "function") {
+        return v.toDate().toLocaleString("en-IN");
+      }
+      return String(v);
+    }
+  }
+  return fallback;
+}
+
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  })[c]);
+}
+
+function dateValue(obj, keys = ["createdAt","submittedAt","updatedAt","timestamp"]) {
+  for (const key of keys) {
+    const raw = obj?.[key];
+    if (!raw) continue;
+    if (typeof raw.toDate === "function") return raw.toDate();
+    if (raw.seconds) return new Date(raw.seconds * 1000);
+    const d = new Date(raw);
+    if (!isNaN(d.getTime())) return d;
+  }
+  return null;
+}
+
+function dateText(obj, keys) {
+  const d = dateValue(obj, keys);
+  return d ? d.toLocaleString("en-IN", {
+    day:"2-digit",month:"short",year:"numeric",
+    hour:"2-digit",minute:"2-digit"
+  }) : "—";
+}
+
+function statusOf(status) {
+  const s = String(status || "Pending").toLowerCase();
+  if (s === "approved") return "Approved";
+  if (s === "rejected") return "Rejected";
+  return "Pending";
+}
+
+function paymentStatusOf(status) {
+  const s = String(status || "").toLowerCase();
+  if (["completed","paid","captured","success","verified"].includes(s)) return "Completed";
+  if (["failed","cancelled","canceled"].includes(s)) return "Failed";
+  if (["pending","created","initiated"].includes(s)) return "Pending";
+  return status || "Unknown";
+}
+
+function paymentClass(status) {
+  const s = paymentStatusOf(status);
+  if (s === "Completed") return "paid";
+  if (s === "Failed") return "failed";
+  if (s === "Pending") return "pending";
+  return "unknown";
+}
+
+function applicantName(a) {
+  return val(a,["fullName","name","advocateName"]);
+}
+function applicantMobile(a) {
+  return val(a,["mobile","phone","mobileNumber","contact"]);
+}
+function districtOf(a) {
+  return val(a,["district","districtName"]);
+}
+function stateOf(a) {
+  return val(a,["state","stateName"]);
+}
+function practiceOf(a) {
+  return val(a,["practiceArea","practiceAreas","legalSector","legalSectors","specialization"]);
+}
+function courtOf(a) {
+  return val(a,["courtName","court","primaryCourt"]);
+}
+function enrollmentOf(a) {
+  return val(a,["enrolmentNumber","enrollmentNumber","barRegistrationNumber"]);
+}
+
+function toast(message) {
+  $("toast").textContent = message;
+  $("toast").style.display = "block";
+  setTimeout(() => $("toast").style.display = "none", 3000);
+}
+
+function detailHTML(fields) {
+  return fields.map(([label,value]) => `
+    <div class="detail">
+      <small>${esc(label)}</small>
+      <strong>${esc(value)}</strong>
+    </div>
+  `).join("");
+}
+
+/* LOGIN */
+$("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  $("loginBtn").disabled = true;
+  $("loginBtn").textContent = "Signing In...";
+  $("loginMessage").textContent = "";
+
+  try {
+    await signInWithEmailAndPassword(
+      auth,
+      $("loginEmail").value.trim(),
+      $("loginPassword").value
+    );
+  } catch (error) {
+    console.error(error);
+    $("loginMessage").textContent = error.message;
+  } finally {
+    $("loginBtn").disabled = false;
+    $("loginBtn").textContent = "Sign In";
+  }
+});
+
+onAuthStateChanged(auth, async user => {
+  if (user) {
+    $("loginScreen").style.display = "none";
+    $("app").style.display = "block";
+    await loadApplications();
+  } else {
+    $("app").style.display = "none";
+    $("loginScreen").style.display = "flex";
+  }
+});
+
+$("logoutBtn").addEventListener("click", () => signOut(auth));
+
+/* DATA LOADERS */
+async function loadApplications() {
+  $("applicationsTable").innerHTML =
+    `<tr><td colspan="6" class="loading">Loading applications...</td></tr>`;
+  try {
+    const snap = await getDocs(collection(db,"advocateApplications"));
+    applications = snap.docs.map(d => ({id:d.id,...d.data()}));
+    updateStats();
+    renderApplications();
+    renderRecent();
+  } catch (error) {
+    console.error("Applications:",error);
+    $("applicationsTable").innerHTML =
+      `<tr><td colspan="6" class="empty">Unable to load applications. Check advocateApplications Firestore read permissions.</td></tr>`;
+    $("recentTable").innerHTML =
+      `<tr><td colspan="6" class="empty">Unable to load applications.</td></tr>`;
+  }
+}
+
+async function loadApproved() {
+  $("approvedTable").innerHTML =
+    `<tr><td colspan="6" class="loading">Loading approved advocates...</td></tr>`;
+  try {
+    const snap = await getDocs(collection(db,"publicAdvocates"));
+    approvedAdvocates = snap.docs.map(d => ({id:d.id,...d.data()}));
+    approvedLoaded = true;
+    updateStats();
+    renderApproved();
+  } catch (error) {
+    console.error("Approved advocates:",error);
+    $("approvedTable").innerHTML =
+      `<tr><td colspan="6" class="empty">Unable to load publicAdvocates. Check Firestore read permissions.</td></tr>`;
+  }
+}
+
+async function loadConsultations() {
+  $("consultationsTable").innerHTML =
+    `<tr><td colspan="6" class="loading">Loading consultation bookings...</td></tr>`;
+  try {
+    const snap = await getDocs(collection(db,"advocateConsultations"));
+    consultations = snap.docs.map(d => ({id:d.id,...d.data()}));
+    consultationsLoaded = true;
+    updateStats();
+    renderConsultations();
+  } catch (error) {
+    console.error("Consultations:",error);
+    $("consultationsTable").innerHTML =
+      `<tr><td colspan="6" class="empty">Unable to load consultation bookings. Check Firestore rules for advocateConsultations and allow read access only to authorized admins.</td></tr>`;
+  }
+}
+
+/* DASHBOARD STATS */
+function updateStats() {
+  const pending = applications.filter(a => statusOf(a.status)==="Pending").length;
+  const approved = applications.filter(a => statusOf(a.status)==="Approved").length;
+  $("totalCount").textContent = applications.length;
+  $("pendingCount").textContent = pending;
+  $("approvedCount").textContent = approved;
+  $("pendingNav").textContent = pending;
+  $("consultationCount").textContent = consultations.length;
+  $("consultNav").textContent = consultations.length;
+}
+
+/* NAVIGATION */
+const viewInfo = {
+  overview:["Dashboard","Advocate registrations and consultation overview."],
+  applications:["Advocate Applications","Review registration submissions and application status."],
+  approved:["Approved Advocates","Manage and view published advocate profiles."],
+  consultations:["Consultation Bookings","View customer and verified ₹99 platform-fee payment records."]
+};
+
+function showView(view) {
+  currentView = view;
+  document.querySelectorAll(".nav-btn").forEach(b =>
+    b.classList.toggle("active",b.dataset.view===view)
+  );
+
+  ["overview","applications","approved","consultations"].forEach(name => {
+    $(name+"View").classList.toggle("hidden",name!==view);
+  });
+
+  $("pageTitle").textContent = viewInfo[view][0];
+  $("pageSubtitle").textContent = viewInfo[view][1];
+  $("sidebar").classList.remove("open");
+
+  if (view==="approved" && !approvedLoaded) loadApproved();
+  if (view==="consultations" && !consultationsLoaded) loadConsultations();
+  if (view==="applications") renderApplications();
+}
+
+document.querySelectorAll(".nav-btn").forEach(b =>
+  b.addEventListener("click",() => showView(b.dataset.view))
+);
+$("overviewApplicationsBtn").addEventListener("click",() => showView("applications"));
+$("mobileMenu").addEventListener("click",()=>$("sidebar").classList.toggle("open"));
+
+/* APPLICATION RENDER */
+function renderRecent() {
+  const list = [...applications].sort((a,b) =>
+    (dateValue(b)?.getTime()||0)-(dateValue(a)?.getTime()||0)
+  ).slice(0,5);
+
+  if (!list.length) {
+    $("recentTable").innerHTML =
+      `<tr><td colspan="6" class="empty">No applications found.</td></tr>`;
+    return;
+  }
+
+  $("recentTable").innerHTML = list.map(a => applicationRow(a)).join("");
+  bindApplicationOpen($("recentTable"));
+}
+
+function applicationRow(a) {
+  const s = statusOf(a.status);
+  return `
+    <tr>
+      <td><div class="person-name">${esc(applicantName(a))}</div>
+          <div class="sub">${esc(val(a,["email"]))}</div></td>
+      <td>${esc(districtOf(a))}<div class="sub">${esc(stateOf(a))}</div></td>
+      <td>${esc(practiceOf(a))}</td>
+      <td>${esc(dateText(a,["submittedAt","createdAt","updatedAt","timestamp"]))}</td>
+      <td><span class="status ${s.toLowerCase()}">${s}</span></td>
+      <td><button class="action" data-app-open="${esc(a.id)}">View Details</button></td>
+    </tr>`;
+}
+
+function renderApplications() {
+  const search = $("appSearch").value.toLowerCase().trim();
+  const district = $("districtSearch").value.toLowerCase().trim();
+  const status = $("appStatus").value;
+
+  let list = [...applications].filter(a => {
+    const searchable = [
+      applicantName(a),applicantMobile(a),val(a,["email"]),
+      districtOf(a),stateOf(a),practiceOf(a)
+    ].join(" ").toLowerCase();
+
+    return searchable.includes(search) &&
+      districtOf(a).toLowerCase().includes(district) &&
+      (status==="all" || statusOf(a.status)===status);
+  });
+
+  list.sort((a,b) =>
+    (dateValue(b)?.getTime()||0)-(dateValue(a)?.getTime()||0)
+  );
+
+  $("applicationHeading").textContent =
+    status==="all" ? "All Applications" : status+" Applications";
+
+  $("applicationsTable").innerHTML = list.length
+    ? list.map(applicationRow).join("")
+    : `<tr><td colspan="6" class="empty">No applications found.</td></tr>`;
+
+  bindApplicationOpen($("applicationsTable"));
+}
+
+function bindApplicationOpen(root) {
+  root.querySelectorAll("[data-app-open]").forEach(btn =>
+    btn.addEventListener("click",() => openApplication(btn.dataset.appOpen))
+  );
+}
+
+["appSearch","districtSearch"].forEach(id =>
+  $(id).addEventListener("input",renderApplications)
+);
+$("appStatus").addEventListener("change",renderApplications);
+$("refreshApplications").addEventListener("click",loadApplications);
+
+/* OPEN APPLICATION */
+function openApplication(id) {
+  selectedApplication = applications.find(a => a.id===id);
+  if (!selectedApplication) return;
+  const a = selectedApplication;
+
+  $("applicationModalSub").textContent = "Application ID: "+a.id;
+
+  const fields = [
+    ["Full Name",applicantName(a)],
+    ["Mobile Number",applicantMobile(a)],
+    ["Email Address",val(a,["email"])],
+    ["State",stateOf(a)],
+    ["District",districtOf(a)],
+    ["Bar Council",val(a,["barCouncil"])],
+    ["Enrolment Number",enrollmentOf(a)],
+    ["Enrolment Year",val(a,["enrolmentYear"])],
+    ["Experience",val(a,["experience"])],
+    ["Qualification",val(a,["qualification"])],
+    ["Practice Area",practiceOf(a)],
+    ["Primary Court",courtOf(a)],
+    ["Court Type",val(a,["courtType"])],
+    ["Languages",val(a,["languages"])],
+    ["Declaration",val(a,["declarationAccepted","declaration"])],
+    ["Public Consent",val(a,["publicConsent"])],
+    ["Submitted",dateText(a,["submittedAt","createdAt","timestamp"])],
+    ["Current Status",statusOf(a.status)]
+  ];
+
+  $("applicationDetails").innerHTML = detailHTML(fields);
+  $("adminRemark").value = a.adminRemark || a.remark || "";
+
+  const s = statusOf(a.status);
+  $("approveApplication").style.display = s==="Approved"?"none":"inline-block";
+  $("rejectApplication").style.display = s==="Rejected"?"none":"inline-block";
+  $("applicationModal").style.display = "flex";
+}
+
+/* SAVE REMARK */
+$("saveRemark").addEventListener("click",async()=>{
+  if (!selectedApplication) return;
+  try {
+    const remark = $("adminRemark").value.trim();
+    await updateDoc(doc(db,"advocateApplications",selectedApplication.id),{
+      adminRemark:remark,updatedAt:serverTimestamp()
+    });
+    selectedApplication.adminRemark = remark;
+    toast("Admin remark saved.");
+    closeModal("applicationModal");
+    await loadApplications();
+  } catch(error) {
+    console.error(error);
+    toast("Unable to save remark: "+error.message);
+  }
+});
+
+/* APPROVE & PUBLISH */
+$("approveApplication").addEventListener("click",async()=>{
+  if (!selectedApplication) return;
+  const a = selectedApplication;
+  if (!confirm("Approve this advocate and publish the public profile?")) return;
+
+  const btn = $("approveApplication");
+  btn.disabled = true;
+  btn.textContent = "Processing...";
+
+  try {
+    const remark = $("adminRemark").value.trim();
+
+    const publicProfile = {
+      applicationId:a.id,
+      name:applicantName(a),
+      qualification:val(a,["qualification"],""),
+      practiceArea:practiceOf(a)==="—"?"":practiceOf(a),
+      experience:val(a,["experience"],""),
+      district:districtOf(a)==="—"?"":districtOf(a),
+      state:stateOf(a)==="—"?"":stateOf(a),
+      mobileMasked:maskMobile(applicantMobile(a)),
+      court:courtOf(a)==="—"?"":courtOf(a),
+      photoURL:"",
+      bio:val(a,["bio"],""),
+      status:"Approved",
+      updatedAt:serverTimestamp()
+    };
+
+    await setDoc(doc(db,"publicAdvocates",a.id),publicProfile,{merge:true});
+
+    await updateDoc(doc(db,"advocateApplications",a.id),{
+      status:"Approved",
+      adminRemark:remark,
+      reviewedAt:serverTimestamp(),
+      updatedAt:serverTimestamp()
+    });
+
+    toast("Advocate approved and published.");
+    closeModal("applicationModal");
+    await loadApplications();
+    approvedLoaded = false;
+    if (currentView==="approved") await loadApproved();
+
+  } catch(error) {
+    console.error(error);
+    toast("Approval failed: "+error.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Approve & Publish";
+  }
+});
+
+/* REJECT */
+$("rejectApplication").addEventListener("click",async()=>{
+  if (!selectedApplication) return;
+  if (!confirm("Are you sure you want to reject this application?")) return;
+
+  const a = selectedApplication;
+  const btn = $("rejectApplication");
+  btn.disabled = true;
+  btn.textContent = "Processing...";
+
+  try {
+    const remark = $("adminRemark").value.trim();
+
+    await updateDoc(doc(db,"advocateApplications",a.id),{
+      status:"Rejected",
+      adminRemark:remark,
+      reviewedAt:serverTimestamp(),
+      updatedAt:serverTimestamp()
+    });
+
+    await deleteDoc(doc(db,"publicAdvocates",a.id));
+
+    toast("Application rejected.");
+    closeModal("applicationModal");
+    await loadApplications();
+    approvedLoaded = false;
+  } catch(error) {
+    console.error(error);
+    toast("Rejection failed: "+error.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Reject";
+  }
+});
+
+function maskMobile(number) {
+  const digits = String(number||"").replace(/\D/g,"");
+  return digits ? "xxxxxx"+digits.slice(-4) : "";
+}
+
+/* APPROVED ADVOCATES */
+function renderApproved() {
+  const search = $("approvedSearch").value.toLowerCase().trim();
+  const district = $("approvedDistrict").value.toLowerCase().trim();
+  const sort = $("approvedSort").value;
+
+  let list = approvedAdvocates.filter(a => {
+    const searchable = [
+      val(a,["name","fullName","advocateName"]),
+      val(a,["district"]),val(a,["state"]),
+      val(a,["practiceArea"]),val(a,["mobileMasked"])
+    ].join(" ").toLowerCase();
+
+    return searchable.includes(search) &&
+      val(a,["district"]).toLowerCase().includes(district);
+  });
+
+  if (sort==="name") {
+    list.sort((a,b)=>val(a,["name"]).localeCompare(val(b,["name"])));
+  } else {
+    list.sort((a,b)=>(dateValue(b)?.getTime()||0)-(dateValue(a)?.getTime()||0));
+  }
+
+  $("approvedTable").innerHTML = list.length ? list.map(a=>`
+    <tr>
+      <td><div class="person-name">${esc(val(a,["name","fullName","advocateName"]))}</div>
+          <div class="sub">ID: ${esc(a.id)}</div></td>
+      <td>${esc(val(a,["district"]))}<div class="sub">${esc(val(a,["state"]))}</div></td>
+      <td>${esc(val(a,["practiceArea"]))}</td>
+      <td>${esc(val(a,["experience"]))}</td>
+      <td><span class="status approved">Approved</span></td>
+      <td><button class="action" data-approved-open="${esc(a.id)}">View Details</button></td>
+    </tr>
+  `).join("") : `<tr><td colspan="6" class="empty">No approved advocates found.</td></tr>`;
+
+  $("approvedTable").querySelectorAll("[data-approved-open]").forEach(btn=>
+    btn.addEventListener("click",()=>openApproved(btn.dataset.approvedOpen))
+  );
+}
+
+function openApproved(id) {
+  const a = approvedAdvocates.find(x=>x.id===id);
+  if (!a) return;
+  $("approvedModalSub").textContent = "Profile ID: "+a.id;
+
+  $("approvedDetails").innerHTML = detailHTML([
+    ["Name",val(a,["name","fullName","advocateName"])],
+    ["Qualification",val(a,["qualification"])],
+    ["Practice Area",val(a,["practiceArea"])],
+    ["Experience",val(a,["experience"])],
+    ["District",val(a,["district"])],
+    ["State",val(a,["state"])],
+    ["Masked Mobile",val(a,["mobileMasked"])],
+    ["Court",val(a,["court"])],
+    ["Profile Photo",val(a,["photoURL"])],
+    ["Profile Bio",val(a,["bio"])],
+    ["Application ID",val(a,["applicationId"])],
+    ["Updated",dateText(a,["updatedAt","createdAt"])]
+  ]);
+
+  $("approvedModal").style.display="flex";
+}
+
+["approvedSearch","approvedDistrict"].forEach(id=>
+  $(id).addEventListener("input",renderApproved)
+);
+$("approvedSort").addEventListener("change",renderApproved);
+$("refreshApproved").addEventListener("click",loadApproved);
+
+/* CONSULTATIONS - ACTUAL BACKEND FIELDS */
+function consultationName(c) {
+  return val(c,["customerName","name","fullName"],"Consultation Customer");
+}
+function consultationMobile(c) {
+  return val(c,["customerMobile","mobile","mobileNumber","phone"]);
+}
+function consultationAdvocate(c) {
+  return val(c,["advocateName","selectedAdvocateName","lawyerName"]);
+}
+function consultationAmount(c) {
+  const amount = Number(c.amount);
+  if (Number.isFinite(amount) && amount>0) return "₹"+amount.toLocaleString("en-IN");
+  const fee = Number(c.platformFee ?? c.fee);
+  return Number.isFinite(fee) && fee>0 ? "₹"+fee.toLocaleString("en-IN") : "—";
+}
+
+function renderConsultations() {
+  const search = $("consultSearch").value.toLowerCase().trim();
+  const status = $("paymentFilter").value;
+  const sort = $("consultSort").value;
+
+  let list = consultations.filter(c=>{
+    const s = paymentStatusOf(c.paymentStatus);
+    const searchable = [
+      consultationName(c),consultationMobile(c),consultationAdvocate(c),
+      val(c,["razorpayPaymentId"]),val(c,["bookingId"]),val(c,["advocateId"])
+    ].join(" ").toLowerCase();
+
+    return searchable.includes(search) &&
+      (status==="all" || s===status);
+  });
+
+  list.sort((a,b)=>{
+    const x=dateValue(a)?.getTime()||0;
+    const y=dateValue(b)?.getTime()||0;
+    return sort==="oldest"?x-y:y-x;
+  });
+
+  $("consultationsTable").innerHTML = list.length ? list.map(c=>{
+    const s = paymentStatusOf(c.paymentStatus);
+    return `
+      <tr>
+        <td><div class="person-name">${esc(consultationName(c))}</div>
+            <div class="sub">${esc(consultationMobile(c))}</div></td>
+        <td><div class="person-name">${esc(consultationAdvocate(c))}</div>
+            <div class="sub">ID: ${esc(val(c,["advocateId"]))}</div></td>
+        <td><strong>${esc(consultationAmount(c))}</strong></td>
+        <td><span class="status ${paymentClass(c.paymentStatus)}">${esc(s)}</span></td>
+        <td>${esc(dateText(c,["createdAt","bookedAt","timestamp"]))}</td>
+        <td><button class="action" data-consult-open="${esc(c.id)}">View Details</button></td>
+      </tr>`;
+  }).join("") : `<tr><td colspan="6" class="empty">No consultation bookings found.</td></tr>`;
+
+  $("consultationsTable").querySelectorAll("[data-consult-open]").forEach(btn=>
+    btn.addEventListener("click",()=>openConsultation(btn.dataset.consultOpen))
+  );
+}
+
+function openConsultation(id) {
+  const c = consultations.find(x=>x.id===id);
+  if (!c) return;
+
+  $("consultModalSub").textContent = "Booking ID: "+val(c,["bookingId"],c.id);
+
+  $("consultDetails").innerHTML = detailHTML([
+    ["Booking ID",val(c,["bookingId"],c.id)],
+    ["Customer Name",consultationName(c)],
+    ["Customer Mobile",consultationMobile(c)],
+    ["Selected Advocate",consultationAdvocate(c)],
+    ["Advocate ID",val(c,["advocateId"])],
+    ["Platform Fee",consultationAmount(c)],
+    ["Currency",val(c,["currency"],"INR")],
+    ["Payment Status",paymentStatusOf(c.paymentStatus)],
+    ["Booking Status",val(c,["status"])],
+    ["Razorpay Payment ID",val(c,["razorpayPaymentId"])],
+    ["Payment Link ID",val(c,["paymentLinkId"])],
+    ["Reference ID",val(c,["referenceId"])],
+    ["Booking Date",dateText(c,["createdAt","bookedAt","timestamp"])]
+  ]);
+
+  $("consultModal").style.display="flex";
+}
+
+["consultSearch"].forEach(id=>$(id).addEventListener("input",renderConsultations));
+$("paymentFilter").addEventListener("change",renderConsultations);
+$("consultSort").addEventListener("change",renderConsultations);
+$("refreshConsultations").addEventListener("click",loadConsultations);
+
+/* MODAL CLOSE */
+function closeModal(id) {
+  $(id).style.display="none";
+  if (id==="applicationModal") selectedApplication=null;
+}
+document.querySelectorAll("[data-close]").forEach(btn=>
+  btn.addEventListener("click",()=>closeModal(btn.dataset.close))
+);
+document.querySelectorAll(".backdrop").forEach(backdrop=>
+  backdrop.addEventListener("click",e=>{
+    if(e.target===backdrop) closeModal(backdrop.id);
+  })
+);
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape") {
+    document.querySelectorAll(".backdrop").forEach(b=>b.style.display="none");
+    selectedApplication=null;
+  }
+});
+</script>
+</body>
+</html>
