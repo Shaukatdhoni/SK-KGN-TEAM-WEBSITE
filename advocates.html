@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -482,6 +481,74 @@ h1{
   color:var(--navy);
 }
 
+/* PAYMENT SUCCESS POPUP */
+.success-modal{
+  width:min(430px,100%);
+  text-align:center;
+  padding:28px 24px;
+}
+.success-icon{
+  width:68px;
+  height:68px;
+  margin:0 auto 15px;
+  border-radius:50%;
+  background:#e8f6ee;
+  color:#167447;
+  display:grid;
+  place-items:center;
+  font-size:34px;
+  font-weight:bold;
+}
+.success-modal h2{
+  color:var(--navy);
+  font-size:23px;
+  margin:0 0 8px;
+}
+.success-description{
+  color:var(--muted);
+  font-size:13px;
+  margin:0 auto 18px;
+  max-width:320px;
+}
+.success-booking-id{
+  background:#f3f6fb;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:13px;
+  margin:18px 0;
+}
+.success-booking-id span{
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:1px;
+  margin-bottom:5px;
+}
+.success-booking-id strong{
+  display:block;
+  color:var(--navy);
+  font-size:15px;
+  overflow-wrap:anywhere;
+  word-break:break-word;
+}
+.success-note{
+  color:#53627a;
+  font-size:12px;
+  line-height:1.6;
+  margin:0 0 18px;
+}
+.success-close{
+  width:100%;
+  border:0;
+  border-radius:9px;
+  padding:13px;
+  background:var(--navy);
+  color:white;
+  font-weight:bold;
+}
+.success-close:hover{background:#174b91}
+
 @media(max-width:760px){
   .search-grid,.results-grid{grid-template-columns:1fr}
   .featured-slider .advocate-card{flex-basis:88%}
@@ -623,7 +690,8 @@ h1{
         <h3>⚖️ Find Advocates in Your District</h3>
         <p>Select a state and district, then tap Search Advocates.</p>
       </div>
-     <!-- COMMON CONSULTATION CARD -->
+
+      <!-- COMMON CONSULTATION CARD -->
       <div class="common-consult-card">
         <div class="common-consult-info">
           <h3>Book Consultation</h3>
@@ -746,6 +814,35 @@ h1{
   </div>
 </div>
 
+<!-- PAYMENT SUCCESS POPUP -->
+<div class="modal-backdrop" id="paymentSuccessBackdrop"
+     role="dialog" aria-modal="true"
+     aria-labelledby="paymentSuccessTitle">
+  <div class="modal success-modal">
+    <div class="success-icon">✓</div>
+
+    <h2 id="paymentSuccessTitle">Payment Successful</h2>
+
+    <p class="success-description">
+      Your ₹99 consultation booking has been successfully recorded.
+    </p>
+
+    <div class="success-booking-id">
+      <span>YOUR BOOKING ID</span>
+      <strong id="successBookingId">—</strong>
+    </div>
+
+    <p class="success-note">
+      Our team will coordinate an advocate for your phone consultation.
+      Please keep your Booking ID for future reference.
+    </p>
+
+    <button class="success-close" id="successCloseButton" type="button">
+      Done
+    </button>
+  </div>
+</div>
+
 <script type="module">
 import { initializeApp }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -756,7 +853,7 @@ import {
 
 /* EXISTING FIREBASE CONFIGURATION */
 const firebaseConfig = {
-  apiKey: "AIzaSyAOdyFtVEoAeVd1TnWjaYXRkPBPTZ9oHKVQ",
+  apiKey: "AIzaSyAOdyFtVEoAeVd1TnWjaYXRkPBPT9oHKVQ",
   authDomain: "sk-kgn-team.firebaseapp.com",
   databaseURL: "https://sk-kgn-team-default-rtdb.asia-southeast1.firebasedatabase.app",
   projectId: "sk-kgn-team",
@@ -1196,6 +1293,27 @@ consultationForm.addEventListener("submit", async event => {
   }
 });
 
+/* PAYMENT SUCCESS POPUP */
+function showPaymentSuccess(bookingId) {
+  $("successBookingId").textContent = bookingId;
+  $("paymentSuccessBackdrop").classList.add("open");
+}
+
+function closePaymentSuccess() {
+  $("paymentSuccessBackdrop").classList.remove("open");
+}
+
+$("successCloseButton").addEventListener(
+  "click",
+  closePaymentSuccess
+);
+
+$("paymentSuccessBackdrop").addEventListener("click", event => {
+  if (event.target === $("paymentSuccessBackdrop")) {
+    closePaymentSuccess();
+  }
+});
+
 /* VERIFY PAYMENT AFTER RAZORPAY RETURNS TO THIS PAGE */
 async function verifyConsultationPayment() {
   const params = new URLSearchParams(window.location.search);
@@ -1238,11 +1356,8 @@ async function verifyConsultationPayment() {
       );
     }
 
-    alert(
-      "Payment Successful!\n\n" +
-      "Your consultation booking has been recorded.\n" +
-      "Booking ID: " + data.bookingId
-    );
+    /* SUCCESS DISPLAY CHANGED: ALERT REPLACED WITH POPUP */
+    showPaymentSuccess(data.bookingId);
 
   } catch (error) {
     console.error("Payment verification error:", error);
@@ -1524,11 +1639,12 @@ $("featuredNext").addEventListener("click", () => {
   });
 });
 
-/* CLOSE BOTH POPUPS WITH ESCAPE */
+/* CLOSE POPUPS WITH ESCAPE */
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") {
     closeProfile();
     closeConsultationBooking();
+    closePaymentSuccess();
   }
 });
 
