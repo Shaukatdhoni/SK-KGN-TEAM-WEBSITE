@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -34,105 +35,91 @@
   --paper:#f3f6fb;
   --green:#167447;
 }
+
 *{box-sizing:border-box}
+
 body{
   margin:0;
   font-family:Arial,"Segoe UI",sans-serif;
-  background:var(--paper);
+  background:
+    linear-gradient(rgba(5,17,39,.70),rgba(5,17,39,.76)),
+    url("login.jpg") center center / cover fixed no-repeat;
   color:var(--ink);
   line-height:1.6;
+  min-height:100vh;
 }
+
 button,input,select{font:inherit}
 button{cursor:pointer}
 .container{width:min(1120px,92%);margin:auto}
-.topbar{background:var(--navy);color:white}
-.nav{
-  min-height:72px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
+
+/* MAIN SEARCH AREA */
+.section{
+  padding:38px 0 48px;
+  min-height:100vh;
 }
-.brand{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  color:white;
-  text-decoration:none;
-  font-weight:bold;
-}
-.brand img{
-  width:42px;height:42px;
-  object-fit:contain;
-  background:white;
-  padding:3px;
-  border-radius:9px;
-}
-.nav-link{
-  color:white;
-  text-decoration:none;
-  border:1px solid #7185a5;
-  border-radius:8px;
-  padding:8px 12px;
-  font-size:12px;
-}
-.hero{
-  padding:48px 0;
-  color:white;
-  background:linear-gradient(120deg,#071a3b,#174b91);
-}
-.eyebrow{
-  font-size:11px;
-  letter-spacing:2px;
-  color:#c7daf6;
-  font-weight:bold;
-}
-h1{
-  font-size:clamp(30px,5vw,46px);
-  line-height:1.2;
-  margin:12px 0;
-}
-.hero p{max-width:650px;color:#d8e2f1}
-.section{padding:35px 0 45px}
-.heading h2{color:var(--navy);margin-bottom:4px}
-.heading p{color:var(--muted);font-size:13px}
+
 .search-panel,.featured-section{
-  background:white;
+  background:#fff;
   border:1px solid var(--line);
-  border-radius:16px;
+  border-radius:13px;
   padding:22px;
-  box-shadow:0 8px 25px #102e6009;
+  box-shadow:0 8px 28px #0002;
 }
-.search-panel h3{margin-top:0}
+
+.search-panel h3{
+  margin:0 0 18px;
+  color:var(--navy);
+  font-size:22px;
+  font-weight:700;
+}
+
 .search-grid{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
   gap:14px;
 }
+
 .field label{
   display:block;
   font-size:12px;
   font-weight:bold;
   margin-bottom:6px;
 }
+
 .field input,.field select{
   width:100%;
   min-height:45px;
   padding:10px;
   border:1px solid #d5dce7;
-  border-radius:9px;
+  border-radius:8px;
   background:white;
   color:var(--ink);
 }
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
+
+.field input:focus,.field select:focus{
+  outline:none;
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px #175fce14;
+}
+
+.actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:17px;
+}
+
 .button{
   border:0;
-  border-radius:9px;
+  border-radius:8px;
   padding:12px 17px;
   font-size:13px;
   font-weight:bold;
 }
+
 .primary{background:var(--navy);color:white}
+.primary:hover{background:#174b91}
 .secondary{background:#edf2f9;color:var(--navy)}
 .button:disabled{opacity:.6;cursor:wait}
 
@@ -140,36 +127,41 @@ h1{
 .common-consult-card{
   background:#fff;
   border:1px solid var(--line);
-  border-radius:14px;
+  border-radius:12px;
   padding:20px;
   margin-top:22px;
-  box-shadow:0 6px 20px #102e6008;
+  box-shadow:0 6px 20px #00000012;
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:18px;
 }
+
 .common-consult-info h3{
   margin:0 0 5px;
   color:var(--navy);
   font-size:19px;
 }
+
 .common-consult-info p{
   margin:0;
   color:var(--muted);
   font-size:13px;
 }
+
 .common-consult-action{
   display:flex;
   align-items:center;
   gap:14px;
 }
+
 .common-consult-fee{
   color:var(--navy);
   font-weight:bold;
   font-size:20px;
   white-space:nowrap;
 }
+
 .common-consult-btn{
   border:0;
   border-radius:8px;
@@ -180,9 +172,11 @@ h1{
   font-size:13px;
   white-space:nowrap;
 }
+
 .common-consult-btn:hover{background:#104da9}
 .common-consult-btn:disabled{opacity:.6;cursor:wait}
 
+/* RESULTS */
 .results-header,.featured-heading{
   display:flex;
   justify-content:space-between;
@@ -191,31 +185,37 @@ h1{
   flex-wrap:wrap;
   margin:28px 0 15px;
 }
+
 .results-header h2,.featured-heading h2{
-  color:var(--navy);
+  color:#fff;
   margin:0;
 }
+
 .result-count{
-  background:#e7eef9;
+  background:#fff;
   color:var(--navy);
-  border-radius:25px;
+  border-radius:20px;
   padding:6px 11px;
   font-size:12px;
 }
+
 .results-grid{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:16px;
 }
+
 .advocate-card{
   background:white;
   border:1px solid var(--line);
-  border-radius:15px;
+  border-radius:12px;
   padding:19px;
   overflow-wrap:anywhere;
   min-width:0;
 }
+
 .card-top{display:flex;gap:12px;align-items:flex-start}
+
 .avatar{
   width:54px;height:54px;
   flex-shrink:0;
@@ -223,26 +223,31 @@ h1{
   place-items:center;
   background:#eaf1fc;
   color:var(--navy);
-  border-radius:13px;
+  border-radius:11px;
   font-size:21px;
   font-weight:bold;
   overflow:hidden;
 }
+
 .avatar img{
   width:100%;
   height:100%;
   object-fit:contain;
   padding:3px;
-  background:#ffffff;
+  background:#fff;
 }
+
 .identity{min-width:0}
+
 .advocate-name{
   font-size:17px;
   color:var(--navy);
   margin:0 0 5px;
   overflow-wrap:anywhere;
 }
+
 .location{font-size:12px;color:#53627a}
+
 .approved-label{
   display:inline-block;
   background:#e8f6ee;
@@ -253,7 +258,9 @@ h1{
   font-weight:bold;
   margin-top:7px;
 }
+
 .divider{border:0;border-top:1px solid #e9edf4;margin:16px 0}
+
 .detail-label{
   font-size:10px;
   letter-spacing:1px;
@@ -261,7 +268,9 @@ h1{
   color:var(--muted);
   margin-bottom:8px;
 }
+
 .sector-list{display:flex;gap:7px;flex-wrap:wrap}
+
 .sector-tag{
   font-size:11px;
   background:#edf4ff;
@@ -269,13 +278,16 @@ h1{
   padding:5px 9px;
   border-radius:7px;
 }
+
 .experience{font-size:12px;margin-top:12px}
+
 .introduction{
   font-size:13px;
   color:#5d687a;
   white-space:pre-line;
   overflow-wrap:anywhere;
 }
+
 .mobile-info{
   font-size:12px;
   margin-top:12px;
@@ -283,11 +295,13 @@ h1{
   padding:10px;
   border-radius:8px;
 }
+
 .mobile-number{
   font-weight:bold;
   letter-spacing:.5px;
   color:var(--navy);
 }
+
 .contact-button{
   display:inline-block;
   margin-top:14px;
@@ -305,14 +319,20 @@ h1{
   text-align:center;
   background:white;
   border:1px solid var(--line);
-  border-radius:12px;
+  border-radius:10px;
   color:var(--muted);
   margin:15px 0;
 }
+
 .status-message{background:#edf3fc;text-align:left}
 .status-message.error{background:#fff0ef;color:#a62d27}
+
+/* FEATURED ADVOCATES */
 .featured-section{margin-top:35px}
 .featured-heading{margin-top:0}
+.featured-heading h2{color:var(--navy)}
+.featured-heading small{color:var(--muted)}
+
 .featured-slider{
   display:flex;
   gap:14px;
@@ -320,39 +340,32 @@ h1{
   padding:5px 2px 14px;
   scroll-snap-type:x mandatory;
 }
+
 .featured-slider .advocate-card{
   flex:0 0 32%;
   scroll-snap-align:start;
 }
+
 .slider-controls button{
   width:36px;height:36px;
   border:1px solid var(--line);
   background:white;
   border-radius:50%;
 }
+
 .notice{
   font-size:11px;
-  background:#edf3fc;
+  background:#fff;
   padding:13px;
+  border:1px solid var(--line);
   border-radius:9px;
   margin-top:22px;
   color:#40526e;
 }
-.footer{
-  background:#06142d;
-  color:#c6d1e0;
-  padding:22px 0;
-  font-size:12px;
-}
-.footer-inner{
-  display:flex;
-  justify-content:space-between;
-  gap:12px;
-  flex-wrap:wrap;
-}
-.footer strong{color:white}
+
 [hidden]{display:none!important}
 
+/* MODALS */
 .modal-backdrop{
   display:none;
   position:fixed;
@@ -363,16 +376,19 @@ h1{
   align-items:center;
   justify-content:center;
 }
+
 .modal-backdrop.open{display:flex}
+
 .modal{
   background:white;
-  border-radius:16px;
+  border-radius:13px;
   padding:22px;
   width:min(550px,100%);
   max-height:90vh;
   overflow:auto;
   box-shadow:0 20px 60px #0005;
 }
+
 .modal-head{
   display:flex;
   justify-content:space-between;
@@ -381,11 +397,13 @@ h1{
   padding-bottom:12px;
   margin-bottom:12px;
 }
+
 .modal-head h2{
   margin:0;
   color:var(--navy);
   overflow-wrap:anywhere;
 }
+
 .modal-close{
   border:0;
   background:#edf2f9;
@@ -394,16 +412,18 @@ h1{
   font-size:22px;
   flex-shrink:0;
 }
+
 .profile-hero{
   display:flex;
   align-items:center;
   gap:14px;
   margin-bottom:12px;
 }
+
 .profile-photo{
   width:76px;height:76px;
   flex:0 0 76px;
-  border-radius:16px;
+  border-radius:13px;
   background:#eaf1fc;
   display:grid;
   place-items:center;
@@ -412,13 +432,16 @@ h1{
   font-size:28px;
   font-weight:bold;
 }
+
 .profile-photo img{width:100%;height:100%;object-fit:cover}
+
 .profile-row{
   padding:10px 0;
   border-bottom:1px solid #edf0f5;
   overflow-wrap:anywhere;
   font-size:13px;
 }
+
 .profile-row strong{
   display:block;
   font-size:10px;
@@ -430,18 +453,22 @@ h1{
 /* CONSULTATION FORM */
 .booking-modal{width:min(420px,100%)}
 .booking-modal h2{font-size:21px}
+
 .booking-description{
   color:var(--muted);
   font-size:13px;
   margin:5px 0 15px;
 }
+
 .booking-field{margin-top:13px}
+
 .booking-field label{
   display:block;
   font-size:12px;
   font-weight:bold;
   margin-bottom:6px;
 }
+
 .booking-field input{
   width:100%;
   min-height:45px;
@@ -450,7 +477,9 @@ h1{
   border-radius:8px;
   outline:none;
 }
+
 .booking-field input:focus{border-color:var(--blue)}
+
 .booking-price{
   margin-top:15px;
   padding:12px;
@@ -460,17 +489,20 @@ h1{
   font-weight:bold;
   text-align:center;
 }
+
 .booking-submit{
   width:100%;
   margin-top:15px;
   padding:13px;
   border:0;
-  border-radius:9px;
+  border-radius:8px;
   background:var(--navy);
   color:white;
   font-weight:bold;
 }
+
 .booking-submit:disabled{opacity:.6;cursor:wait}
+
 .booking-cancel{
   width:100%;
   margin-top:8px;
@@ -487,36 +519,41 @@ h1{
   text-align:center;
   padding:28px 24px;
 }
+
 .success-icon{
-  width:68px;
-  height:68px;
+  width:76px;
+  height:76px;
   margin:0 auto 15px;
   border-radius:50%;
   background:#e8f6ee;
   color:#167447;
   display:grid;
   place-items:center;
-  font-size:34px;
+  font-size:40px;
   font-weight:bold;
 }
+
 .success-modal h2{
   color:var(--navy);
   font-size:23px;
   margin:0 0 8px;
 }
+
 .success-description{
   color:var(--muted);
   font-size:13px;
   margin:0 auto 18px;
   max-width:320px;
 }
+
 .success-booking-id{
   background:#f3f6fb;
   border:1px solid var(--line);
-  border-radius:10px;
+  border-radius:9px;
   padding:13px;
   margin:18px 0;
 }
+
 .success-booking-id span{
   display:block;
   color:var(--muted);
@@ -525,77 +562,64 @@ h1{
   letter-spacing:1px;
   margin-bottom:5px;
 }
+
 .success-booking-id strong{
   display:block;
   color:var(--navy);
-  font-size:15px;
+  font-size:12px;
+  font-weight:700;
   overflow-wrap:anywhere;
   word-break:break-word;
 }
+
 .success-note{
   color:#53627a;
   font-size:12px;
   line-height:1.6;
   margin:0 0 18px;
 }
+
 .success-close{
   width:100%;
   border:0;
-  border-radius:9px;
+  border-radius:8px;
   padding:13px;
   background:var(--navy);
   color:white;
   font-weight:bold;
 }
+
 .success-close:hover{background:#174b91}
 
 @media(max-width:760px){
   .search-grid,.results-grid{grid-template-columns:1fr}
   .featured-slider .advocate-card{flex-basis:88%}
-  .hero{padding:35px 0}
+  .section{padding:22px 0 35px}
   .modal{padding:18px;max-height:88vh}
 }
+
 @media(max-width:600px){
   .common-consult-card{
     align-items:flex-start;
     flex-direction:column;
   }
+
   .common-consult-action{
     width:100%;
     justify-content:space-between;
   }
+
+  .search-panel{padding:17px}
+  .search-panel h3{font-size:20px}
 }
 </style>
 </head>
 
 <body>
 
-<header class="topbar">
-  <div class="container nav">
-    <a class="brand" href="index.html">
-      <img src="Logo.jpg" alt="SK KGN TEAM Logo">
-      <span>SK KGN TEAM<br><small>Find an Advocate</small></span>
-    </a>
-    <a class="nav-link" href="index.html">← Main Website</a>
-  </div>
-</header>
-
 <main>
-  <section class="hero">
-    <div class="container">
-      <div class="eyebrow">ADVOCATE DIRECTORY</div>
-      <h1>Find an Advocate Near You</h1>
-      <p>Search approved advocate profiles by state, district and legal sector.</p>
-    </div>
-  </section>
-
   <section class="section">
     <div class="container">
-
-      <div class="heading">
-        <h2>Search Advocate Directory</h2>
-        <p>Select your state and district. Legal Sector is optional.</p>
-      </div>
 
       <form class="search-panel" id="searchForm">
         <h3>Find Advocates in Your Area</h3>
@@ -734,16 +758,6 @@ h1{
   </section>
 </main>
 
-<footer class="footer">
-  <div class="container footer-inner">
-    <div>
-      <strong>SK KGN TEAM</strong><br>
-      Advocate Network &amp; Professional Collaboration
-    </div>
-    <div>© <span id="year"></span> SK KGN TEAM. All rights reserved.</div>
-  </div>
-</footer>
-
 <!-- FULL ADVOCATE PROFILE POPUP -->
 <div class="modal-backdrop" id="profileModalBackdrop"
      role="dialog" aria-modal="true"
@@ -853,7 +867,7 @@ import {
 
 /* EXISTING FIREBASE CONFIGURATION */
 const firebaseConfig = {
-  apiKey: "AIzaSyAOdyFtVEoAeVd1TnWjaYXRkPBPT9oHKVQ",
+  apiKey: "AIzaSyAOdyFtVEAoBeVd1TnWjaYXRkPBPT9oHKVQ",
   authDomain: "sk-kgn-team.firebaseapp.com",
   databaseURL: "https://sk-kgn-team-default-rtdb.asia-southeast1.firebasedatabase.app",
   projectId: "sk-kgn-team",
@@ -866,8 +880,6 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const $ = id => document.getElementById(id);
-
-$("year").textContent = new Date().getFullYear();
 
 const stateFilter = $("stateFilter");
 const districtFilter = $("districtFilter");
@@ -1356,7 +1368,6 @@ async function verifyConsultationPayment() {
       );
     }
 
-    /* SUCCESS DISPLAY CHANGED: ALERT REPLACED WITH POPUP */
     showPaymentSuccess(data.bookingId);
 
   } catch (error) {
@@ -1466,8 +1477,6 @@ function createAdvocateCard(a) {
 
   button.type = "button";
   button.addEventListener("click", () => openAdvocateProfile(a));
-
-  /* No individual consultation button */
 
   return card;
 }
