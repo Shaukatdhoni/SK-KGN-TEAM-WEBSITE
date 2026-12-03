@@ -2424,7 +2424,6 @@ class="whatsapp">
 
 <style>
 
-
 #services .plan-card {
   display: grid;
   grid-template-columns: 1.5fr 0.85fr;
@@ -2454,6 +2453,8 @@ class="whatsapp">
 }
 
 #services .plan-tag {
+  position: relative;
+  z-index: 2;
   color: #32699e;
   font-size: 10px;
   font-weight: 800;
@@ -2461,12 +2462,16 @@ class="whatsapp">
 }
 
 #services .plan-main h2 {
+  position: relative;
+  z-index: 2;
   margin: 10px 0 7px;
   color: #1b3552;
   font-size: 27px;
 }
 
 #services .plan-main p {
+  position: relative;
+  z-index: 2;
   max-width: 480px;
   margin: 0;
   color: #647386;
@@ -2475,6 +2480,8 @@ class="whatsapp">
 }
 
 #services .plan-prices {
+  position: relative;
+  z-index: 2;
   display: flex;
   gap: 9px;
   margin: 19px 0;
@@ -2493,6 +2500,8 @@ class="whatsapp">
 }
 
 #services .plan-button {
+  position: relative;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
   gap: 20px;
@@ -2512,6 +2521,25 @@ class="whatsapp">
 #services .plan-button span {
   font-size: 19px;
 }
+
+/* Mobile Fix */
+@media (max-width: 768px) {
+  #services .plan-card {
+    grid-template-columns: 1fr;
+  }
+
+  #services .plan-main {
+    padding: 24px 100px 24px 20px;
+    overflow: hidden;
+  }
+
+  #services .plan-character {
+    right: -125px;
+    bottom: 0;
+    height: 270px;
+  }
+}
+
 
 
 /* CONTACT PANEL */
