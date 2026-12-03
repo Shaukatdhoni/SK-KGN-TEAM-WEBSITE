@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Advocate Registration | SK KGN TEAM</title>
-<meta name="description" content="Register to join the SK KGN TEAM Advocate Network. Submit your professional details for review.">
+<meta name="description" content="Register to join the SK KGN TEAM Advocate Network.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://skkgnteam.in/advocate-network.html">
 <meta name="theme-color" content="#071a3b">
@@ -20,19 +20,15 @@
 <meta property="og:image" content="https://skkgnteam.in/preview.png">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Advocate Registration | SK KGN TEAM">
-<meta name="twitter:description" content="Apply to join the SK KGN TEAM Advocate Network.">
-<meta name="twitter:image" content="https://skkgnteam.in/preview.png">
 
 <style>
 :root{
   --navy:#071a3b;
   --navy2:#102e60;
-  --blue:#175fce;
+  --blue:#2164c5;
   --ink:#18243a;
-  --muted:#6b7688;
-  --line:#e1e7ef;
-  --paper:#f4f6fa;
+  --muted:#748096;
+  --line:#e3e8ef;
   --white:#fff;
 }
 
@@ -42,43 +38,72 @@ html{scroll-behavior:smooth}
 
 body{
   margin:0;
+  min-height:100vh;
   font-family:Inter,"Segoe UI",Arial,sans-serif;
-  background:var(--paper);
   color:var(--ink);
-  line-height:1.6;
+  line-height:1.55;
+  background:
+    linear-gradient(135deg,rgba(4,16,38,.76),rgba(8,30,65,.68)),
+    url("login.jpg") center center/cover fixed no-repeat;
 }
 
 button,input,select,textarea{font:inherit}
 
-.container{
-  width:min(1080px,92%);
+[hidden]{display:none!important}
+
+/* MAIN FORM AREA */
+
+.page{
+  min-height:100vh;
+  padding:34px 15px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.form-shell{
+  width:min(850px,100%);
   margin:auto;
 }
 
-/* HEADER */
+.form-card{
+  background:rgba(255,255,255,.97);
+  border:1px solid rgba(255,255,255,.7);
+  border-radius:17px;
+  overflow:hidden;
+  box-shadow:0 25px 75px rgba(0,0,0,.28);
+}
 
-.topbar{
-  background:var(--navy);
+.form-heading{
+  padding:25px 30px 21px;
+  background:linear-gradient(115deg,#071a3b,#12366d);
   color:white;
+  position:relative;
+  overflow:hidden;
 }
 
-.nav{
-  min-height:72px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
+.form-heading:after{
+  content:"";
+  position:absolute;
+  width:190px;
+  height:190px;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:50%;
+  right:-55px;
+  top:-100px;
+  box-shadow:0 0 0 22px rgba(255,255,255,.035),
+             0 0 0 45px rgba(255,255,255,.025);
 }
 
-.brand{
+.brand-line{
   display:flex;
   align-items:center;
   gap:11px;
-  text-decoration:none;
-  color:white;
+  position:relative;
+  z-index:1;
 }
 
-.brand img{
+.brand-line img{
   width:43px;
   height:43px;
   object-fit:contain;
@@ -88,264 +113,192 @@ button,input,select,textarea{font:inherit}
 }
 
 .brand-name{
-  display:block;
-  font-size:16px;
-  font-weight:800;
+  font-size:15px;
+  font-weight:850;
+  letter-spacing:.2px;
 }
 
 .brand-sub{
-  display:block;
   font-size:9px;
-  letter-spacing:1.2px;
-  text-transform:uppercase;
-  color:#b9c8df;
-}
-
-.nav-link{
-  border:1px solid #7185a5;
-  border-radius:7px;
-  padding:8px 12px;
-  color:white;
-  text-decoration:none;
-  font-size:12px;
-  font-weight:700;
-}
-
-/* HERO */
-
-.hero{
-  color:white;
-  padding:48px 0;
-  background:linear-gradient(120deg,#071a3b,#102e60 75%,#174b91);
-}
-
-.eyebrow{
-  font-size:10px;
-  letter-spacing:2px;
-  text-transform:uppercase;
-  color:#c3d7f5;
-  font-weight:800;
-}
-
-.hero h1{
-  font-size:clamp(30px,5vw,45px);
-  line-height:1.17;
-  letter-spacing:-.7px;
-  max-width:650px;
-  margin:12px 0;
-}
-
-.hero p{
-  max-width:560px;
-  color:#d8e2f1;
-  font-size:14px;
-  margin:0;
-}
-
-.actions{margin-top:22px}
-
-.button{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  padding:12px 19px;
-  border-radius:8px;
-  border:0;
-  text-decoration:none;
-  font-size:13px;
-  font-weight:800;
-  cursor:pointer;
-}
-
-.button-primary{
-  background:white;
-  color:var(--navy);
-}
-
-/* APPLICATION */
-
-.section{
-  padding:38px 0 48px;
-}
-
-.section-heading{
-  margin-bottom:22px;
-}
-
-.section-kicker{
-  font-size:10px;
+  color:#c5d7f3;
   letter-spacing:1.5px;
   text-transform:uppercase;
-  color:var(--blue);
-  font-weight:800;
 }
 
-h2{
-  font-size:clamp(24px,3vw,32px);
-  line-height:1.2;
-  color:var(--navy);
-  margin:7px 0;
+.heading-caption{
+  margin-top:20px;
+  position:relative;
+  z-index:1;
 }
 
-.section-heading p{
-  color:var(--muted);
-  font-size:13px;
-  margin:5px 0;
+.heading-caption h1{
+  font-size:clamp(22px,4vw,29px);
+  margin:0;
+  line-height:1.25;
+  letter-spacing:-.4px;
 }
 
-.application-layout{
-  display:grid;
-  grid-template-columns:minmax(210px,.65fr) minmax(0,1.7fr);
-  gap:20px;
-  align-items:start;
-}
-
-/* SIDE PANEL */
-
-.side-panel{
-  background:var(--navy);
-  color:white;
-  border-radius:11px;
-  padding:21px;
-}
-
-.side-panel h3{
-  font-size:16px;
-  margin:0 0 10px;
-}
-
-.side-panel p,
-.side-panel li{
+.heading-caption p{
   font-size:12px;
-  color:#d0dced;
-  line-height:1.7;
+  color:#d2def0;
+  margin:6px 0 0;
 }
 
-.side-panel ul{
-  padding-left:17px;
-  margin-bottom:0;
-}
-
-.side-panel li{padding:5px 0}
-
-/* FORM */
-
-.form-card{
-  background:white;
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:clamp(17px,3vw,28px);
-  box-shadow:0 5px 20px rgba(7,26,59,.05);
+.form-content{
+  padding:25px 30px 28px;
 }
 
 .form-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:22px;
+  padding-bottom:15px;
   border-bottom:1px solid var(--line);
-  padding-bottom:13px;
-  margin-bottom:21px;
 }
 
-.form-top h3{
+.form-top h2{
   margin:0;
   color:var(--navy);
-  font-size:19px;
+  font-size:18px;
 }
 
-.form-top p{
-  font-size:12px;
+.required-note{
+  font-size:10px;
   color:var(--muted);
-  margin:4px 0 0;
 }
+
+.required{color:#d13b42}
+
+/* FIELDSETS */
 
 fieldset{
   border:0;
+  padding:0 0 23px;
+  margin:0 0 22px;
   border-bottom:1px solid var(--line);
-  padding:0 0 21px;
-  margin:0 0 21px;
 }
 
 legend{
-  font-weight:850;
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:10px;
   color:var(--navy);
   font-size:13px;
-  margin-bottom:15px;
+  font-weight:850;
+  margin-bottom:17px;
+}
+
+.step-number{
+  display:grid;
+  place-items:center;
+  width:27px;
+  height:27px;
+  border-radius:8px;
+  background:#eaf1fc;
+  color:#1758ad;
+  font-size:11px;
 }
 
 .form-grid{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:16px 14px;
+  gap:17px 15px;
 }
 
 .field{min-width:0}
-
 .field.full{grid-column:1/-1}
 
 label,.field-label{
   display:block;
+  margin-bottom:7px;
   font-size:12px;
   font-weight:750;
-  margin-bottom:7px;
+  color:#29364b;
 }
 
-.required{color:#c0392b}
-
 input:not([type=checkbox]),
-select,textarea{
+select,
+textarea{
   width:100%;
-  min-height:44px;
-  border:1px solid #d5dce7;
-  border-radius:7px;
+  min-height:45px;
+  border:1px solid #d8dfe9;
+  border-radius:8px;
   padding:10px 12px;
-  background:white;
+  background:#fff;
   color:var(--ink);
   outline:none;
   font-size:13px;
+  transition:border-color .18s,box-shadow .18s;
 }
 
 input:focus,select:focus,textarea:focus{
-  border-color:var(--blue);
-  box-shadow:0 0 0 3px #175fce18;
+  border-color:#3277d4;
+  box-shadow:0 0 0 3px rgba(33,100,197,.10);
 }
 
 textarea{
+  min-height:105px;
   resize:vertical;
-  min-height:85px;
 }
 
 .hint{
-  font-size:11px;
-  color:var(--muted);
-  margin-top:5px;
+  color:#8490a2;
+  font-size:10px;
+  margin-top:6px;
+  line-height:1.5;
 }
 
-/* PRACTICE AREAS */
+/* SCROLLABLE MULTI SELECT */
 
-.checks{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:8px;
+.multi-select{
+  width:100%;
+  min-height:135px;
+  max-height:175px;
+  overflow-y:auto;
+  border:1px solid #d8dfe9;
+  border-radius:9px;
+  background:#fbfcfe;
+  padding:7px;
+  scrollbar-width:thin;
+  scrollbar-color:#aabbd2 #edf1f6;
 }
 
-.check{
+.multi-select::-webkit-scrollbar{width:6px}
+.multi-select::-webkit-scrollbar-thumb{
+  background:#b7c5d8;
+  border-radius:10px;
+}
+
+.option{
   display:flex;
   align-items:center;
-  gap:9px;
-  padding:10px;
-  background:#f7f9fc;
-  border:1px solid var(--line);
-  border-radius:7px;
-  font-size:12px;
+  gap:10px;
+  padding:9px 10px;
+  border-radius:6px;
   cursor:pointer;
+  margin:0;
+  font-size:12px;
+  font-weight:600;
+  color:#344258;
+  transition:background .15s;
+}
+
+.option:hover{background:#edf3fc}
+
+.option input{
+  width:16px;
+  height:16px;
+  min-width:16px;
+  accent-color:var(--blue);
   margin:0;
 }
 
-.check input,
-.consent input{
-  width:17px;
-  height:17px;
-  min-width:17px;
-  accent-color:var(--blue);
-  margin:0;
+.option input:checked + span{
+  color:#174f9e;
+  font-weight:800;
 }
 
 /* CONSENT */
@@ -354,62 +307,56 @@ textarea{
   display:flex;
   align-items:flex-start;
   gap:10px;
-  font-size:12px;
+  margin:15px 0;
+  color:#5d697b;
+  font-size:11px;
   line-height:1.7;
-  color:#596579;
-  margin:17px 0;
+  font-weight:500;
 }
 
-.consent input{margin-top:3px}
+.consent input{
+  width:17px;
+  height:17px;
+  min-width:17px;
+  margin:3px 0 0;
+  accent-color:var(--blue);
+}
+
+/* SUBMIT */
 
 .form-submit{
   width:100%;
   min-height:49px;
-  background:var(--navy);
-  color:white;
+  border:0;
   border-radius:8px;
+  background:linear-gradient(110deg,#071a3b,#164a91);
+  color:white;
   font-size:13px;
+  font-weight:850;
+  letter-spacing:.2px;
+  cursor:pointer;
+  margin-top:9px;
+  transition:transform .18s,box-shadow .18s;
 }
 
-.form-submit:hover{background:#10316a}
+.form-submit:hover{
+  box-shadow:0 8px 20px rgba(7,26,59,.19);
+  transform:translateY(-1px);
+}
 
 .form-submit:disabled{
   opacity:.65;
   cursor:wait;
+  transform:none;
 }
 
 .policy{
+  color:#8993a2;
   font-size:10px;
-  color:#7b8595;
   line-height:1.7;
-  margin-top:13px;
+  text-align:center;
+  margin:13px 0 0;
 }
-
-/* FOOTER */
-
-.footer{
-  background:#06142d;
-  color:#c6d1e0;
-  padding:21px 0;
-}
-
-.footer-inner{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  flex-wrap:wrap;
-}
-
-.footer-brand{
-  font-size:13px;
-  color:white;
-  font-weight:800;
-}
-
-.footer small{font-size:10px}
-
-[hidden]{display:none!important}
 
 /* SUCCESS AND ERROR POPUPS */
 
@@ -421,7 +368,7 @@ textarea{
   align-items:center;
   justify-content:center;
   padding:18px;
-  background:rgba(3,12,29,.78);
+  background:rgba(3,12,29,.80);
   backdrop-filter:blur(7px);
   overflow-y:auto;
 }
@@ -560,24 +507,34 @@ textarea{
   cursor:pointer;
 }
 
-/* MOBILE */
+/* RESPONSIVE */
 
-@media(max-width:850px){
-  .application-layout{grid-template-columns:1fr}
-}
+@media(max-width:600px){
+  .page{
+    padding:14px 10px;
+    align-items:flex-start;
+  }
 
-@media(max-width:560px){
-  .nav{min-height:65px}
-  .brand img{width:39px;height:39px}
-  .brand-name{font-size:14px}
-  .brand-sub{font-size:8px}
-  .nav-link{font-size:10px;padding:7px 9px}
-  .hero{padding:38px 0}
-  .section{padding:30px 0 38px}
-  .form-grid,.checks{grid-template-columns:1fr}
+  .form-card{border-radius:13px}
+
+  .form-heading{padding:20px 18px}
+
+  .heading-caption{margin-top:17px}
+
+  .form-content{padding:20px 17px 23px}
+
+  .form-grid{grid-template-columns:1fr;gap:14px}
+
   .field.full{grid-column:auto}
-  .application-layout{gap:14px}
-  .form-card{padding:17px}
+
+  .form-top{
+    align-items:flex-start;
+    flex-direction:column;
+    gap:4px;
+  }
+
+  .multi-select{max-height:165px}
+
   .modal-head{padding:23px 15px}
   .modal-body{padding:19px 16px}
 }
@@ -586,77 +543,44 @@ textarea{
 
 <body>
 
-<header class="topbar">
-  <div class="container nav">
-    <a class="brand" href="index.html">
-      <img src="Logo.jpg" alt="SK KGN TEAM logo">
-      <span>
-        <span class="brand-name">SK KGN TEAM</span>
-        <span class="brand-sub">Advocate Network</span>
-      </span>
-    </a>
-    <a class="nav-link" href="index.html">← Main Website</a>
-  </div>
-</header>
+<main class="page">
+  <div class="form-shell">
 
-<main>
+    <form class="form-card" id="advocateForm">
 
-<section class="hero">
-  <div class="container">
-    <div class="eyebrow">SK KGN TEAM</div>
-    <h1>Join Our Advocate Network</h1>
-    <p>
-      Register your professional details to be considered
-      for our advocate network.
-    </p>
-    <div class="actions">
-      <a class="button button-primary" href="#application">
-        Apply Now →
-      </a>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="application">
-  <div class="container">
-
-    <div class="section-heading">
-      <div class="section-kicker">ADVOCATE REGISTRATION</div>
-      <h2>Register as an Advocate</h2>
-      <p>Fill in your professional and contact details below.</p>
-    </div>
-
-    <div class="application-layout">
-
-      <aside class="side-panel">
-        <h3>Registration Information</h3>
-        <p>
-          Submit your details for consideration in the
-          SK KGN TEAM Advocate Network.
-        </p>
-        <ul>
-          <li>Professional details are subject to verification.</li>
-          <li>Applications are reviewed individually.</li>
-          <li>Membership does not guarantee referrals or work.</li>
-          <li>Advocates retain independent professional judgment.</li>
-        </ul>
-      </aside>
-
-      <form class="form-card" id="advocateForm">
-
-        <div class="form-top">
-          <h3>Advocate Details</h3>
-          <p>Fields marked <span class="required">*</span> are required.</p>
+      <div class="form-heading">
+        <div class="brand-line">
+          <img src="Logo.jpg" alt="SK KGN TEAM">
+          <div>
+            <div class="brand-name">SK KGN TEAM</div>
+            <div class="brand-sub">Advocate Network</div>
+          </div>
         </div>
 
+        <div class="heading-caption">
+          <h1>Advocate Registration</h1>
+          <p>Professional details and registration information</p>
+        </div>
+      </div>
+
+      <div class="form-content">
+
+        <div class="form-top">
+          <h2>Advocate Details</h2>
+          <span class="required-note"><span class="required">*</span> Required fields</span>
+        </div>
+
+        <!-- 01 CONTACT INFORMATION -->
+
         <fieldset>
-          <legend>01 — Contact Information</legend>
+          <legend><span class="step-number">01</span> Contact Information</legend>
 
           <div class="form-grid">
 
             <div class="field">
               <label for="fullName">Full Name <span class="required">*</span></label>
-              <input id="fullName" name="fullName" maxlength="100" autocomplete="name" required>
+              <input id="fullName" name="fullName" maxlength="100"
+                autocomplete="name" placeholder="Enter full name" required>
             </div>
 
             <div class="field">
@@ -669,29 +593,72 @@ textarea{
 
             <div class="field">
               <label for="email">Professional Email <span class="required">*</span></label>
-              <input id="email" name="email" type="email" maxlength="254" autocomplete="email" required>
+              <input id="email" name="email" type="email" maxlength="254"
+                autocomplete="email" placeholder="name@example.com" required>
             </div>
 
             <div class="field">
               <label for="state">State / Union Territory <span class="required">*</span></label>
-              <input id="state" name="state" maxlength="80" required>
+              <select id="state" name="state" required>
+                <option value="">Select State / UT</option>
+                <option>Andhra Pradesh</option>
+                <option>Arunachal Pradesh</option>
+                <option>Assam</option>
+                <option>Bihar</option>
+                <option>Chhattisgarh</option>
+                <option>Goa</option>
+                <option>Gujarat</option>
+                <option>Haryana</option>
+                <option>Himachal Pradesh</option>
+                <option>Jharkhand</option>
+                <option>Karnataka</option>
+                <option>Kerala</option>
+                <option>Madhya Pradesh</option>
+                <option>Maharashtra</option>
+                <option>Manipur</option>
+                <option>Meghalaya</option>
+                <option>Mizoram</option>
+                <option>Nagaland</option>
+                <option>Odisha</option>
+                <option>Punjab</option>
+                <option>Rajasthan</option>
+                <option>Sikkim</option>
+                <option>Tamil Nadu</option>
+                <option>Telangana</option>
+                <option>Tripura</option>
+                <option>Uttar Pradesh</option>
+                <option>Uttarakhand</option>
+                <option>West Bengal</option>
+                <option>Andaman and Nicobar Islands</option>
+                <option>Chandigarh</option>
+                <option>Dadra and Nagar Haveli and Daman and Diu</option>
+                <option>Delhi</option>
+                <option>Jammu and Kashmir</option>
+                <option>Ladakh</option>
+                <option>Lakshadweep</option>
+                <option>Puducherry</option>
+              </select>
             </div>
 
             <div class="field">
               <label for="district">District <span class="required">*</span></label>
-              <input id="district" name="district" maxlength="80" required>
+              <input id="district" name="district" maxlength="80"
+                placeholder="Enter district" required>
             </div>
 
             <div class="field">
               <label for="city">City / Practice Location <span class="required">*</span></label>
-              <input id="city" name="city" maxlength="100" required>
+              <input id="city" name="city" maxlength="100"
+                placeholder="Enter city or practice location" required>
             </div>
 
           </div>
         </fieldset>
 
+        <!-- 02 PROFESSIONAL INFORMATION -->
+
         <fieldset>
-          <legend>02 — Professional Information</legend>
+          <legend><span class="step-number">02</span> Professional Information</legend>
 
           <div class="form-grid">
 
@@ -703,7 +670,8 @@ textarea{
 
             <div class="field">
               <label for="enrolmentNumber">Enrolment Number <span class="required">*</span></label>
-              <input id="enrolmentNumber" name="enrolmentNumber" maxlength="80" required>
+              <input id="enrolmentNumber" name="enrolmentNumber"
+                maxlength="80" placeholder="Enter enrolment number" required>
             </div>
 
             <div class="field">
@@ -725,41 +693,105 @@ textarea{
               </select>
             </div>
 
-            <div class="field full">
-              <span class="field-label">Practice Areas <span class="required">*</span></span>
+            <div class="field">
+              <label for="qualification">Highest Qualification <span class="required">*</span></label>
+              <select id="qualification" name="qualification" required>
+                <option value="">Select qualification</option>
+                <option value="LL.B.">LL.B.</option>
+                <option value="B.A. LL.B.">B.A. LL.B.</option>
+                <option value="B.B.A. LL.B.">B.B.A. LL.B.</option>
+                <option value="B.Com. LL.B.">B.Com. LL.B.</option>
+                <option value="B.Sc. LL.B.">B.Sc. LL.B.</option>
+                <option value="LL.M.">LL.M.</option>
+                <option value="Ph.D. in Law">Ph.D. in Law</option>
+                <option value="Other Law Qualification">Other Law Qualification</option>
+              </select>
+            </div>
 
-              <div class="checks">
-                <label class="check"><input type="checkbox" name="practiceAreas" value="Civil"> Civil</label>
-                <label class="check"><input type="checkbox" name="practiceAreas" value="Criminal"> Criminal</label>
-                <label class="check"><input type="checkbox" name="practiceAreas" value="Consumer Matters"> Consumer Matters</label>
-                <label class="check"><input type="checkbox" name="practiceAreas" value="Family Matters"> Family Matters</label>
-                <label class="check"><input type="checkbox" name="practiceAreas" value="Property / Land"> Property / Land</label>
-                <label class="check"><input type="checkbox" name="practiceAreas" value="Service Matters"> Service Matters</label>
-                <label class="check"><input type="checkbox" name="practiceAreas" value="Corporate / Commercial Law"> Corporate / Commercial Law</label>
-                <label class="check"><input type="checkbox" name="practiceAreas" value="Constitutional Law"> Constitutional Law</label>
-                <label class="check"><input type="checkbox" name="practiceAreas" value="Labour & Employment Law"> Labour &amp; Employment Law</label>
-                <label class="check"><input type="checkbox" name="practiceAreas" value="Cyber Crime"> Cyber Crime</label>
-                <label class="check"><input type="checkbox" name="practiceAreas" value="Other"> Other</label>
-              </div>
-
-              <div class="hint">Select one or more practice areas.</div>
+            <div class="field">
+              <label for="otherQualification">Additional Qualification (Optional)</label>
+              <input id="otherQualification" name="otherQualification"
+                maxlength="150" placeholder="Other degree, diploma or certification">
             </div>
 
             <div class="field full">
-              <label for="officeAddress">Office Address (Optional)</label>
+              <span class="field-label">Legal Sectors / Practice Areas <span class="required">*</span></span>
+
+              <div class="multi-select" id="practiceAreaList">
+
+                <label class="option"><input type="checkbox" name="practiceAreas" value="Civil Law"><span>Civil Law</span></label>
+                <label class="option"><input type="checkbox" name="practiceAreas" value="Criminal Law"><span>Criminal Law</span></label>
+                <label class="option"><input type="checkbox" name="practiceAreas" value="Constitutional Law"><span>Constitutional Law</span></label>
+                <label class="option"><input type="checkbox" name="practiceAreas" value="Family and Matrimonial Law"><span>Family and Matrimonial Law</span></label>
+                <label class="option"><input type="checkbox" name="practiceAreas" value="Property and Land Disputes"><span>Property and Land Disputes</span></label>
+                <label class="option"><input type="checkbox" name="practiceAreas" value="Revenue and Land Laws"><span>Revenue and Land Laws</span></label>
+                <label class="option"><input type="checkbox" name="practiceAreas" value="Consumer Protection Law"><span>Consumer Protection Law</span></label>
+                <label class="option"><input type="checkbox" name="practiceAreas" value="Service and Employment Matters"><span>Service and Employment Matters</span></label>
+                <label class="option"><input type="checkbox" name="practiceAreas" value="Labour and Industrial Law"><span>Labour and Industrial Law</span></label>
+                <label class="option"><input type="checkbox" name="practiceAreas" value="Corporate and Commercial Law"><span>Corporate and Commercial Law</span></label>
+                <label class="option"><input type="checkbox" name="practiceAreas" value="Banking and Finance Law"><span>Banking and Finance Law</span></label>
+                <label class="option"><input type="checkbox" name="practiceAreas" value="Taxation Law"><span>Taxation Law</span></label>
+                <label class="option"><input type="checkbox" name="practiceAreas" value="Intellectual Property Rights"><span>Intellectual Property Rights</span></label>
+                <label class="option"><input type="checkbox" name="practiceAreas" value="Cyber Crime and IT Law"><span>Cyber Crime and IT Law</span></label>
+                <label class="option"><input type="checkbox" name="practiceAreas" value="Arbitration and Mediation"><span>Arbitration and Mediation</span></label>
+                <label class="option"><input type="checkbox" name="practiceAreas" value="Motor Accident Claims"><span>Motor Accident Claims</span></label>
+                <label class="option"><input type="checkbox" name="practiceAreas" value="Cheque Bounce / NI Act"><span>Cheque Bounce / NI Act</span></label>
+                <label class="option"><input type="checkbox" name="practiceAreas" value="Immigration and Passport Matters"><span>Immigration and Passport Matters</span></label>
+                <label class="option"><input type="checkbox" name="practiceAreas" value="Environmental Law"><span>Environmental Law</span></label>
+                <label class="option"><input type="checkbox" name="practiceAreas" value="Education Law"><span>Education Law</span></label>
+                <label class="option"><input type="checkbox" name="practiceAreas" value="Election Law"><span>Election Law</span></label>
+                <label class="option"><input type="checkbox" name="practiceAreas" value="Human Rights Law"><span>Human Rights Law</span></label>
+                <label class="option"><input type="checkbox" name="practiceAreas" value="Government and Administrative Matters"><span>Government and Administrative Matters</span></label>
+                <label class="option"><input type="checkbox" name="practiceAreas" value="Writ Petitions"><span>Writ Petitions</span></label>
+                <label class="option"><input type="checkbox" name="practiceAreas" value="Documentation and Legal Drafting"><span>Documentation and Legal Drafting</span></label>
+                <label class="option"><input type="checkbox" name="practiceAreas" value="Other"><span>Other</span></label>
+
+              </div>
+
+              <div class="hint">Scroll through the list and select one or more sectors.</div>
+            </div>
+
+            <div class="field full">
+              <span class="field-label">Languages Known <span class="required">*</span></span>
+
+              <div class="multi-select" id="languageList">
+                <label class="option"><input type="checkbox" name="languages" value="Hindi"><span>Hindi</span></label>
+                <label class="option"><input type="checkbox" name="languages" value="English"><span>English</span></label>
+                <label class="option"><input type="checkbox" name="languages" value="Urdu"><span>Urdu</span></label>
+                <label class="option"><input type="checkbox" name="languages" value="Bengali"><span>Bengali</span></label>
+                <label class="option"><input type="checkbox" name="languages" value="Marathi"><span>Marathi</span></label>
+                <label class="option"><input type="checkbox" name="languages" value="Gujarati"><span>Gujarati</span></label>
+                <label class="option"><input type="checkbox" name="languages" value="Punjabi"><span>Punjabi</span></label>
+                <label class="option"><input type="checkbox" name="languages" value="Tamil"><span>Tamil</span></label>
+                <label class="option"><input type="checkbox" name="languages" value="Telugu"><span>Telugu</span></label>
+                <label class="option"><input type="checkbox" name="languages" value="Kannada"><span>Kannada</span></label>
+                <label class="option"><input type="checkbox" name="languages" value="Malayalam"><span>Malayalam</span></label>
+                <label class="option"><input type="checkbox" name="languages" value="Odia"><span>Odia</span></label>
+                <label class="option"><input type="checkbox" name="languages" value="Assamese"><span>Assamese</span></label>
+                <label class="option"><input type="checkbox" name="languages" value="Sanskrit"><span>Sanskrit</span></label>
+                <label class="option"><input type="checkbox" name="languages" value="Other"><span>Other</span></label>
+              </div>
+
+              <div class="hint">Select all languages in which you can communicate professionally.</div>
+            </div>
+
+            <div class="field full">
+              <label for="officeAddress">Office / Chamber Address (Optional)</label>
               <textarea id="officeAddress" name="officeAddress" maxlength="500"
                 placeholder="Enter your office or chamber address"></textarea>
             </div>
 
             <div class="field full">
-              <label for="introduction">Professional Introduction (Optional)</label>
+              <label for="introduction">Professional Introduction <span class="required">*</span></label>
               <textarea id="introduction" name="introduction" maxlength="1200"
-                placeholder="Briefly describe your practice and experience."></textarea>
+                placeholder="Briefly introduce yourself, your legal experience, professional background and areas of work." required></textarea>
               <div class="hint">Maximum 1,200 characters.</div>
             </div>
 
           </div>
         </fieldset>
+
+        <!-- DECLARATIONS -->
 
         <label class="consent">
           <input type="checkbox" id="declaration" required>
@@ -780,32 +812,19 @@ textarea{
           </span>
         </label>
 
-        <button class="button form-submit" type="submit" id="submitButton">
+        <button class="form-submit" type="submit" id="submitButton">
           Submit Application →
         </button>
 
         <p class="policy">
           Your information will be used for application review and related
-          communication. Submission does not create an advocate-client
-          relationship.
+          communication. Submission does not create an advocate-client relationship.
         </p>
 
-      </form>
-    </div>
+      </div>
+    </form>
   </div>
-</section>
-
 </main>
-
-<footer class="footer">
-  <div class="container footer-inner">
-    <div>
-      <div class="footer-brand">SK KGN TEAM</div>
-      <small>Advocate Network</small>
-    </div>
-    <small>© <span id="year"></span> SK KGN TEAM. All rights reserved.</small>
-  </div>
-</footer>
 
 <!-- SUCCESS POPUP -->
 
@@ -877,7 +896,7 @@ textarea{
   </div>
 </div>
 
-<!-- FIREBASE: ORIGINAL SUBMISSION LOGIC -->
+<!-- FIREBASE: ORIGINAL SUBMISSION FLOW -->
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -910,10 +929,9 @@ const referenceIdElement = document.getElementById("referenceId");
 const errorMessage = document.getElementById("errorMessage");
 const enrolmentYearSelect = document.getElementById("enrolmentYear");
 
-document.getElementById("year").textContent = new Date().getFullYear();
-
-/* Populate enrolment years from 1950 through current year */
 const currentYear = new Date().getFullYear();
+
+/* Populate enrolment years */
 for (let year = currentYear; year >= 1950; year--) {
   const option = document.createElement("option");
   option.value = String(year);
@@ -924,6 +942,7 @@ for (let year = currentYear; year >= 1950; year--) {
 function makeApplicationId() {
   const random = new Uint8Array(4);
   crypto.getRandomValues(random);
+
   const suffix = Array.from(
     random,
     n => n.toString(16).padStart(2, "0")
@@ -974,11 +993,29 @@ form.addEventListener("submit", async (event) => {
   ).map(input => input.value);
 
   if (practiceAreas.length === 0) {
-    showError("Please select at least one practice area before submitting.");
+    showError("Please select at least one legal sector before submitting.");
+    document.getElementById("practiceAreaList").scrollIntoView({
+      behavior:"smooth",
+      block:"center"
+    });
+    return;
+  }
+
+  const languages = Array.from(
+    form.querySelectorAll('input[name="languages"]:checked')
+  ).map(input => input.value);
+
+  if (languages.length === 0) {
+    showError("Please select at least one language.");
+    document.getElementById("languageList").scrollIntoView({
+      behavior:"smooth",
+      block:"center"
+    });
     return;
   }
 
   const mobile = form.elements.mobile.value.trim();
+
   if (!/^[0-9]{10}$/.test(mobile)) {
     showError("Please enter a valid 10-digit mobile number.");
     form.elements.mobile.focus();
@@ -986,6 +1023,7 @@ form.addEventListener("submit", async (event) => {
   }
 
   const enrolmentYear = Number(enrolmentYearSelect.value);
+
   if (
     !Number.isInteger(enrolmentYear) ||
     enrolmentYear < 1950 ||
@@ -1009,8 +1047,8 @@ form.addEventListener("submit", async (event) => {
   const applicationId = makeApplicationId();
 
   /*
-   * These fields match the existing Firestore advocateApplications rules.
-   * Keep status = "Pending" and submittedAt = serverTimestamp().
+   * Existing Firestore fields are retained.
+   * New fields: qualification, otherQualification, language, languages.
    */
   const payload = {
     applicationId,
@@ -1026,6 +1064,10 @@ form.addEventListener("submit", async (event) => {
     experience: form.elements.yearsOfPractice.value,
     practiceArea: practiceAreas.join(", "),
     practiceAreas,
+    qualification: form.elements.qualification.value,
+    otherQualification: form.elements.otherQualification.value.trim(),
+    language: languages.join(", "),
+    languages,
     officeAddress: form.elements.officeAddress.value.trim(),
     introduction: form.elements.introduction.value.trim(),
     status: "Pending",
@@ -1041,10 +1083,10 @@ form.addEventListener("submit", async (event) => {
   const startTime = Date.now();
 
   try {
-    /* Save the real application to Firebase */
+    /* Save application to existing collection */
     await addDoc(collection(db, "advocateApplications"), payload);
 
-    /* Keep the submission state visible for at least 2 seconds */
+    /* Preserve original minimum submission display time */
     const elapsed = Date.now() - startTime;
     const remaining = Math.max(0, 2000 - elapsed);
 
