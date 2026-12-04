@@ -2611,34 +2611,70 @@ class="whatsapp">
 
 /* MOBILE */
 
-@media(max-width:650px) {
 
-  #services .plan-main {
-    padding-bottom: 420px;
+/* MOBILE */
+
+@media (max-width:650px) {
+
+  /* Card full width */
+  #services .plan-card {
+    grid-template-columns: 1fr;
   }
 
+  /* Main section */
+  #services .plan-main {
+    position: relative;
+    min-height: 0;
+    padding: 23px 19px 400px;
+    box-sizing: border-box;
+  }
+
+  #services .plan-main h2 {
+    font-size: 24px;
+  }
+
+  #services .plan-main p {
+    max-width: 100%;
+  }
+
+  /* Both characters */
   #services .plan-character-left,
   #services .plan-character-right {
     position: absolute;
     bottom: 0;
-    width: 46%;
-    max-width: 46%;
+    width: auto;
+    max-width: 48%;
     object-fit: contain;
     object-position: bottom center;
     z-index: 1;
     pointer-events: none;
   }
 
+  /* Left character */
   #services .plan-character-left {
-    height: 360px;
-    left: 1%;
+    height: 380px;
+    left: 2%;
     right: auto;
   }
 
+  /* Right character */
   #services .plan-character-right {
-    height: 390px;
-    right: 1%;
+    height: 400px;
+    right: 2%;
     left: auto;
+  }
+
+  /* Contact panel below characters */
+  #services .plan-side {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 19px;
+    border-left: none;
+    border-top: 1px solid #dce6f1;
+  }
+
+  #services .plan-side h3 {
+    font-size: 16px;
   }
 
 }
