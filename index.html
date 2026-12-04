@@ -2608,6 +2608,7 @@ class="whatsapp">
   background: #eaf2fa;
 }
 
+
 /* MOBILE */
 
 @media(max-width:650px) {
@@ -2618,7 +2619,8 @@ class="whatsapp">
 
   #services .plan-main {
     min-height: 0;
-    padding: 23px 19px 400px;
+    padding: 23px 19px 300px;
+    position: relative;
   }
 
   #services .plan-main h2 {
@@ -2633,19 +2635,24 @@ class="whatsapp">
   #services .plan-character-right {
     position: absolute;
     bottom: 0;
+    width: auto;
     max-width: 52%;
     object-fit: contain;
     object-position: bottom center;
+    z-index: 1;
+    pointer-events: none;
   }
 
+  /* LEFT CHARACTER */
   #services .plan-character-left {
-    height: 365px;
+    height: 650px;
     left: 2%;
     right: auto;
   }
 
+  /* RIGHT CHARACTER */
   #services .plan-character-right {
-    height: 390px;
+    height: 740px;
     right: 2%;
     left: auto;
   }
@@ -2659,7 +2666,9 @@ class="whatsapp">
   #services .plan-side h3 {
     font-size: 16px;
   }
+
 }
+
 
 /* Reduce space above Need Assistance */
 #services.section {
