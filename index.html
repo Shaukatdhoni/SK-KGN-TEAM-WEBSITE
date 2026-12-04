@@ -2425,6 +2425,7 @@ class="whatsapp">
 <style>
 
 
+
 #services .plan-card {
   display: grid;
   grid-template-columns: 1.5fr 0.85fr;
@@ -2437,19 +2438,34 @@ class="whatsapp">
 
 #services .plan-main {
   position: relative;
-  padding: 27px 145px 27px 30px;
+  min-height: 235px;
+  padding: 27px 30px;
+  padding-right: 190px;
 }
 
-
-#services .plan-character {
-  height: clamp(240px, 72vw, 300px);
-  width: auto;
-  right: clamp(-95px, -22vw, -70px);
+/* Both 3D characters */
+#services .plan-character-left,
+#services .plan-character-right {
+  position: absolute;
   bottom: 0;
+  width: auto;
+  max-width: none;
   object-fit: contain;
-  object-position: bottom right;
+  object-position: bottom center;
   z-index: 1;
   pointer-events: none;
+}
+
+/* New character - LEFT */
+#services .plan-character-left {
+  height: 155px;
+  right: 105px;
+}
+
+/* Existing character - RIGHT */
+#services .plan-character-right {
+  height: 185px;
+  right: 5px;
 }
 
 #services .plan-tag {
