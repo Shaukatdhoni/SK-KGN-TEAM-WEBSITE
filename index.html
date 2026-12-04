@@ -2613,56 +2613,32 @@ class="whatsapp">
 
 @media(max-width:650px) {
 
-  #services .plan-card {
-    grid-template-columns: 1fr;
-  }
-
   #services .plan-main {
-    min-height: 0;
-    padding: 23px 19px 300px;
-    position: relative;
-  }
-
-  #services .plan-main h2 {
-    font-size: 24px;
-  }
-
-  #services .plan-main p {
-    max-width: 100%;
+    padding-bottom: 420px;
   }
 
   #services .plan-character-left,
-#services .plan-character-right {
-  position: absolute;
-  bottom: 0;
-  width: auto;
-  max-width: none;
-  object-fit: contain;
-  object-position: bottom center;
-  z-index: 1;
-  pointer-events: none;
-}
-
-  /* LEFT CHARACTER */
-  #services .plan-character-left {
-  height: 650px;
-  left: 2%;
-  right: auto;
-}
-
-#services .plan-character-right {
-  height: 740px;
-  right: 2%;
-  left: auto;
-}
-  #services .plan-side {
-    padding: 19px;
-    border-left: none;
-    border-top: 1px solid #dce6f1;
+  #services .plan-character-right {
+    position: absolute;
+    bottom: 0;
+    width: 46%;
+    max-width: 46%;
+    object-fit: contain;
+    object-position: bottom center;
+    z-index: 1;
+    pointer-events: none;
   }
 
-  #services .plan-side h3 {
-    font-size: 16px;
+  #services .plan-character-left {
+    height: 360px;
+    left: 1%;
+    right: auto;
+  }
+
+  #services .plan-character-right {
+    height: 390px;
+    right: 1%;
+    left: auto;
   }
 
 }
