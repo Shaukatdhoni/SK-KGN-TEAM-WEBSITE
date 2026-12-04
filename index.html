@@ -2442,18 +2442,15 @@ class="whatsapp">
 
 
 #services .plan-character {
-  position: absolute;
-  right: -72px;
-  bottom: 0;
-  height: 220px;
-  max-width: none;
+  height: clamp(240px, 72vw, 300px);
   width: auto;
+  right: clamp(-95px, -22vw, -70px);
+  bottom: 0;
   object-fit: contain;
   object-position: bottom right;
   z-index: 1;
   pointer-events: none;
 }
-
 
 #services .plan-tag {
   color: #32699e;
