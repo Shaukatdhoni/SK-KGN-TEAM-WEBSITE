@@ -2441,34 +2441,34 @@ class="whatsapp">
 
 #services .plan-main {
   position: relative;
-  min-height: 235px;
-  padding: 27px 30px;
-  padding-right: 190px;
+  min-height: 430px;
+  padding: 27px 30px 250px;
+  box-sizing: border-box;
 }
 
-/* Both 3D characters */
+/* Both characters */
 #services .plan-character-left,
 #services .plan-character-right {
   position: absolute;
   bottom: 0;
   width: auto;
-  max-width: none;
+  max-width: 48%;
   object-fit: contain;
   object-position: bottom center;
-  z-index: 1;
   pointer-events: none;
+  z-index: 1;
 }
 
-/* New character - LEFT */
+/* Left character */
 #services .plan-character-left {
-  height: 155px;
-  right: 105px;
+  height: 235px;
+  left: 2%;
 }
 
-/* Existing character - RIGHT */
+/* Right character */
 #services .plan-character-right {
-  height: 185px;
-  right: 5px;
+  height: 250px;
+  right: 2%;
 }
 
 #services .plan-tag {
@@ -2530,9 +2530,6 @@ class="whatsapp">
 #services .plan-button span {
   font-size: 19px;
 }
-
-
-
 
 /* CONTACT PANEL */
 
@@ -2619,18 +2616,38 @@ class="whatsapp">
     grid-template-columns: 1fr;
   }
 
-    #services .plan-main {
-    padding: 23px 110px 23px 19px;
+  #services .plan-main {
+    min-height: 0;
+    padding: 23px 19px 400px;
   }
-
- #services .plan-character {
-  height: 300px;
-  right: -95px;
-  transform: none;
-}
 
   #services .plan-main h2 {
     font-size: 24px;
+  }
+
+  #services .plan-main p {
+    max-width: 100%;
+  }
+
+  #services .plan-character-left,
+  #services .plan-character-right {
+    position: absolute;
+    bottom: 0;
+    max-width: 52%;
+    object-fit: contain;
+    object-position: bottom center;
+  }
+
+  #services .plan-character-left {
+    height: 365px;
+    left: 2%;
+    right: auto;
+  }
+
+  #services .plan-character-right {
+    height: 390px;
+    right: 2%;
+    left: auto;
   }
 
   #services .plan-side {
@@ -2642,7 +2659,6 @@ class="whatsapp">
   #services .plan-side h3 {
     font-size: 16px;
   }
-
 }
 
 /* Reduce space above Need Assistance */
