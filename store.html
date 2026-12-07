@@ -208,6 +208,48 @@ footer a:hover{color:#fff}
  #skPrintReceipt *{box-sizing:border-box}
  .sk-receipt-row{break-inside:avoid;page-break-inside:avoid}
 }
+
+/* =====================================
+   SK KGN TEAM — STORE PAGE SPACING FIX
+===================================== */
+
+/* 1. Plan section aur feature cards ke beech gap */
+.transparency {
+    padding: 28px 0 60px;
+}
+
+/* 2. HOW IT WORKS — Full Screen Width */
+.how-section {
+    position: relative;
+    width: 100vw;
+    max-width: 100vw;
+    left: 50%;
+    margin-left: -50vw;
+
+    padding: 55px max(20px, calc((100vw - 1120px) / 2)) 65px;
+
+    box-sizing: border-box;
+}
+
+/* 3. Mobile screen adjustment */
+@media (max-width: 650px) {
+
+    .transparency {
+        padding: 24px 0 55px;
+    }
+
+    .how-section {
+        width: 100vw;
+        max-width: 100vw;
+        padding: 42px 20px 48px;
+    }
+
+    .how-title {
+        font-size: 30px;
+    }
+
+}
+
 </style>
 </head>
 
