@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -21,6 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
 <style>
 :root{--navy:#0B1F3B;--blue:#2563EB;--royal:#60A5FA;--line:#C8DCF5;--text:#172B4D;--muted:#647A98;--background:#F0F7FF}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -94,6 +96,9 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .success-box{background:#EFF6FF;border:1px solid #BFDBFE;padding:25px;border-radius:10px;text-align:center}
 .success-box h2{color:#176c3a;margin-bottom:10px}
 .success-box p{color:#466453;font-size:13px;line-height:1.7;overflow-wrap:anywhere}
+.push-btn{margin-top:14px;background:#0B1F3B;color:#fff;border:0;border-radius:7px;padding:12px 19px;font-size:13px;font-weight:800}
+.push-btn:hover{background:#2563EB}
+.push-status{margin-top:10px!important;font-size:12px!important;color:#47658C!important}
 .footer{background:var(--navy);color:#DBEAFE;padding:27px 15px;text-align:center;font-size:12px}
 .footer-brand{color:#fff;font-size:20px;font-weight:800}
 .footer-copy{color:#9BB8DB;margin-top:10px}
@@ -112,7 +117,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .content{padding:25px 17px}.question{font-size:23px}.progress-area{padding:18px}
 .navigation{padding:15px 16px}.options{grid-template-columns:1fr}
 .preview-row{grid-template-columns:105px 1fr;gap:8px}
-.back-btn,.next-btn,.print-btn{padding:11px 12px;font-size:11px}
+.back-btn,.next-btn,.print-btn,.push-btn{padding:11px 12px;font-size:11px}
 .footer{padding:23px 12px}.plan-options{grid-template-columns:1fr}
 .plan-card{display:grid;grid-template-columns:25px 1fr;text-align:left;align-items:center}
 .plan-card input{grid-row:1 / 4}
@@ -127,27 +132,47 @@ body *{visibility:hidden!important}
 #printDocument{display:none}
 </style>
 </head>
+
 <body>
 <header class="header"><div class="header-inner">
 <a href="index.html" class="brand"><img src="Logo.jpg" alt="SK KGN TEAM Logo"><div>
 <div class="brand-name">SK <span>KGN TEAM</span></div><div class="brand-sub">PRIVATE COMPLAINT CONSULTANCY</div>
 </div></a><a href="index.html" class="header-link">← Home</a>
 </div></header>
+
 <section class="intro"><div class="eyebrow">SK KGN TEAM</div><h1>Complaint Desk</h1><p>Register your complaint online.</p></section>
+
 <main class="main"><div class="panel">
 <div class="progress-area" id="progressArea"><div class="progress-top"><span id="stepName"></span><strong id="stepCount"></strong></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div></div>
+
 <div class="content" id="content"><div class="step-label" id="stepLabel"></div><h2 class="question" id="question"></h2><p class="description" id="description"></p><div id="answerArea"></div><div class="error" id="error"></div></div>
+
 <div class="navigation" id="navigation"><button class="back-btn" id="backBtn" type="button">← Previous</button><div class="nav-actions"><button class="print-btn hidden" id="printBtn" type="button">Print</button><button class="next-btn" id="nextBtn" type="button">Continue →</button></div></div>
-<div id="successArea" class="content hidden"><div class="success-box"><h2>✓ Complaint Successfully Recorded</h2><p id="successMessage"></p><button class="next-btn" id="successPrintBtn" type="button" style="margin-top:18px">Print Acknowledgement</button></div></div>
+
+<div id="successArea" class="content hidden">
+<div class="success-box">
+<h2>✓ Complaint Successfully Recorded</h2>
+<p id="successMessage"></p>
+<button class="next-btn" id="successPrintBtn" type="button" style="margin-top:18px">Print Acknowledgement</button>
+<div>
+<button class="push-btn" id="enablePushBtn" type="button">Enable Complaint Updates</button>
+<p class="push-status" id="pushStatus">Optional: Enable notifications to receive complaint status updates.</p>
+</div>
+</div>
+</div>
 </div></main>
+
 <footer class="footer"><div class="footer-brand">SK KGN TEAM</div><p>PRIVATE COMPLAINT CONSULTANCY</p><p>Knowledge. Awareness. Meaningful Change.</p><div class="footer-copy">© 2026 SK KGN TEAM. All Rights Reserved.</div></footer>
+
 <div id="printDocument"><div style="text-align:center;border-bottom:2px solid #0B1F3B;padding-bottom:15px;margin-bottom:20px"><h1 style="color:#0B1F3B">SK KGN TEAM</h1><p>PRIVATE COMPLAINT CONSULTANCY</p><h2 style="margin-top:20px">COMPLAINT ACKNOWLEDGEMENT</h2></div><div id="printDetails" style="font-size:13px;line-height:1.8"></div><p style="font-size:10px;border-top:1px solid #ccc;margin-top:35px;padding-top:12px">This acknowledgement confirms that complaint details were recorded by SK KGN TEAM. It is not a government-issued document or proof of action by a public authority.</p></div>
+
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import {getFirestore,collection,doc,getDoc,setDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+import {getMessaging,getToken,isSupported} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-messaging.js";
 
 const firebaseConfig={
-apiKey:"AIzaSyAOdyFtVEoAeVdT1nWjaXRkPBPTZ9oHKQ",
+apiKey:"AIzaSyAOdyFtVEoAeVd1TnWjaXRkPBPTz9oHKQ",
 authDomain:"sk-kgn-team.firebaseapp.com",
 databaseURL:"https://sk-kgn-team-default-rtdb.asia-southeast1.firebasedatabase.app",
 projectId:"sk-kgn-team",
@@ -156,8 +181,13 @@ messagingSenderId:"228612697498",
 appId:"1:228612697498:web:a304b57bf5a59d2933de23",
 measurementId:"G-BXWT6BPTB6"
 };
+
 const app=initializeApp(firebaseConfig);
 const db=getFirestore(app);
+
+const VAPID_PUBLIC_KEY="BLPK_7tCj6U8JPVjkaNYK3VGjBZYNcij3pTsFAuoWcFt8QcenHLwuzxOJ0k6NuOFY-GaKclwIKG-0Td5xbknRaE";
+const PUSH_REGISTER_URL="https://skkgn-razorpay-backend.vercel.app/api/register-complaint-push-token";
+const PENDING_CLAIM_KEY="SKKGN_PENDING_CLAIM_TOKEN";
 
 const steps=[
 {name:"COMPLAINT TYPE",label:"STEP 01 · SELECT TYPE",question:"What kind of complaint do you have?",description:"Choose the type of assistance you require.",type:"choice",key:"type",options:[
@@ -184,10 +214,38 @@ let current=0;
 const answers={};
 let selectedPlan="Basic";
 let planSelection=false;
+let activeComplaintId="";
+let activeClaimToken="";
 const area=document.getElementById("answerArea");
 const error=document.getElementById("error");
 const $=id=>document.getElementById(id);
 
+/* SECURE CUSTOMER CLAIM TOKEN */
+function makeClaimToken(){
+const bytes=new Uint8Array(32);
+crypto.getRandomValues(bytes);
+return Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("");
+}
+
+async function hashClaimToken(token){
+const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(token));
+return Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,"0")).join("");
+}
+
+function getPendingClaimToken(){
+let token=localStorage.getItem(PENDING_CLAIM_KEY);
+if(!token){
+token=makeClaimToken();
+localStorage.setItem(PENDING_CLAIM_KEY,token);
+}
+return token;
+}
+
+function claimStorageKey(complaintId){
+return "SKKGN_CLAIM_TOKEN_"+complaintId;
+}
+
+/* RENDER FORM */
 function render(){
 const s=steps[current];
 $("stepName").textContent=`STEP ${String(current+1).padStart(2,"0")} — ${s.name}`;
@@ -198,20 +256,26 @@ $("description").textContent=s.description;
 $("stepLabel").textContent=s.label;
 $("backBtn").disabled=current===0;
 $("nextBtn").textContent=current===5?"Submit Complaint →":"Continue →";
-error.textContent="";area.innerHTML="";
+error.textContent="";
+area.innerHTML="";
 if(s.type==="choice")renderChoices(s);
 if(s.type==="fields")renderFields(s);
 if(s.type==="preview")renderPreview();
 }
+
 function renderChoices(s){
 const box=document.createElement("div");box.className="options";
 s.options.forEach(o=>{
 const el=document.createElement("label");el.className="option";
 el.innerHTML=`<input type="radio" name="answer" value="${o.value}"><span class="option-title">${o.title}</span><span class="option-desc">${o.desc}</span><span class="option-mark ${o.value==="personal"?"paid-mark":""}">${o.badge}</span>`;
-const input=el.querySelector("input");input.checked=answers[s.key]===o.value;
-input.addEventListener("change",()=>answers[s.key]=o.value);box.appendChild(el);
-});area.appendChild(box);
+const input=el.querySelector("input");
+input.checked=answers[s.key]===o.value;
+input.addEventListener("change",()=>answers[s.key]=o.value);
+box.appendChild(el);
+});
+area.appendChild(box);
 }
+
 function renderFields(s){
 s.fields.forEach(f=>{
 const wrap=document.createElement("div");wrap.className="field";
@@ -223,71 +287,166 @@ const first=document.createElement("option");first.value="";first.textContent="S
 f.options.forEach(v=>{const op=document.createElement("option");op.value=v;op.textContent=v;input.appendChild(op);});
 }else if(f.type==="textarea"){input=document.createElement("textarea");}
 else{input=document.createElement("input");input.type=f.type||"text";}
-input.id="field_"+f.key;input.placeholder=f.placeholder||"";input.required=!!f.required;input.value=answers[f.key]||"";
+input.id="field_"+f.key;
+input.placeholder=f.placeholder||"";
+input.required=!!f.required;
+input.value=answers[f.key]||"";
 if(f.key==="mobile"){input.maxLength=10;input.inputMode="numeric";}
 input.addEventListener("input",()=>answers[f.key]=input.value);
 input.addEventListener("change",()=>answers[f.key]=input.value);
-wrap.append(lab,input);area.appendChild(wrap);
+wrap.append(lab,input);
+area.appendChild(wrap);
 });
 }
-function addSection(body,title){const el=document.createElement("div");el.className="preview-section";el.textContent=title;body.appendChild(el);}
-function addRow(body,label,value){if(!value)return;const el=document.createElement("div");el.className="preview-row";const a=document.createElement("strong");a.textContent=label;const b=document.createElement("span");b.textContent=value;el.append(a,b);body.appendChild(el);}
+
+function addSection(body,title){
+const el=document.createElement("div");el.className="preview-section";el.textContent=title;body.appendChild(el);
+}
+
+function addRow(body,label,value){
+if(!value)return;
+const el=document.createElement("div");el.className="preview-row";
+const a=document.createElement("strong");a.textContent=label;
+const b=document.createElement("span");b.textContent=value;
+el.append(a,b);body.appendChild(el);
+}
+
 function renderPreview(){
 const sheet=document.createElement("div");sheet.className="preview-sheet";
 sheet.innerHTML=`<div class="preview-head"><img src="Logo.jpg" alt="SK KGN TEAM"><div><div class="preview-brand">SK KGN TEAM</div><div class="preview-sub">PRIVATE COMPLAINT CONSULTANCY</div></div></div><div class="preview-title">COMPLAINT DETAILS</div><div class="preview-body" id="previewBody"></div><div class="preview-foot">SK KGN TEAM · Complaint Information Preview</div>`;
 area.appendChild(sheet);
+
 const consentBox=document.createElement("div");consentBox.className="consent-box";
 consentBox.innerHTML=`<label class="consent-label"><input type="checkbox" id="customerConsent" required><span>I agree to the <a href="terms-and-conditions.html" target="_blank">Terms</a>, <a href="privacy-policy.html" target="_blank">Privacy Policy</a> &amp; <a href="disclaimer.html" target="_blank">Disclaimer</a>, and authorise SK KGN TEAM to assist with my complaint.</span></label>`;
 area.appendChild(consentBox);
+
 const body=sheet.querySelector("#previewBody");
 addSection(body,"COMPLAINT INFORMATION");
 addRow(body,"Complaint Type",answers.type==="public"?"Public Complaint":"Personal Complaint");
 addRow(body,"Assistance Fee",answers.type==="public"?"FREE":"Plan selected on next screen");
-addRow(body,"Category",answers.category);addRow(body,"Department",answers.department);addRow(body,"Subject",answers.subject);
+addRow(body,"Category",answers.category);
+addRow(body,"Department",answers.department);
+addRow(body,"Subject",answers.subject);
 addSection(body,"APPLICANT INFORMATION");
-addRow(body,"Full Name",answers.name);addRow(body,"Mobile",answers.mobile);addRow(body,"Email",answers.email);
+addRow(body,"Full Name",answers.name);
+addRow(body,"Mobile",answers.mobile);
+addRow(body,"Email",answers.email);
 addSection(body,"LOCATION");
-addRow(body,"State",answers.state);addRow(body,"District",answers.district);addRow(body,"Village / City",answers.village);
+addRow(body,"State",answers.state);
+addRow(body,"District",answers.district);
+addRow(body,"Village / City",answers.village);
 addSection(body,"COMPLAINT DESCRIPTION");
-const details=document.createElement("div");details.style.cssText="font-size:13px;padding:12px 0;white-space:pre-wrap;line-height:1.7;overflow-wrap:anywhere";details.textContent=answers.details||"";body.appendChild(details);
+const details=document.createElement("div");
+details.style.cssText="font-size:13px;padding:12px 0;white-space:pre-wrap;line-height:1.7;overflow-wrap:anywhere";
+details.textContent=answers.details||"";
+body.appendChild(details);
 }
+
 function validate(){
 const s=steps[current];
-if(s.type==="choice"&&!answers[s.key]){error.textContent="Please select an option.";return false;}
+if(s.type==="choice"&&!answers[s.key]){
+error.textContent="Please select an option.";
+return false;
+}
 if(s.type==="fields"){
 for(const f of s.fields){
 const input=$("field_"+f.key);
-if(f.required&&!input.value.trim()){error.textContent="Please complete "+f.label+".";input.focus();return false;}
-if(f.key==="mobile"&&!/^[6-9][0-9]{9}$/.test(input.value.trim())){error.textContent="Enter a valid 10-digit mobile number.";input.focus();return false;}
-if(f.key==="email"&&input.value.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim())){error.textContent="Enter a valid email address.";input.focus();return false;}
+if(f.required&&!input.value.trim()){
+error.textContent="Please complete "+f.label+".";
+input.focus();
+return false;
+}
+if(f.key==="mobile"&&!/^[6-9][0-9]{9}$/.test(input.value.trim())){
+error.textContent="Enter a valid 10-digit mobile number.";
+input.focus();
+return false;
+}
+if(f.key==="email"&&input.value.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim())){
+error.textContent="Enter a valid email address.";
+input.focus();
+return false;
+}
 answers[f.key]=input.value.trim();
 }
 }
 return true;
 }
+
+/* SUCCESS SCREEN */
 function showSuccess(complaintId,paymentId=""){
-$("progressArea").classList.add("hidden");$("content").classList.add("hidden");$("navigation").classList.add("hidden");$("successArea").classList.remove("hidden");
+activeComplaintId=complaintId;
+$("progressArea").classList.add("hidden");
+$("content").classList.add("hidden");
+$("navigation").classList.add("hidden");
+$("successArea").classList.remove("hidden");
+
 $("successMessage").textContent="Your complaint has been recorded. Complaint ID: "+complaintId;
+$("enablePushBtn").disabled=false;
+$("enablePushBtn").textContent="Enable Complaint Updates";
+$("pushStatus").textContent="Optional: Enable notifications to receive complaint status updates.";
+
 const fee=answers.type==="public"?"FREE":({"Basic":"₹99","Advance":"₹199","Premium":"₹299"}[selectedPlan]||"");
-const rows=[["Complaint ID",complaintId],["Submission Date",new Date().toLocaleString("en-IN")],["Complaint Type",answers.type==="public"?"Public Complaint":"Personal Complaint"],["Name",answers.name],["Mobile",answers.mobile],["Email",answers.email],["State",answers.state],["District",answers.district],["Village / City",answers.village],["Category",answers.category],["Department",answers.department],["Subject",answers.subject],["Details",answers.details],["Selected Plan",answers.type==="public"?"Free":selectedPlan],["Assistance Fee",fee],["Payment Status",answers.type==="public"?"Not Applicable - Free":"Completed"],["Payment Reference",paymentId]];
-const print=$("printDetails");print.innerHTML="";
-rows.forEach(([label,value])=>{if(!value)return;const row=document.createElement("div");row.style.cssText="display:grid;grid-template-columns:155px 1fr;gap:12px;border-bottom:1px solid #ddd;padding:8px 0;overflow-wrap:anywhere";const a=document.createElement("strong");a.textContent=label;const b=document.createElement("span");b.textContent=value;row.append(a,b);print.appendChild(row);});
+const rows=[
+["Complaint ID",complaintId],
+["Submission Date",new Date().toLocaleString("en-IN")],
+["Complaint Type",answers.type==="public"?"Public Complaint":"Personal Complaint"],
+["Name",answers.name],
+["Mobile",answers.mobile],
+["Email",answers.email],
+["State",answers.state],
+["District",answers.district],
+["Village / City",answers.village],
+["Category",answers.category],
+["Department",answers.department],
+["Subject",answers.subject],
+["Details",answers.details],
+["Selected Plan",answers.type==="public"?"Free":selectedPlan],
+["Assistance Fee",fee],
+["Payment Status",answers.type==="public"?"Not Applicable - Free":"Completed"],
+["Payment Reference",paymentId]
+];
+
+const print=$("printDetails");
+print.innerHTML="";
+rows.forEach(([label,value])=>{
+if(!value)return;
+const row=document.createElement("div");
+row.style.cssText="display:grid;grid-template-columns:155px 1fr;gap:12px;border-bottom:1px solid #ddd;padding:8px 0;overflow-wrap:anywhere";
+const a=document.createElement("strong");a.textContent=label;
+const b=document.createElement("span");b.textContent=value;
+row.append(a,b);
+print.appendChild(row);
+});
 }
 
-/* PUBLIC COMPLAINT — FREE FLOW PRESERVED */
+/* FREE COMPLAINT */
 async function savePublicComplaint(){
 const id="SKKGN-"+Date.now();
-const ref=doc(collection(db,"complaints"),id);
-await setDoc(ref,{
+const claimToken=makeClaimToken();
+const claimTokenHash=await hashClaimToken(claimToken);
+
+await setDoc(doc(db,"complaints",id),{
 complaintId:id,
-name:answers.name,mobile:answers.mobile,email:answers.email||"",
-subject:answers.subject,details:answers.details,
+name:answers.name,
+mobile:answers.mobile,
+email:answers.email||"",
+subject:answers.subject,
+details:answers.details,
 complaintType:"Public Complaint",
-state:answers.state,district:answers.district,village:answers.village||"",
-category:answers.category,department:answers.department||"",
-plan:"Free",status:"Submitted",paymentStatus:"Not Required",
+state:answers.state,
+district:answers.district,
+village:answers.village||"",
+category:answers.category,
+department:answers.department||"",
+plan:"Free",
+status:"Submitted",
+paymentStatus:"Not Required",
+claimTokenHash,
 createdAt:serverTimestamp()
 });
+
+localStorage.setItem(claimStorageKey(id),claimToken);
+activeClaimToken=claimToken;
 showSuccess(id);
 }
 
@@ -296,116 +455,360 @@ async function startPaidPayment(){
 const planPrices={Basic:99,Advance:199,Premium:299};
 const amount=planPrices[selectedPlan];
 if(!amount)throw new Error("Please select a valid plan.");
+
+/* Keep claim token separately from payment details */
+getPendingClaimToken();
+
 const pending={...answers,selectedPlan,plan:selectedPlan,amount};
 sessionStorage.setItem("SKKGN_PENDING_COMPLAINT",JSON.stringify(pending));
 sessionStorage.setItem("SKKGN_COMPLAINT_RETURN","1");
+
 const response=await fetch("https://skkgn-razorpay-backend.vercel.app/api/create-payment-link",{
-method:"POST",headers:{"Content-Type":"application/json"},
-body:JSON.stringify({plan:selectedPlan,name:answers.name,mobile:answers.mobile,subject:answers.subject,details:answers.details})
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+plan:selectedPlan,
+name:answers.name,
+mobile:answers.mobile,
+subject:answers.subject,
+details:answers.details
+})
 });
+
 const data=await response.json();
-if(!response.ok||!data.shortUrl){sessionStorage.removeItem("SKKGN_COMPLAINT_RETURN");throw new Error(data.message||"Payment link could not be created.");}
-sessionStorage.setItem("SKKGN_ACTIVE_PAYMENT",JSON.stringify({shortUrl:data.shortUrl,plan:selectedPlan,amount,paymentLinkId:data.paymentLinkId||"",referenceId:data.referenceId||""}));
+if(!response.ok||!data.shortUrl){
+sessionStorage.removeItem("SKKGN_COMPLAINT_RETURN");
+throw new Error(data.message||"Payment link could not be created.");
+}
+
+sessionStorage.setItem("SKKGN_ACTIVE_PAYMENT",JSON.stringify({
+shortUrl:data.shortUrl,
+plan:selectedPlan,
+amount,
+paymentLinkId:data.paymentLinkId||"",
+referenceId:data.referenceId||""
+}));
+
 window.location.href=data.shortUrl;
 }
+
+/* PLAN SELECTION */
 function showPlanSelection(){
 planSelection=true;
-$("stepName").textContent="STEP 07 — SELECT YOUR PLAN";$("stepCount").textContent="07 / 07";$("progressFill").style.width="100%";
-$("stepLabel").textContent="SELECT ASSISTANCE PLAN";$("question").textContent="Choose your assistance plan.";$("description").textContent="Select a plan to proceed to secure payment.";
-error.textContent="";area.innerHTML="";
-const plans=[{name:"Basic",price:"₹99",description:"Basic complaint assistance"},{name:"Advance",price:"₹199",description:"Extended complaint assistance"},{name:"Premium",price:"₹299",description:"Premium complaint assistance"}];
-const box=document.createElement("div");box.className="plan-options";
+$("stepName").textContent="STEP 07 — SELECT YOUR PLAN";
+$("stepCount").textContent="07 / 07";
+$("progressFill").style.width="100%";
+$("stepLabel").textContent="SELECT ASSISTANCE PLAN";
+$("question").textContent="Choose your assistance plan.";
+$("description").textContent="Select a plan to proceed to secure payment.";
+error.textContent="";
+area.innerHTML="";
+
+const plans=[
+{name:"Basic",price:"₹99",description:"Basic complaint assistance"},
+{name:"Advance",price:"₹199",description:"Extended complaint assistance"},
+{name:"Premium",price:"₹299",description:"Premium complaint assistance"}
+];
+
+const box=document.createElement("div");
+box.className="plan-options";
+
 plans.forEach(plan=>{
-const label=document.createElement("label");label.className="plan-card";
-const radio=document.createElement("input");radio.type="radio";radio.name="selectedPlan";radio.value=plan.name;radio.checked=selectedPlan===plan.name;
+const label=document.createElement("label");
+label.className="plan-card";
+const radio=document.createElement("input");
+radio.type="radio";
+radio.name="selectedPlan";
+radio.value=plan.name;
+radio.checked=selectedPlan===plan.name;
 radio.addEventListener("change",()=>selectedPlan=plan.name);
 const heading=document.createElement("h3");heading.textContent=plan.name;
 const price=document.createElement("div");price.className="plan-price";price.textContent=plan.price;
 const description=document.createElement("p");description.textContent=plan.description;
-label.append(radio,heading,price,description);box.appendChild(label);
+label.append(radio,heading,price,description);
+box.appendChild(label);
 });
-area.appendChild(box);$("nextBtn").textContent="Pay Now →";$("backBtn").disabled=false;
+
+area.appendChild(box);
+$("nextBtn").textContent="Pay Now →";
+$("backBtn").disabled=false;
 }
+
+/* ENABLE CUSTOMER PUSH NOTIFICATIONS */
+async function enableComplaintNotifications(){
+const button=$("enablePushBtn");
+const status=$("pushStatus");
+
+if(!activeComplaintId){
+status.textContent="Complaint information is not available. Please contact support.";
+return;
+}
+
+button.disabled=true;
+button.textContent="Enabling...";
+
+try{
+if(!("serviceWorker" in navigator)||!("Notification" in window)){
+throw new Error("Push notifications are not supported by this browser.");
+}
+
+if(!window.isSecureContext){
+throw new Error("Notifications require a secure HTTPS connection.");
+}
+
+const supported=await isSupported();
+if(!supported){
+throw new Error("Push notifications are not supported on this browser or device.");
+}
+
+/* Ask permission only after customer clicks the button */
+let permission=Notification.permission;
+if(permission==="default"){
+permission=await Notification.requestPermission();
+}
+
+if(permission!=="granted"){
+throw new Error("Notification permission was not granted. You can enable it in your browser site settings.");
+}
+
+let claimToken=localStorage.getItem(claimStorageKey(activeComplaintId));
+
+/* Paid complaint token is retained across the payment redirect */
+if(!claimToken){
+claimToken=localStorage.getItem(PENDING_CLAIM_KEY);
+}
+
+if(!claimToken){
+throw new Error("Complaint verification token was not found. Please contact support.");
+}
+
+const sw=await navigator.serviceWorker.register("/firebase-messaging-sw.js");
+await navigator.serviceWorker.ready;
+
+const messaging=getMessaging(app);
+const fcmToken=await getToken(messaging,{
+vapidKey:VAPID_PUBLIC_KEY,
+serviceWorkerRegistration:sw
+});
+
+if(!fcmToken){
+throw new Error("Could not generate a notification token. Please try again.");
+}
+
+const response=await fetch(PUSH_REGISTER_URL,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+complaintId:activeComplaintId,
+claimToken,
+fcmToken
+})
+});
+
+const result=await response.json();
+
+if(!response.ok||!result.ok){
+throw new Error(result.error||"Notification registration failed.");
+}
+
+/* Remove raw claim token from browser after successful registration */
+localStorage.removeItem(claimStorageKey(activeComplaintId));
+localStorage.removeItem(PENDING_CLAIM_KEY);
+
+activeClaimToken="";
+button.textContent="✓ Updates Enabled";
+status.textContent="Complaint updates are now enabled on this device.";
+}catch(e){
+console.error("Push notification setup error:",e);
+button.disabled=false;
+button.textContent="Enable Complaint Updates";
+status.textContent=e.message||"Could not enable notifications. Please try again.";
+}
+}
+
+$("enablePushBtn").addEventListener("click",enableComplaintNotifications);
 
 /* SUBMIT */
 $("nextBtn").addEventListener("click",async()=>{
-const button=$("nextBtn");error.textContent="";
-if(current<5){if(!validate())return;current++;render();window.scrollTo({top:0,behavior:"smooth"});return;}
-if(!planSelection){
-if(!$("customerConsent")?.checked){error.textContent="Please accept the Customer Consent before submitting.";return;}
-if(answers.type==="public"){
-button.disabled=true;button.textContent="Submitting...";
-try{await savePublicComplaint();}
-catch(e){error.textContent=e.message||"Submission failed. Please try again.";button.disabled=false;button.textContent="Submit Complaint →";}
+const button=$("nextBtn");
+error.textContent="";
+
+if(current<5){
+if(!validate())return;
+current++;
+render();
+window.scrollTo({top:0,behavior:"smooth"});
 return;
 }
-showPlanSelection();return;
+
+if(!planSelection){
+if(!$("customerConsent")?.checked){
+error.textContent="Please accept the Customer Consent before submitting.";
+return;
 }
-button.disabled=true;button.textContent="Connecting to Payment...";
-try{await startPaidPayment();}
-catch(e){error.textContent=e.message||"Payment could not be started.";button.disabled=false;button.textContent="Pay Now →";}
+
+if(answers.type==="public"){
+button.disabled=true;
+button.textContent="Submitting...";
+try{
+await savePublicComplaint();
+}catch(e){
+console.error("Public complaint submission error:",e);
+error.textContent=e.message||"Submission failed. Please try again.";
+button.disabled=false;
+button.textContent="Submit Complaint →";
+}
+return;
+}
+
+showPlanSelection();
+return;
+}
+
+button.disabled=true;
+button.textContent="Connecting to Payment...";
+
+try{
+await startPaidPayment();
+}catch(e){
+console.error("Payment start error:",e);
+error.textContent=e.message||"Payment could not be started.";
+button.disabled=false;
+button.textContent="Pay Now →";
+}
 });
 
 /* BACK */
 $("backBtn").addEventListener("click",()=>{
-if(planSelection){planSelection=false;render();$("nextBtn").textContent="Submit Complaint →";window.scrollTo({top:0,behavior:"smooth"});return;}
-if(current>0){current--;render();window.scrollTo({top:0,behavior:"smooth"});}
+if(planSelection){
+planSelection=false;
+render();
+$("nextBtn").textContent="Submit Complaint →";
+window.scrollTo({top:0,behavior:"smooth"});
+return;
+}
+
+if(current>0){
+current--;
+render();
+window.scrollTo({top:0,behavior:"smooth"});
+}
 });
+
 $("successPrintBtn").addEventListener("click",()=>window.print());
 
 /* PAYMENT VERIFICATION */
 async function verifyPayment(){
 const params=new URLSearchParams(location.search);
+
 if(params.get("payment")==="failed"){
 const pending=JSON.parse(sessionStorage.getItem("SKKGN_PENDING_COMPLAINT")||"{}");
-if(pending.name){Object.assign(answers,pending);selectedPlan=pending.selectedPlan||"Basic";current=5;render();showPlanSelection();error.textContent="Payment was not completed. Select your plan and try again.";}
-else{error.textContent="Payment was not completed. Please try again.";}
+
+if(pending.name){
+Object.assign(answers,pending);
+selectedPlan=pending.selectedPlan||"Basic";
+current=5;
+render();
+showPlanSelection();
+error.textContent="Payment was not completed. Select your plan and try again.";
+}else{
+error.textContent="Payment was not completed. Please try again.";
+}
+
 sessionStorage.removeItem("SKKGN_COMPLAINT_RETURN");
 return;
 }
+
 if(params.get("payment")!=="verified")return;
-const token=params.get("token");if(!token)return;
-$("progressArea").classList.add("hidden");$("content").classList.remove("hidden");
-$("question").textContent="Verifying your payment...";$("description").textContent="Please wait. Do not close this page.";
-area.innerHTML="";$("navigation").classList.add("hidden");
+
+const paymentToken=params.get("token");
+if(!paymentToken)return;
+
+$("progressArea").classList.add("hidden");
+$("content").classList.remove("hidden");
+$("question").textContent="Verifying your payment...";
+$("description").textContent="Please wait. Do not close this page.";
+area.innerHTML="";
+$("navigation").classList.add("hidden");
+
 try{
-const response=await fetch("https://skkgn-razorpay-backend.vercel.app/api/verify-payment?token="+encodeURIComponent(token));
+const response=await fetch(
+"https://skkgn-razorpay-backend.vercel.app/api/verify-payment?token="+encodeURIComponent(paymentToken)
+);
+
 const data=await response.json();
-if(!response.ok||!data.ok||data.paymentStatus!=="Completed"||!data.razorpayPaymentId||!data.complaint)throw new Error("Payment could not be verified. Please contact support.");
+
+if(!response.ok||!data.ok||data.paymentStatus!=="Completed"||!data.razorpayPaymentId||!data.complaint){
+throw new Error("Payment could not be verified. Please contact support.");
+}
+
 const pending=JSON.parse(sessionStorage.getItem("SKKGN_PENDING_COMPLAINT")||"{}");
 selectedPlan=pending.selectedPlan||pending.plan||"Basic";
+
 const complaint={...data.complaint,...pending};
 const paymentId=data.razorpayPaymentId;
-const ref=doc(db,"complaints",paymentId);
-const existing=await getDoc(ref);
+const complaintRef=doc(db,"complaints",paymentId);
+const existing=await getDoc(complaintRef);
+
 let complaintId;
-if(existing.exists()){complaintId=existing.data().complaintId||paymentId;}
-else{
+
+const claimToken=getPendingClaimToken();
+const claimTokenHash=await hashClaimToken(claimToken);
+
+if(existing.exists()){
+complaintId=existing.data().complaintId||paymentId;
+
+/* Add/update token hash even if complaint record already exists */
+await setDoc(complaintRef,{
+claimTokenHash
+},{merge:true});
+
+}else{
 complaintId="SKKGN-"+Date.now();
-await setDoc(ref,{
+
+await setDoc(complaintRef,{
 complaintId,
-name:complaint.name,mobile:complaint.mobile,email:complaint.email||"",
-subject:complaint.subject,details:complaint.details,
+name:complaint.name,
+mobile:complaint.mobile,
+email:complaint.email||"",
+subject:complaint.subject,
+details:complaint.details,
 complaintType:"Personal Complaint",
-state:complaint.state||"",district:complaint.district||"",village:complaint.village||"",
-category:complaint.category||"",department:complaint.department||"",
-plan:selectedPlan,status:"Submitted",paymentStatus:"Completed",
+state:complaint.state||"",
+district:complaint.district||"",
+village:complaint.village||"",
+category:complaint.category||"",
+department:complaint.department||"",
+plan:selectedPlan,
+status:"Submitted",
+paymentStatus:"Completed",
 razorpayPaymentId:paymentId,
-paymentLinkId:complaint.paymentLinkId||"",referenceId:complaint.referenceId||"",
+paymentLinkId:complaint.paymentLinkId||"",
+referenceId:complaint.referenceId||"",
+claimTokenHash,
 createdAt:serverTimestamp()
 });
 }
+
+localStorage.setItem(claimStorageKey(complaintId),claimToken);
+activeClaimToken=claimToken;
+
 Object.assign(answers,complaint,{type:"personal"});
 showSuccess(complaintId,paymentId);
+
 sessionStorage.removeItem("SKKGN_PENDING_COMPLAINT");
 sessionStorage.removeItem("SKKGN_ACTIVE_PAYMENT");
 sessionStorage.removeItem("SKKGN_COMPLAINT_RETURN");
+
 history.replaceState({},document.title,location.pathname);
+
 }catch(e){
+console.error("Payment verification error:",e);
 $("question").textContent="Payment verification pending";
 $("description").textContent=e.message||"Please contact support.";
 }
 }
+
 render();
 verifyPayment();
 </script>
