@@ -1639,6 +1639,7 @@ function closeModal() {
 
 /* SAVE CHANGES */
 
+
 async function saveSelected(collectionName, fields) {
   if (!selected || !auth.currentUser) {
     message(modalMessage, "Session expire ho gaya. Dobara sign in karein.", "error");
@@ -1650,10 +1651,18 @@ async function saveSelected(collectionName, fields) {
       ? $("saveComplaint")
       : $("saveCareer");
 
+  // Capture old status before updating
+  const oldStatus = selected.status || "Submitted";
+  const newStatus = fields.status || oldStatus;
+  const statusChanged =
+    collectionName === "complaints" &&
+    oldStatus !== newStatus;
+
   saveButton.disabled = true;
   saveButton.textContent = "Saving…";
 
   try {
+    // First save complaint/application to Firestore
     await updateDoc(doc(db, collectionName, selected.id), {
       ...fields,
       updatedAt: serverTimestamp()
@@ -1682,7 +1691,58 @@ async function saveSelected(collectionName, fields) {
       collectionName
     );
 
-    message(modalMessage, "Changes saved successfully.", "ok");
+    // Send notification only when complaint status actually changes
+    if (statusChanged) {
+      try {
+        const idToken = await auth.currentUser.getIdToken();
+
+        const response = await fetch(
+          "https://skkgn-razorpay-backend.vercel.app/api/send-complaint-notification",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": "Bearer " + idToken
+            },
+            body: JSON.stringify({
+              complaintId: recordId(selected),
+              title: "SK KGN TEAM - Complaint Update",
+              message: `Your complaint status has been updated to: ${newStatus}`
+            })
+          }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.ok) {
+          console.warn("Notification not sent:", result.error);
+
+          message(
+            modalMessage,
+            "Complaint status saved successfully. However, notification could not be sent: " +
+            (result.error || "Unknown error"),
+            "info"
+          );
+        } else {
+          message(
+            modalMessage,
+            "Changes saved successfully. Customer notification sent.",
+            "ok"
+          );
+        }
+
+      } catch (notificationError) {
+        console.error("Notification error:", notificationError);
+
+        message(
+          modalMessage,
+          "Complaint status saved successfully, but notification failed. Check console for details.",
+          "info"
+        );
+      }
+    } else {
+      message(modalMessage, "Changes saved successfully.", "ok");
+    }
 
   } catch (error) {
     console.error("Firestore save error:", error);
