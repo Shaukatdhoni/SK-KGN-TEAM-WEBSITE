@@ -1,8 +1,9 @@
+
 importScripts("https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js");
 importScripts("https://www.gstatic.com/firebasejs/10.12.5/firebase-messaging-compat.js");
 
 firebase.initializeApp({
-apiKey: "AIzaSyAOdyFtVEoAeVd1TnWjaXrkPBPTZ9oHKVQ",
+  apiKey: "AIzaSyAOdyFtVEoAeVd1TnWjaXrkPBPTZ9oHKVQ",
   authDomain: "sk-kgn-team.firebaseapp.com",
   projectId: "sk-kgn-team",
   storageBucket: "sk-kgn-team.firebasestorage.app",
