@@ -12,7 +12,7 @@ firebase.initializeApp({
 });
 
 const messaging = firebase.messaging();
-
+console.log("SK KGN Firebase Messaging initialized");
 messaging.onBackgroundMessage(function(payload) {
   const notification =
     payload && payload.notification ? payload.notification : {};
