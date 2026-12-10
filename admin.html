@@ -816,7 +816,7 @@ tbody tr:hover {
   <textarea
     id="promoBody"
     placeholder="Write your notification message..."
-    maxlength="500"
+    maxlength="300"
     rows="4"
     style="width:100%;padding:12px;margin-bottom:10px;border:1px solid #cbd5e1;border-radius:8px;resize:vertical;"
   ></textarea>
@@ -1826,6 +1826,92 @@ window.addEventListener("offline", () => {
     "error"
   );
 });
+
+/* PROMOTIONAL NOTIFICATION SENDER */
+
+const promoSendButton = $("sendPromoNotificationBtn");
+
+if (promoSendButton) {
+  promoSendButton.addEventListener("click", async () => {
+    const title = $("promoTitle").value.trim();
+    const promoMessage = $("promoBody").value.trim();
+    const status = $("promoNotificationStatus");
+
+    if (!title || !promoMessage) {
+      status.textContent = "Please enter notification title and message.";
+      status.style.color = "#b42318";
+      return;
+    }
+
+    if (title.length > 100 || promoMessage.length > 300) {
+      status.textContent = "Title limit: 100 characters. Message limit: 300 characters.";
+      status.style.color = "#b42318";
+      return;
+    }
+
+    if (!auth.currentUser) {
+      status.textContent = "Please login to Admin first.";
+      status.style.color = "#b42318";
+      return;
+    }
+
+    try {
+      promoSendButton.disabled = true;
+      promoSendButton.textContent = "Sending...";
+      status.textContent = "Sending promotional notification...";
+      status.style.color = "#64748b";
+
+      const idToken = await auth.currentUser.getIdToken();
+
+      const response = await fetch(
+        "https://skkgn-razorpay-backend.vercel.app/api/send-promotional-notification",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + idToken
+          },
+          body: JSON.stringify({
+            title: title,
+            message: promoMessage,
+            url: "https://www.skkgnteam.in/"
+          })
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok || !result.ok) {
+        throw new Error(result.error || "Notification sending failed.");
+      }
+
+      if (result.total === 0) {
+        status.textContent = "No active promotional subscribers found.";
+        status.style.color = "#946200";
+      } else {
+        status.textContent =
+          "Notification process completed. Total: " +
+          result.total +
+          " | Sent: " +
+          result.success +
+          " | Failed: " +
+          result.failed;
+
+        status.style.color = "#167647";
+      }
+
+    } catch (error) {
+      console.error("Promotional notification error:", error);
+      status.textContent =
+        error.message || "Could not send promotional notification.";
+      status.style.color = "#b42318";
+
+    } finally {
+      promoSendButton.disabled = false;
+      promoSendButton.textContent = "Send Promotional Notification";
+    }
+  });
+}
 
 </script>
 </body>
