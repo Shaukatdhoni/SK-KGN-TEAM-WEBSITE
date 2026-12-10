@@ -1,1727 +1,219 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#050b18">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://skkgnteam.in/status.html">
 <meta name="description" content="Track your submitted complaint on SK KGN TEAM using your complaint reference details.">
-
 <title>Track Complaint — SK KGN TEAM</title>
 
 <style>
-
-/* =========================================================
-   RESET
-========================================================= */
-
-*{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
-
-html{
-  scroll-behavior:smooth;
-}
-
-body{
-  font-family:Inter,Arial,sans-serif;
-
-  background:
-    radial-gradient(
-      circle at 20% 10%,
-      rgba(37,99,235,.10),
-      transparent 28%
-    ),
-    radial-gradient(
-      circle at 80% 30%,
-      rgba(14,165,233,.08),
-      transparent 30%
-    ),
-    #f5f7fa;
-
-  color:#10131a;
-  min-height:100vh;
-  overflow-x:hidden;
-}
-
-
-/* =========================================================
-   CINEMATIC INTRO
-========================================================= */
-
-.intro-screen{
-  position:fixed;
-  inset:0;
-  z-index:99999;
-
-  display:grid;
-  place-items:center;
-
-  background:
-    radial-gradient(
-      circle at center,
-      rgba(37,99,235,.16),
-      transparent 35%
-    ),
-    radial-gradient(
-      circle at 50% 50%,
-      #0b1730,
-      #02050b 72%
-    );
-
-  overflow:hidden;
-
-  animation:
-    introExit
-    3s
-    cubic-bezier(.77,0,.18,1)
-    forwards;
-}
-
-.intro-screen::after{
-  content:"";
-
-  position:absolute;
-
-  width:100%;
-  height:2px;
-
-  left:0;
-  top:-10%;
-
-  background:
-    linear-gradient(
-      90deg,
-      transparent,
-      rgba(96,165,250,.75),
-      transparent
-    );
-
-  box-shadow:
-    0 0 25px rgba(59,130,246,.65);
-
-  animation:
-    scanLine
-    4.8s
-    ease-in-out
-    infinite;
-}
-
-.intro-particles{
-  position:absolute;
-  inset:0;
-
-  background-image:
-    radial-gradient(
-      circle,
-      rgba(255,255,255,.7) 1px,
-      transparent 1px
-    );
-
-  background-size:75px 75px;
-
-  opacity:.13;
-
-  animation:
-    particleMove
-    10s
-    linear
-    infinite;
-}
-
-.intro-content{
-  position:relative;
-  z-index:3;
-
-  text-align:center;
-  color:white;
-
-  animation:
-    introContent
-    6.6s
-    cubic-bezier(.16,1,.3,1)
-    forwards;
-}
-
-.intro-logo{
-  width:105px;
-  height:105px;
-
-  object-fit:contain;
-
-  border-radius:50%;
-
-  background:#fff;
-  padding:7px;
-
-  box-shadow:
-    0 0 0 1px rgba(255,255,255,.18),
-    0 0 35px rgba(59,130,246,.45),
-    0 0 100px rgba(37,99,235,.20);
-
-  animation:
-    logoPulse
-    2.2s
-    ease-in-out
-    infinite;
-}
-
-.intro-title{
-  margin-top:30px;
-
-  font-size:
-    clamp(32px,8vw,72px);
-
-  letter-spacing:8px;
-
-  font-weight:950;
-
-  text-shadow:
-    0 0 20px rgba(96,165,250,.55),
-    0 0 50px rgba(37,99,235,.25);
-}
-
-.intro-subtitle{
-  margin-top:12px;
-
-  color:#bfdbfe;
-
-  font-size:13px;
-
-  letter-spacing:4px;
-
-  font-weight:700;
-
-  text-transform:uppercase;
-}
-
-.intro-loading{
-  margin:32px auto 0;
-
-  width:180px;
-  height:2px;
-
-  background:
-    rgba(255,255,255,.12);
-
-  overflow:hidden;
-
-  border-radius:10px;
-}
-
-.intro-loading span{
-  display:block;
-
-  width:35%;
-  height:100%;
-
-  background:#60a5fa;
-
-  box-shadow:
-    0 0 15px #60a5fa;
-
-  animation:
-    loading
-    2.5s
-    ease-in-out
-    infinite;
-}
-
-
-/* =========================================================
-   INTRO ANIMATIONS
-========================================================= */
-
-@keyframes introContent{
-
-  0%{
-    opacity:0;
-    transform:scale(.55);
-    filter:blur(25px);
-  }
-
-  15%{
-    opacity:1;
-    transform:scale(.82);
-    filter:blur(8px);
-  }
-
-  30%{
-    opacity:1;
-    transform:scale(1);
-    filter:blur(0);
-  }
-
-  55%{
-    opacity:1;
-    transform:scale(1.03);
-  }
-
-  72%{
-    opacity:1;
-    transform:scale(1);
-  }
-
-  88%{
-    opacity:1;
-    transform:scale(1.08);
-    filter:blur(0);
-  }
-
-  100%{
-    opacity:0;
-    transform:scale(1.35);
-    filter:blur(14px);
-  }
-
-}
-
-@keyframes introExit{
-
-  0%,88%{
-    opacity:1;
-    visibility:visible;
-  }
-
-  100%{
-    opacity:0;
-    visibility:hidden;
-  }
-
-}
-
-@keyframes logoPulse{
-
-  0%,100%{
-    transform:scale(1);
-
-    box-shadow:
-      0 0 0 1px rgba(255,255,255,.18),
-      0 0 35px rgba(59,130,246,.45),
-      0 0 100px rgba(37,99,235,.20);
-  }
-
-  50%{
-    transform:scale(1.06);
-
-    box-shadow:
-      0 0 0 1px rgba(255,255,255,.25),
-      0 0 55px rgba(59,130,246,.75),
-      0 0 130px rgba(37,99,235,.35);
-  }
-
-}
-
-@keyframes loading{
-
-  0%{
-    transform:translateX(-180%);
-  }
-
-  100%{
-    transform:translateX(550%);
-  }
-
-}
-
-@keyframes scanLine{
-
-  0%{
-    top:-10%;
-    opacity:0;
-  }
-
-  15%{
-    opacity:1;
-  }
-
-  80%{
-    opacity:1;
-  }
-
-  100%{
-    top:110%;
-    opacity:0;
-  }
-
-}
-
-@keyframes particleMove{
-
-  from{
-    transform:translateY(0);
-  }
-
-  to{
-    transform:translateY(75px);
-  }
-
-}
-
-
-/* =========================================================
-   MAIN
-========================================================= */
-
-.container{
-  width:min(760px,92%);
-  margin:auto;
-}
-
-.top{
-  padding:26px 0 12px;
-}
-
-.brand{
-  display:flex;
-  align-items:center;
-  gap:10px;
-
-  color:#111827;
-
-  text-decoration:none;
-
-  font-weight:900;
-
-  font-size:20px;
-}
-
-.brand img{
-  width:42px;
-  height:42px;
-
-  border-radius:50%;
-
-  object-fit:contain;
-}
-
-
-/* =========================================================
-   HERO
-========================================================= */
-
-.hero{
-  padding:34px 0 22px;
-
-  text-align:center;
-}
-
-.badge{
-  display:inline-block;
-
-  background:#eaf1ff;
-
-  color:#164a9c;
-
-  padding:8px 14px;
-
-  border-radius:30px;
-
-  font-size:11px;
-
-  font-weight:900;
-
-  letter-spacing:.5px;
-
-  margin-bottom:14px;
-}
-
-h1{
-  font-size:
-    clamp(34px,8vw,54px);
-
-  line-height:1.05;
-
-  letter-spacing:-2px;
-
-  color:#111827;
-}
-
-.hero p{
-  color:#667085;
-
-  margin:14px auto 0;
-
-  max-width:560px;
-
-  font-size:16px;
-}
-
-
-/* =========================================================
-   SEARCH
-========================================================= */
-
-.search-card{
-  margin-top:25px;
-
-  background:#111827;
-
-  border-radius:28px;
-
-  padding:24px;
-
-  box-shadow:
-    0 22px 55px rgba(17,24,39,.18);
-}
-
-.search-card label{
-  display:block;
-
-  text-align:left;
-
-  color:#cbd5e1;
-
-  font-size:12px;
-
-  font-weight:800;
-
-  margin-bottom:8px;
-}
-
-.search-row{
-  display:flex;
-
-  gap:10px;
-}
-
-.search-row input{
-  flex:1;
-
-  min-width:0;
-
-  border:0;
-
-  border-radius:14px;
-
-  padding:16px;
-
-  font-size:16px;
-
-  outline:none;
-
-  text-transform:uppercase;
-
-  background:#fff;
-}
-
-.search-row input:focus{
-  box-shadow:
-    0 0 0 3px rgba(96,165,250,.35);
-}
-
-.search-row button{
-  border:0;
-
-  border-radius:14px;
-
-  padding:0 20px;
-
-  background:#2563eb;
-
-  color:#fff;
-
-  font-weight:800;
-
-  font-size:15px;
-
-  cursor:pointer;
-
-  transition:.2s;
-}
-
-.search-row button:hover{
-  background:#1d4ed8;
-
-  transform:translateY(-1px);
-}
-
-.search-row button:disabled{
-  opacity:.65;
-
-  cursor:wait;
-}
-
-#message{
-  display:none;
-
-  margin-top:15px;
-
-  padding:13px 15px;
-
-  border-radius:12px;
-
-  text-align:left;
-
-  font-size:14px;
-
-  background:#fff;
-
-  color:#344054;
-}
-
-
-/* =========================================================
-   SCANNING
-========================================================= */
-
-.scan{
-  display:none;
-
-  position:fixed;
-
-  inset:0;
-
-  z-index:9990;
-
-  background:
-    rgba(2,6,23,.72);
-
-  backdrop-filter:blur(12px);
-
-  align-items:center;
-
-  justify-content:center;
-}
-
-.scan-box{
-  width:min(330px,85%);
-
-  background:#0f172a;
-
-  color:#fff;
-
-  padding:32px;
-
-  border-radius:26px;
-
-  text-align:center;
-
-  box-shadow:
-    0 25px 80px rgba(0,0,0,.45);
-
-  border:
-    1px solid rgba(96,165,250,.25);
-}
-
-.scan-ring{
-  width:72px;
-  height:72px;
-
-  margin:auto;
-
-  border-radius:50%;
-
-  border:
-    3px solid rgba(96,165,250,.2);
-
-  border-top-color:#60a5fa;
-
-  border-right-color:#2563eb;
-
-  animation:
-    spin
-    1s
-    linear
-    infinite;
-}
-
-.scan-box h3{
-  margin-top:20px;
-
-  font-size:18px;
-}
-
-.scan-box p{
-  margin-top:7px;
-
-  color:#94a3b8;
-
-  font-size:13px;
-}
-
-@keyframes spin{
-
-  to{
-    transform:rotate(360deg);
-  }
-
-}
-
-
-/* =========================================================
-   RESULT
-========================================================= */
-
-.result{
-  display:none;
-
-  margin:24px 0 50px;
-}
-
-.result-card{
-  background:#fff;
-
-  border:
-    1px solid #e4e7ec;
-
-  border-radius:28px;
-
-  overflow:hidden;
-
-  box-shadow:
-    0 18px 50px rgba(16,24,40,.08);
-
-  animation:
-    resultAppear
-    .7s
-    cubic-bezier(.16,1,.3,1)
-    both;
-}
-
-@keyframes resultAppear{
-
-  from{
-    opacity:0;
-
-    transform:
-      translateY(30px)
-      scale(.97);
-  }
-
-  to{
-    opacity:1;
-
-    transform:
-      translateY(0)
-      scale(1);
-  }
-
-}
-
-
-/* =========================================================
-   RESULT HEADER
-========================================================= */
-
-.result-head{
-  color:#fff;
-
-  padding:25px;
-
-  position:relative;
-
-  overflow:hidden;
-}
-
-.result-head::after{
-  content:"";
-
-  position:absolute;
-
-  width:180px;
-  height:180px;
-
-  right:-80px;
-  top:-90px;
-
-  border-radius:50%;
-
-  background:
-    rgba(255,255,255,.10);
-}
-
-.result-head.normal{
-  background:
-    linear-gradient(
-      135deg,
-      #111827,
-      #164a9c
-    );
-}
-
-.result-head.resolved{
-  background:
-    linear-gradient(
-      135deg,
-      #064e3b,
-      #16a34a
-    );
-}
-
-.result-head.cancelled{
-  background:
-    linear-gradient(
-      135deg,
-      #7f1d1d,
-      #dc2626
-    );
-}
-
-.result-head.review{
-  background:
-    linear-gradient(
-      135deg,
-      #78350f,
-      #d97706
-    );
-}
-
-.result-head.progress{
-  background:
-    linear-gradient(
-      135deg,
-      #172554,
-      #2563eb
-    );
-}
-
-.result-head small{
-  color:
-    rgba(255,255,255,.72);
-
-  font-weight:700;
-}
-
-.result-head h2{
-  font-size:25px;
-
-  margin-top:4px;
-
-  word-break:break-word;
-}
-
-.status-pill{
-  display:inline-flex;
-
-  align-items:center;
-
-  gap:7px;
-
-  margin-top:14px;
-
-  padding:8px 12px;
-
-  border-radius:30px;
-
-  background:#fff;
-
-  color:#111827;
-
-  font-size:13px;
-
-  font-weight:900;
-}
-
-.status-dot{
-  width:8px;
-  height:8px;
-
-  border-radius:50%;
-
-  background:#2563eb;
-}
-
-.status-dot.green{
-  background:#16a34a;
-}
-
-.status-dot.red{
-  background:#dc2626;
-}
-
-.status-dot.orange{
-  background:#d97706;
-}
-
-.status-dot.blue{
-  background:#2563eb;
-}
-
-
-/* =========================================================
-   DETAILS
-========================================================= */
-
-.details{
-  padding:24px;
-}
-
-.detail{
-  padding:15px 0;
-
-  border-bottom:
-    1px solid #edf0f4;
-}
-
-.detail:last-child{
-  border-bottom:0;
-}
-
-.detail label{
-  display:block;
-
-  color:#667085;
-
-  font-size:11px;
-
-  font-weight:900;
-
-  text-transform:uppercase;
-
-  letter-spacing:.5px;
-
-  margin-bottom:5px;
-}
-
-.detail div{
-  font-size:15px;
-
-  color:#1d2939;
-
-  line-height:1.6;
-
-  word-break:break-word;
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,Arial,sans-serif;background:radial-gradient(circle at 20% 10%,rgba(37,99,235,.10),transparent 28%),radial-gradient(circle at 80% 30%,rgba(14,165,233,.08),transparent 30%),#f5f7fa;color:#10131a;min-height:100vh;overflow-x:hidden}
+.intro-screen{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:radial-gradient(circle at center,rgba(37,99,235,.16),transparent 35%),radial-gradient(circle at 50% 50%,#0b1730,#02050b 72%);overflow:hidden;animation:introExit 3s cubic-bezier(.77,0,.18,1) forwards}
+.intro-screen:after{content:"";position:absolute;width:100%;height:2px;left:0;top:-10%;background:linear-gradient(90deg,transparent,rgba(96,165,250,.75),transparent);box-shadow:0 0 25px rgba(59,130,246,.65);animation:scanLine 4.8s ease-in-out infinite}
+.intro-particles{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.7) 1px,transparent 1px);background-size:75px 75px;opacity:.13;animation:particleMove 10s linear infinite}
+.intro-content{position:relative;z-index:3;text-align:center;color:white;animation:introContent 6.6s cubic-bezier(.16,1,.3,1) forwards}
+.intro-logo{width:105px;height:105px;object-fit:contain;border-radius:50%;background:#fff;padding:7px;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 0 35px rgba(59,130,246,.45),0 0 100px rgba(37,99,235,.20);animation:logoPulse 2.2s ease-in-out infinite}
+.intro-title{margin-top:30px;font-size:clamp(32px,8vw,72px);letter-spacing:8px;font-weight:950;text-shadow:0 0 20px rgba(96,165,250,.55),0 0 50px rgba(37,99,235,.25)}
+.intro-subtitle{margin-top:12px;color:#bfdbfe;font-size:13px;letter-spacing:4px;font-weight:700;text-transform:uppercase}
+.intro-loading{margin:32px auto 0;width:180px;height:2px;background:rgba(255,255,255,.12);overflow:hidden;border-radius:10px}
+.intro-loading span{display:block;width:35%;height:100%;background:#60a5fa;box-shadow:0 0 15px #60a5fa;animation:loading 2.5s ease-in-out infinite}
+@keyframes introContent{0%{opacity:0;transform:scale(.55);filter:blur(25px)}15%{opacity:1;transform:scale(.82);filter:blur(8px)}30%{opacity:1;transform:scale(1);filter:blur(0)}55%{opacity:1;transform:scale(1.03)}72%{opacity:1;transform:scale(1)}88%{opacity:1;transform:scale(1.08);filter:blur(0)}100%{opacity:0;transform:scale(1.35);filter:blur(14px)}}
+@keyframes introExit{0%,88%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@keyframes logoPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes loading{0%{transform:translateX(-180%)}100%{transform:translateX(550%)}}
+@keyframes scanLine{0%{top:-10%;opacity:0}15%{opacity:1}80%{opacity:1}100%{top:110%;opacity:0}}
+@keyframes particleMove{from{transform:translateY(0)}to{transform:translateY(75px)}}
+
+.container{width:min(760px,92%);margin:auto}
+.top{padding:26px 0 12px}
+.brand{display:flex;align-items:center;gap:10px;color:#111827;text-decoration:none;font-weight:900;font-size:20px}
+.brand img{width:42px;height:42px;border-radius:50%;object-fit:contain}
+.hero{padding:34px 0 22px;text-align:center}
+.badge{display:inline-block;background:#eaf1ff;color:#164a9c;padding:8px 14px;border-radius:30px;font-size:11px;font-weight:900;letter-spacing:.5px;margin-bottom:14px}
+h1{font-size:clamp(34px,8vw,54px);line-height:1.05;letter-spacing:-2px;color:#111827}
+.hero p{color:#667085;margin:14px auto 0;max-width:560px;font-size:16px}
+.search-card{margin-top:25px;background:#111827;border-radius:28px;padding:24px;box-shadow:0 22px 55px rgba(17,24,39,.18)}
+.search-card label{display:block;text-align:left;color:#cbd5e1;font-size:12px;font-weight:800;margin-bottom:8px}
+.search-row{display:flex;gap:10px}
+.search-row input{flex:1;min-width:0;border:0;border-radius:14px;padding:16px;font-size:16px;outline:none;text-transform:uppercase;background:#fff}
+.search-row input:focus{box-shadow:0 0 0 3px rgba(96,165,250,.35)}
+.search-row button{border:0;border-radius:14px;padding:0 20px;background:#2563eb;color:#fff;font-weight:800;font-size:15px;cursor:pointer;transition:.2s}
+.search-row button:hover{background:#1d4ed8;transform:translateY(-1px)}
+.search-row button:disabled{opacity:.65;cursor:wait}
+#message{display:none;margin-top:15px;padding:13px 15px;border-radius:12px;text-align:left;font-size:14px;background:#fff;color:#344054}
+.scan{display:none;position:fixed;inset:0;z-index:9990;background:rgba(2,6,23,.72);backdrop-filter:blur(12px);align-items:center;justify-content:center}
+.scan-box{width:min(330px,85%);background:#0f172a;color:#fff;padding:32px;border-radius:26px;text-align:center;box-shadow:0 25px 80px rgba(0,0,0,.45);border:1px solid rgba(96,165,250,.25)}
+.scan-ring{width:72px;height:72px;margin:auto;border-radius:50%;border:3px solid rgba(96,165,250,.2);border-top-color:#60a5fa;border-right-color:#2563eb;animation:spin 1s linear infinite}
+.scan-box h3{margin-top:20px;font-size:18px}
+.scan-box p{margin-top:7px;color:#94a3b8;font-size:13px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.result{display:none;margin:24px 0 50px}
+.result-card{background:#fff;border:1px solid #e4e7ec;border-radius:28px;overflow:hidden;box-shadow:0 18px 50px rgba(16,24,40,.08);animation:resultAppear .7s cubic-bezier(.16,1,.3,1) both}
+@keyframes resultAppear{from{opacity:0;transform:translateY(30px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.result-head{color:#fff;padding:25px;position:relative;overflow:hidden}
+.result-head:after{content:"";position:absolute;width:180px;height:180px;right:-80px;top:-90px;border-radius:50%;background:rgba(255,255,255,.10)}
+.result-head.normal{background:linear-gradient(135deg,#111827,#164a9c)}
+.result-head.resolved{background:linear-gradient(135deg,#064e3b,#16a34a)}
+.result-head.cancelled{background:linear-gradient(135deg,#7f1d1d,#dc2626)}
+.result-head.review{background:linear-gradient(135deg,#78350f,#d97706)}
+.result-head.progress{background:linear-gradient(135deg,#172554,#2563eb)}
+.result-head small{color:rgba(255,255,255,.72);font-weight:700}
+.result-head h2{font-size:25px;margin-top:4px;word-break:break-word}
+.status-pill{display:inline-flex;align-items:center;gap:7px;margin-top:14px;padding:8px 12px;border-radius:30px;background:#fff;color:#111827;font-size:13px;font-weight:900}
+.status-dot{width:8px;height:8px;border-radius:50%;background:#2563eb}
+.status-dot.green{background:#16a34a}
+.status-dot.red{background:#dc2626}
+.status-dot.orange{background:#d97706}
+.status-dot.blue{background:#2563eb}
+.details{padding:24px}
+.detail{padding:15px 0;border-bottom:1px solid #edf0f4}
+.detail:last-child{border-bottom:0}
+.detail label{display:block;color:#667085;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px}
+.detail div{font-size:15px;color:#1d2939;line-height:1.6;word-break:break-word}
+
+.remark-box{margin:0 24px 24px;padding:18px 20px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:13px}
+.remark-top{display:flex;align-items:center;gap:11px;margin-bottom:12px}
+.remark-icon{width:36px;height:36px;flex:0 0 36px;border-radius:9px;background:#EAF1FB;display:grid;place-items:center;color:#2457A7;font-size:23px}
+.remark-heading h3{font-size:14px;color:#173B68}
+.remark-heading span{font-size:10px;letter-spacing:.4px;color:#64748b}
+.remark-message{padding:0;background:transparent;color:#334155;font-size:14px;line-height:1.7}
+.remark-box.cancelled{background:#FFF8F8;border-color:#FECACA}
+
+.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 24px 24px}
+.action{display:flex;align-items:center;justify-content:center;width:100%;min-width:0;min-height:48px;padding:12px 8px;border:1px solid #E1E7EF;border-radius:10px;background:#fff;color:#263B56;font-family:inherit;font-size:13px;font-weight:700;text-align:center;text-decoration:none;white-space:nowrap;cursor:pointer}
+.action.primary{background:#173B68;border-color:#173B68;color:#fff}
+.action.call,.action.whatsapp{background:#F1F8F4;border-color:#D5E9DC;color:#176B45}
+.action:hover{background:#F2F6FC;border-color:#B8CBE5}
+
+.notification-box{margin:0 24px 24px;padding:18px;background:#F1F6FD;border:1px solid #DCE7F5;border-radius:14px}
+.notification-box h3{color:#173B68;font-size:16px;margin-bottom:8px}
+.notification-box p{color:#52647A;font-size:13px;line-height:1.6;margin-bottom:14px}
+.notification-box button{width:100%;border:0;border-radius:10px;padding:14px;background:#173B68;color:#fff;font-size:14px;font-weight:800;cursor:pointer}
+.notification-box button:disabled{opacity:.65;cursor:wait}
+
+.timeline{padding:4px 24px 20px;margin:0}
+.timeline h3{font-size:16px;font-weight:800;color:#173B68;margin:0 0 18px}
+.track{position:relative;padding:0}
+.track:before{content:"";position:absolute;left:15px;top:16px;bottom:16px;width:2px;background:#DCE5EF}
+.stage{position:relative;display:flex;align-items:center;gap:13px;padding:0 0 16px}
+.stage:last-child{padding-bottom:0}
+.stage-icon{width:32px;height:32px;flex:0 0 32px;box-sizing:border-box;border:3px solid #fff;border-radius:50%;display:grid;place-items:center;background:#eef0f3;color:#98a2b3;font-size:13px;font-weight:900;z-index:1}
+.stage.done .stage-icon{background:#20B875;color:#fff}
+.stage.current .stage-icon{background:#2563EB;color:#fff;box-shadow:0 0 0 4px #DBEAFE}
+.stage.current.cancelled .stage-icon{background:#dc2626;box-shadow:0 0 0 4px #fee2e2}
+.stage-title{font-size:13px;font-weight:750;color:#344054}
+.stage.current .stage-title{color:#173B68}
+.stage.current.cancelled .stage-title{color:#b91c1c}
+.stage-note{margin-top:4px;font-size:11px;color:#7B8797}
+.result-card>.actions{margin-top:12px}
+
+.footer{text-align:center;color:#98a2b3;font-size:11px;padding:0 0 35px}
+.back{display:inline-block;margin-top:16px;color:#164a9c;font-weight:800;text-decoration:none;font-size:13px}
+
+@page{size:A4;margin:15mm 14mm}
+@media print{
+*{box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+html,body{background:#fff!important;color:#172033!important;font-family:Arial,sans-serif!important;min-height:auto!important}
+.intro-screen,.scan,.hero,.footer,.actions,.notification-box{display:none!important}
+.container{width:100%!important;max-width:none!important;margin:0 auto!important}
+.top{display:flex!important;align-items:center!important;justify-content:space-between!important;padding:0 0 16px!important;margin-bottom:22px!important;border-bottom:2px solid #173B68!important}
+.brand{display:flex!important;align-items:center!important;gap:13px!important;color:#173B68!important;font-size:23px!important;font-weight:800!important}
+.brand img{width:58px!important;height:58px!important}
+.top:after{content:"COMPLAINT STATUS REPORT";display:block;color:#52647A;font-size:10px;font-weight:800;letter-spacing:1.2px}
+.result{display:block!important;margin:0!important;width:100%!important}
+.result-card{display:block!important;border:1px solid #D9E1EA!important;border-radius:12px!important;box-shadow:none!important;overflow:visible!important;animation:none!important}
+.result-head{padding:20px 22px!important}
+.result-head h2{font-size:21px!important}
+.details{padding:15px 22px!important}
+.detail{padding:11px 0!important;border-bottom:1px solid #E8EDF3!important;break-inside:avoid!important}
+.detail label{color:#64748B!important;font-size:9px!important}
+.detail div{color:#172033!important;font-size:12px!important}
+.remark-box{margin:5px 22px 20px!important;padding:14px 16px!important;border:1px solid #D9E3F0!important;background:#F7F9FC!important;break-inside:avoid!important}
+.remark-message{color:#26364A!important;font-size:12px!important}
+.timeline{padding:0 22px 22px!important}
+.timeline h3{font-size:15px!important;color:#173B68!important;margin-bottom:15px!important}
+.stage{break-inside:avoid!important}
+.result-head,.details,.timeline,.remark-box{break-inside:avoid!important}
 }
-
-
-/* 
-
-
-/* ===== SK KGN PROFESSIONAL UI ===== */
-
-/* ADMIN REMARK */
-.remark-box {
-  margin: 0 24px 24px;
-  padding: 18px 20px;
-  background: #F8FAFC;
-  border: 1px solid #E2E8F0;
-  border-radius: 13px;
-  box-shadow: none;
-  animation: none;
-}
-
-.remark-top {
-  gap: 11px;
-  margin-bottom: 12px;
-}
-
-.remark-icon {
-  width: 36px;
-  height: 36px;
-  flex: 0 0 36px;
-  border-radius: 9px;
-  background: #EAF1FB;
-  font-size: 0;
-}
-
-.remark-icon::after {
-  content: "✎";
-  font-size: 23px;
-  color: #2457A7;
-}
-
-.remark-heading h3 {
-  font-size: 14px;
-  color: #173B68;
-}
-
-.remark-heading span {
-  font-size: 10px;
-  letter-spacing: .4px;
-}
-
-.remark-message {
-  padding: 0;
-  background: transparent;
-  color: #334155;
-  font-size: 14px;
-  line-height: 1.7;
-}
-
-.remark-box.cancelled {
-  background: #FFF8F8;
-  border-color: #FECACA;
-}
-
-
-/* =========================================================
-   SK KGN TEAM — ACTION BUTTONS
-========================================================= */
-
-.actions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  padding: 0 24px 24px;
-}
-
-.action {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-width: 0;
-  min-height: 48px;
-  box-sizing: border-box;
-  padding: 12px 8px;
-
-  border: 1px solid #E1E7EF;
-  border-radius: 10px;
-  background: #FFFFFF;
-  color: #263B56;
-
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  text-align: center;
-  text-decoration: none;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.action.primary {
-  background: #173B68;
-  border-color: #173B68;
-  color: #FFFFFF;
-}
-
-.action.call,
-.action.whatsapp {
-  background: #F1F8F4;
-  border-color: #D5E9DC;
-  color: #176B45;
-}
-
-.action:hover {
-  background: #F2F6FC;
-  border-color: #B8CBE5;
-}
-
-@media(max-width:560px) {
-  .actions {
-    padding-left: 19px;
-    padding-right: 19px;
-    gap: 9px;
-  }
-
-  .action {
-    min-height: 47px;
-    font-size: 12px;
-  }
-}
-
- =========================================================
-   TIMELINE
-========================================================= */
-
-.timeline{
-  padding:
-    0 24px 28px;
-}
-
-.timeline h3{
-  font-size:18px;
-
-  margin-bottom:18px;
-}
-
-.track{
-  position:relative;
-}
-
-.track:before{
-  content:"";
-
-  position:absolute;
-
-  left:15px;
-
-  top:16px;
-
-  bottom:16px;
-
-  width:2px;
-
-  background:#e4e7ec;
-}
-
-.stage{
-  position:relative;
-
-  display:flex;
-
-  gap:14px;
-
-  align-items:flex-start;
-
-  padding:0 0 18px;
-}
-
-.stage:last-child{
-  padding-bottom:0;
-}
-
-.stage-icon{
-  width:32px;
-  height:32px;
-
-  flex:0 0 32px;
-
-  border-radius:50%;
-
-  display:grid;
-
-  place-items:center;
-
-  background:#eef0f3;
-
-  color:#98a2b3;
-
-  font-size:14px;
-
-  font-weight:900;
-
-  z-index:1;
-
-  border:3px solid #fff;
-}
-
-.stage.done .stage-icon{
-  background:#22c55e;
-
-  color:#fff;
-}
-
-.stage.current .stage-icon{
-  background:#2563eb;
-
-  color:#fff;
-
-  box-shadow:
-    0 0 0 5px #dbeafe;
-}
-
-.stage.current.cancelled .stage-icon{
-  background:#dc2626;
-
-  box-shadow:
-    0 0 0 5px #fee2e2;
-}
-
-.stage-title{
-  font-weight:800;
-
-  color:#344054;
-
-  font-size:14px;
-
-  padding-top:6px;
-}
-
-.stage.current .stage-title{
-  color:#164a9c;
-}
-
-.stage.current.cancelled .stage-title{
-  color:#b91c1c;
-}
-
-.stage-note{
-  font-size:11px;
-
-  color:#98a2b3;
-
-  margin-top:2px;
-} 
-
-
-
-/* =========================================================
-   FOOTER
-========================================================= */
-
-.footer{
-  text-align:center;
-
-  color:#98a2b3;
-
-  font-size:11px;
-
-  padding:
-    0 0 35px;
-}
-
-.back{
-  display:inline-block;
-
-  margin-top:16px;
-
-  color:#164a9c;
-
-  font-weight:800;
-
-  text-decoration:none;
-
-  font-size:13px;
-}
-
-
-/* =========================================================
-   MOBILE
-========================================================= */
-
 @media(max-width:560px){
-
-  .intro-logo{
-    width:86px;
-    height:86px;
-  }
-
-  .intro-title{
-    margin-top:24px;
-
-    font-size:32px;
-
-    letter-spacing:5px;
-  }
-
-  .intro-subtitle{
-    font-size:10px;
-
-    letter-spacing:2.5px;
-  }
-
-  .search-card{
-    padding:18px;
-
-    border-radius:22px;
-  }
-
-  .search-row{
-    flex-direction:column;
-  }
-
-  .search-row button{
-    padding:15px;
-  }
-
-  .result-card{
-    border-radius:22px;
-  }
-
-  .details,
-  .timeline{
-    padding-left:19px;
-    padding-right:19px;
-  }
-
-  .remark-box{
-    margin-left:19px;
-    margin-right:19px;
-  }
-
-  .actions{
-    padding-left:19px;
-    padding-right:19px;
-  }
-
+.intro-logo{width:86px;height:86px}
+.intro-title{margin-top:24px;font-size:32px;letter-spacing:5px}
+.intro-subtitle{font-size:10px;letter-spacing:2.5px}
+.search-card{padding:18px;border-radius:22px}
+.search-row{flex-direction:column}
+.search-row button{padding:15px}
+.result-card{border-radius:22px}
+.details,.timeline{padding-left:19px;padding-right:19px}
+.remark-box,.notification-box{margin-left:19px;margin-right:19px}
+.actions{padding-left:19px;padding-right:19px;gap:9px}
+.action{min-height:47px;font-size:12px}
 }
-
-
-/* 
-/* =========================================================
-   SK KGN TEAM — PROFESSIONAL PRINT REPORT
-========================================================= */
-
-@page {
-  size: A4;
-  margin: 15mm 14mm;
-}
-
-@media print {
-
-  * {
-    box-sizing: border-box;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
-
-  html, body {
-    background: #ffffff !important;
-    color: #172033 !important;
-    font-family: Arial, sans-serif !important;
-    min-height: auto !important;
-  }
-
-  /* HIDE UNNECESSARY ELEMENTS */
-
-  .intro-screen,
-  .scan,
-  .hero,
-  .footer,
-  .actions {
-    display: none !important;
-  }
-
-  /* COMPANY HEADER WITH EXISTING LOGO */
-
-  .container {
-    width: 100% !important;
-    max-width: none !important;
-    margin: 0 auto !important;
-  }
-
-  .top {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    padding: 0 0 16px !important;
-    margin-bottom: 22px !important;
-    border-bottom: 2px solid #173B68 !important;
-    position: relative !important;
-  }
-
-  .brand {
-    display: flex !important;
-    align-items: center !important;
-    gap: 13px !important;
-    color: #173B68 !important;
-    font-size: 23px !important;
-    font-weight: 800 !important;
-    text-decoration: none !important;
-  }
-
-  .brand img {
-    display: block !important;
-    width: 58px !important;
-    height: 58px !important;
-    object-fit: contain !important;
-    border-radius: 50% !important;
-    background: #ffffff !important;
-  }
-
-  .top::after {
-    content: "COMPLAINT STATUS REPORT";
-    display: block;
-    color: #52647A;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1.2px;
-    text-align: right;
-  }
-
-  /* RESULT AREA */
-
-  .result {
-    display: block !important;
-    margin: 0 !important;
-    width: 100% !important;
-  }
-
-  .result-card {
-    display: block !important;
-    border: 1px solid #D9E1EA !important;
-    border-radius: 12px !important;
-    box-shadow: none !important;
-    overflow: visible !important;
-    animation: none !important;
-  }
-
-  /* STATUS HEADER */
-
-  .result-head {
-    padding: 20px 22px !important;
-    print-color-adjust: exact !important;
-    -webkit-print-color-adjust: exact !important;
-  }
-
-  .result-head h2 {
-    font-size: 21px !important;
-  }
-
-  .status-pill {
-    border: 1px solid #E2E8F0 !important;
-  }
-
-  /* COMPLAINT DETAILS */
-
-  .details {
-    padding: 15px 22px !important;
-  }
-
-  .detail {
-    padding: 11px 0 !important;
-    border-bottom: 1px solid #E8EDF3 !important;
-    break-inside: avoid !important;
-  }
-
-  .detail label {
-    color: #64748B !important;
-    font-size: 9px !important;
-  }
-
-  .detail div {
-    color: #172033 !important;
-    font-size: 12px !important;
-  }
-
-  /* ADMIN REMARK */
-
-  .remark-box {
-    margin: 5px 22px 20px !important;
-    padding: 14px 16px !important;
-    border: 1px solid #D9E3F0 !important;
-    border-radius: 10px !important;
-    background: #F7F9FC !important;
-    box-shadow: none !important;
-    animation: none !important;
-    break-inside: avoid !important;
-  }
-
-  .remark-icon {
-    print-color-adjust: exact !important;
-  }
-
-  .remark-message {
-    color: #26364A !important;
-    font-size: 12px !important;
-  }
-
-  /* PROGRESS TIMELINE */
-
-  .timeline {
-    padding: 0 22px 22px !important;
-  }
-
-  .timeline h3 {
-    font-size: 15px !important;
-    color: #173B68 !important;
-    margin-bottom: 15px !important;
-  }
-
-  .stage {
-    break-inside: avoid !important;
-  }
-
-  /* CLEAN REPORT BORDERS */
-
-  .result-head,
-  .details,
-  .timeline,
-  .remark-box {
-    break-inside: avoid !important;
-  }
-
-  /* REMOVE SCREEN EFFECTS */
-
-  .result-card,
-  .remark-box,
-  .action {
-    transform: none !important;
-    transition: none !important;
-  }
-
-}
-
-
-/* =========================================================
-   REDUCED MOTION
-========================================================= */
-
 @media(prefers-reduced-motion:reduce){
-
-  *,
-  *::before,
-  *::after{
-
-    animation:none !important;
-
-    transition:none !important;
-
-    scroll-behavior:auto !important;
-  }
-
+*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
-
-
-/* =========================================
-   SK KGN TEAM — REFINED COMPLAINT PROGRESS
-========================================= */
-
-.result-card .timeline {
-  padding: 4px 24px 20px;
-  margin: 0;
-}
-
-.result-card .timeline h3 {
-  font-size: 16px;
-  font-weight: 800;
-  color: #173B68;
-  margin: 0 0 18px;
-  padding: 0;
-}
-
-.result-card .track {
-  position: relative;
-  padding: 0;
-}
-
-.result-card .track:before {
-  left: 15px;
-  top: 16px;
-  bottom: 16px;
-  width: 2px;
-  background: #DCE5EF;
-}
-
-.result-card .stage {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  padding: 0 0 16px;
-}
-
-.result-card .stage:last-child {
-  padding-bottom: 0;
-}
-
-.result-card .stage-icon {
-  width: 32px;
-  height: 32px;
-  flex: 0 0 32px;
-  box-sizing: border-box;
-  border: 3px solid #FFFFFF;
-  font-size: 13px;
-}
-
-.result-card .stage.done .stage-icon {
-  background: #20B875;
-  color: #FFFFFF;
-}
-
-.result-card .stage.current .stage-icon {
-  background: #2563EB;
-  color: #FFFFFF;
-  box-shadow: 0 0 0 4px #DBEAFE;
-}
-
-.result-card .stage-title {
-  padding-top: 0;
-  font-size: 13px;
-  font-weight: 750;
-  color: #344054;
-}
-
-.result-card .stage.current .stage-title {
-  color: #173B68;
-}
-
-.result-card .stage-note {
-  margin-top: 4px;
-  font-size: 11px;
-  color: #7B8797;
-}
-
-.result-card > .actions {
-  margin-top: 12px;
-}
-
-@media(max-width:560px) {
-  .result-card .timeline {
-    padding-left: 19px;
-    padding-right: 19px;
-  }
-}
-
 </style>
 </head>
 
-
 <body>
 
-
-<!-- =======================================================
-     CINEMATIC INTRO
-======================================================= -->
-
 <div class="intro-screen">
-
   <div class="intro-particles"></div>
-
   <div class="intro-content">
-
-    <img
-      class="intro-logo"
-      src="Logo.jpg"
-      alt="SK KGN TEAM"
-    >
-
-    <div class="intro-title">
-      SK KGN TEAM
-    </div>
-
-    <div class="intro-subtitle">
-      Complaint Tracking System
-    </div>
-
-    <div class="intro-loading">
-      <span></span>
-    </div>
-
+    <img class="intro-logo" src="Logo.jpg" alt="SK KGN TEAM">
+    <div class="intro-title">SK KGN TEAM</div>
+    <div class="intro-subtitle">Complaint Tracking System</div>
+    <div class="intro-loading"><span></span></div>
   </div>
-
 </div>
 
-
-<!-- =======================================================
-     CHECKING OVERLAY
-======================================================= -->
-
-<div
-  id="scan"
-  class="scan"
->
-
+<div id="scan" class="scan">
   <div class="scan-box">
-
     <div class="scan-ring"></div>
-
-    <h3>
-      Checking Complaint
-    </h3>
-
-    <p>
-      Please wait while we retrieve the latest information.
-    </p>
-
+    <h3>Checking Complaint</h3>
+    <p>Please wait while we retrieve the latest information.</p>
   </div>
-
 </div>
-
-
-<!-- =======================================================
-     MAIN
-======================================================= -->
 
 <div class="container">
 
-
-  <!-- HEADER -->
-
   <div class="top">
-
-    <a
-      class="brand"
-      href="index.html"
-    >
-
-      <img
-        src="Logo.jpg"
-        alt="SK KGN TEAM"
-      >
-
-      <span>
-        SK KGN TEAM
-      </span>
-
+    <a class="brand" href="index.html">
+      <img src="Logo.jpg" alt="SK KGN TEAM">
+      <span>SK KGN TEAM</span>
     </a>
-
   </div>
-
-
-  <!-- HERO -->
 
   <section class="hero">
-
-    <div class="badge">
-      PUBLIC COMPLAINT TRACKING
-    </div>
-
-
-    <!-- SEARCH -->
+    <div class="badge">PUBLIC COMPLAINT TRACKING</div>
 
     <div class="search-card">
-
-      <label for="complaintId">
-        COMPLAINT ID
-      </label>
-
-
+      <label for="complaintId">COMPLAINT ID</label>
       <div class="search-row">
-
-        <input
-          id="complaintId"
-          type="text"
-          placeholder="SKKGN-XXXXXX"
-          autocomplete="off"
-          spellcheck="false"
-        >
-
-
-        <button
-          id="checkBtn"
-          onclick="checkComplaint()"
-        >
-          Check Status →
-        </button>
-
+        <input id="complaintId" type="text" placeholder="SKKGN-XXXXXX" autocomplete="off" spellcheck="false">
+        <button id="checkBtn" onclick="checkComplaint()">Check Status →</button>
       </div>
-
-
       <div id="message"></div>
-
     </div>
 
-
-    <h1 style="margin-top:28px;">
-      Track Your Complaint
-    </h1>
-
-
-    <p>
-      Enter your Complaint ID to view the latest status.
-    </p>
-
+    <h1 style="margin-top:28px;">Track Your Complaint</h1>
+    <p>Enter your Complaint ID to view the latest status.</p>
   </section>
 
-
-  <!-- RESULT -->
-
-  <section
-    id="result"
-    class="result"
-  ></section>
-
-
-  <!-- FOOTER -->
+  <section id="result" class="result"></section>
 
   <div class="footer">
-
     SK KGN TEAM • Complaint Tracking System
-
     <br>
-
-    <a
-      class="back"
-      href="index.html"
-    >
-      ← Back to Website
-    </a>
-
+    <a class="back" href="index.html">← Back to Website</a>
   </div>
 
-
 </div>
-
-
-<!-- =======================================================
-     FIREBASE
-======================================================= -->
 
 <script type="module">
 
@@ -1730,7 +222,6 @@ import {
 }
 from
 "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
-
 
 import {
   getFirestore,
@@ -1742,15 +233,22 @@ import {
 from
 "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
 
+/* FIREBASE MESSAGING IMPORT */
 
-/* =========================================================
-   FIREBASE CONFIG
-========================================================= */
+import {
+  getMessaging,
+  getToken,
+  isSupported
+}
+from
+"https://www.gstatic.com/firebasejs/12.18.0/firebase-messaging.js";
+
+/* FIREBASE CONFIG — UNCHANGED */
 
 const firebaseConfig = {
 
   apiKey:
-    "AIzaSyAOdyFtVEoAeVd1TnWjaXrkPBKTz9oHKVQ",
+    "AIzaSyAOdyFtVEoAeVd1T1nWjaXrkPBKTz9oHKVQ",
 
   authDomain:
     "sk-kgn-team.firebaseapp.com",
@@ -1775,858 +273,349 @@ const firebaseConfig = {
 
 };
 
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
 
-const app =
-  initializeApp(firebaseConfig);
+/* COMPLAINT PUSH SETTINGS */
 
-const db =
-  getFirestore(app);
+const VAPID_PUBLIC_KEY =
+  "BLPK_7tCj6U8JPVjkaNYK3VGjBZYNcij3pTsFAuoWcFt8QcenHLwuzxOJ0k6NuOFY-GaKclwIKG-0Td5xbknRaE";
 
+const PUSH_REGISTER_URL =
+  "https://skkgn-razorpay-backend.vercel.app/api/register-complaint-push-token";
 
-/* =========================================================
-   ELEMENTS
-========================================================= */
+/* ELEMENTS */
 
-const input =
-  document.getElementById("complaintId");
+const input = document.getElementById("complaintId");
+const button = document.getElementById("checkBtn");
+const message = document.getElementById("message");
+const result = document.getElementById("result");
+const scan = document.getElementById("scan");
 
-const button =
-  document.getElementById("checkBtn");
-
-const message =
-  document.getElementById("message");
-
-const result =
-  document.getElementById("result");
-
-const scan =
-  document.getElementById("scan");
-
-
-/* =========================================================
-   ESCAPE HTML
-========================================================= */
+/* ESCAPE HTML */
 
 function escapeHTML(value){
-
   return String(value ?? "-")
-
     .replace(/&/g,"&amp;")
-
     .replace(/</g,"&lt;")
-
     .replace(/>/g,"&gt;")
-
     .replace(/"/g,"&quot;")
-
     .replace(/'/g,"&#039;");
-
 }
 
-
-/* =========================================================
-   FORMAT DATE
-========================================================= */
+/* FORMAT DATE */
 
 function formatDate(timestamp){
 
-  if(!timestamp)
-    return "-";
-
+  if(!timestamp) return "-";
 
   try{
+    const date = timestamp.toDate
+      ? timestamp.toDate()
+      : new Date(timestamp);
 
-    const date =
-      timestamp.toDate
-        ? timestamp.toDate()
-        : new Date(timestamp);
-
-
-    return new Intl.DateTimeFormat(
-      "en-IN",
-      {
-        dateStyle:"medium",
-        timeStyle:"short"
-      }
-    ).format(date);
-
+    return new Intl.DateTimeFormat("en-IN",{
+      dateStyle:"medium",
+      timeStyle:"short"
+    }).format(date);
 
   }catch(e){
-
     return "-";
-
   }
-
 }
 
-
-/* =========================================================
-   STATUS INFORMATION
-========================================================= */
+/* STATUS INFORMATION */
 
 function statusInfo(status){
 
-  const normalized =
-    String(status || "Submitted")
-      .toLowerCase()
-      .trim();
+  const normalized = String(status || "Submitted").toLowerCase().trim();
 
-
-  if(
-    normalized.includes("cancel")
-  ){
-
-    return {
-
-      current:4,
-
-      label:"Cancelled",
-
-      type:"cancelled"
-
-    };
-
+  if(normalized.includes("cancel")){
+    return {current:4,label:"Cancelled",type:"cancelled"};
   }
 
-
-  if(
-    normalized.includes("resolve")
-  ){
-
-    return {
-
-      current:3,
-
-      label:"Resolved",
-
-      type:"resolved"
-
-    };
-
+  if(normalized.includes("resolve")){
+    return {current:3,label:"Resolved",type:"resolved"};
   }
 
-
-  if(
-    normalized.includes("progress") ||
-    normalized.includes("work")
-  ){
-
-    return {
-
-      current:2,
-
-      label:status || "In Progress",
-
-      type:"progress"
-
-    };
-
+  if(normalized.includes("progress") || normalized.includes("work")){
+    return {current:2,label:status || "In Progress",type:"progress"};
   }
 
-
-  if(
-    normalized.includes("review")
-  ){
-
-    return {
-
-      current:1,
-
-      label:status || "Under Review",
-
-      type:"review"
-
-    };
-
+  if(normalized.includes("review")){
+    return {current:1,label:status || "Under Review",type:"review"};
   }
 
-
-  return {
-
-    current:0,
-
-    label:status || "Submitted",
-
-    type:"normal"
-
-  };
-
+  return {current:0,label:status || "Submitted",type:"normal"};
 }
 
-
-/* =========================================================
-   TIMELINE
-========================================================= */
+/* TIMELINE */
 
 function timeline(status){
 
-  const info =
-    statusInfo(status);
+  const info = statusInfo(status);
 
+  if(info.type === "cancelled"){
 
-  if(
-    info.type === "cancelled"
-  ){
+    const stages = ["Submitted","Under Review","In Progress","Cancelled"];
 
-    const stages = [
+    return stages.map((stage,index)=>{
 
-      "Submitted",
-      "Under Review",
-      "In Progress",
-      "Cancelled"
-
-    ];
-
-
-    return stages.map(
-      (stage,index)=>{
-
-        const done =
-          index < 3;
-
-        const current =
-          index === 3;
-
-
-        return `
-
-          <div class="stage
-            ${done ? "done" : ""}
-            ${current ? "current cancelled" : ""}
-          ">
-
-            <div class="stage-icon">
-
-              ${
-                done
-                  ? "✓"
-                  : current
-                    ? "×"
-                    : "○"
-              }
-
-            </div>
-
-
-            <div>
-
-              <div class="stage-title">
-                ${stage}
-              </div>
-
-              ${
-                current
-                  ?
-                    '<div class="stage-note">Current status</div>'
-                  :
-                    ""
-              }
-
-            </div>
-
-          </div>
-
-        `;
-
-      }
-
-    ).join("");
-
-  }
-
-
-  const stages = [
-
-    "Submitted",
-    "Under Review",
-    "In Progress",
-    "Resolved"
-
-  ];
-
-
-  return stages.map(
-    (stage,index)=>{
-
-      const done =
-        index < info.current;
-
-      const current =
-        index === info.current;
-
+      const done = index < 3;
+      const current = index === 3;
 
       return `
-
-        <div class="stage
-          ${done ? "done" : ""}
-          ${current ? "current" : ""}
-        ">
-
-          <div class="stage-icon">
-
-            ${
-              done
-                ? "✓"
-                : current
-                  ? "●"
-                  : "○"
-            }
-
-          </div>
-
-
+        <div class="stage ${done ? "done" : ""} ${current ? "current cancelled" : ""}">
+          <div class="stage-icon">${done ? "✓" : current ? "×" : "○"}</div>
           <div>
-
-            <div class="stage-title">
-              ${stage}
-            </div>
-
-            ${
-              current
-                ?
-                  '<div class="stage-note">Current status</div>'
-                :
-                  ""
-            }
-
+            <div class="stage-title">${stage}</div>
+            ${current ? '<div class="stage-note">Current status</div>' : ""}
           </div>
-
         </div>
-
       `;
 
-    }
-
-  ).join("");
-
-}
-
-
-/* =========================================================
-   CHECK COMPLAINT
-========================================================= */
-
-window.checkComplaint =
-async function(){
-
-  const complaintId =
-    input.value
-      .trim()
-      .toUpperCase();
-
-
-  result.style.display =
-    "none";
-
-  result.innerHTML =
-    "";
-
-  message.style.display =
-    "none";
-
-
-  if(!complaintId){
-
-    message.textContent =
-      "Please enter your Complaint ID.";
-
-    message.style.display =
-      "block";
-
-    return;
-
+    }).join("");
   }
 
+  const stages = ["Submitted","Under Review","In Progress","Resolved"];
 
-  button.disabled =
-    true;
+  return stages.map((stage,index)=>{
 
-  button.textContent =
-    "Checking...";
+    const done = index < info.current;
+    const current = index === info.current;
 
+    return `
+      <div class="stage ${done ? "done" : ""} ${current ? "current" : ""}">
+        <div class="stage-icon">${done ? "✓" : current ? "●" : "○"}</div>
+        <div>
+          <div class="stage-title">${stage}</div>
+          ${current ? '<div class="stage-note">Current status</div>' : ""}
+        </div>
+      </div>
+    `;
 
-  scan.style.display =
-    "flex";
+  }).join("");
+}
 
+/* CHECK COMPLAINT */
+
+window.checkComplaint = async function(){
+
+  const complaintId = input.value.trim().toUpperCase();
+
+  result.style.display = "none";
+  result.innerHTML = "";
+  message.style.display = "none";
+
+  if(!complaintId){
+    message.textContent = "Please enter your Complaint ID.";
+    message.style.display = "block";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Checking...";
+  scan.style.display = "flex";
 
   try{
 
+    const q = query(
+      collection(db,"complaints"),
+      where("complaintId","==",complaintId)
+    );
 
-    const q =
-      query(
-
-        collection(
-          db,
-          "complaints"
-        ),
-
-        where(
-          "complaintId",
-          "==",
-          complaintId
-        )
-
-      );
-
-
-    /*
-      Minimum 2.5 second checking animation
-    */
-
-    const [snapshot] =
-      await Promise.all([
-
-        getDocs(q),
-
-        new Promise(
-          resolve =>
-            setTimeout(
-              resolve,
-              2500
-            )
-        )
-
-      ]);
-
+    const [snapshot] = await Promise.all([
+      getDocs(q),
+      new Promise(resolve=>setTimeout(resolve,2500))
+    ]);
 
     if(snapshot.empty){
 
-      scan.style.display =
-        "none";
-
-
-      message.textContent =
-        "Complaint not found. Please check the Complaint ID and try again.";
-
-      message.style.display =
-        "block";
-
+      scan.style.display = "none";
+      message.textContent = "Complaint not found. Please check the Complaint ID and try again.";
+      message.style.display = "block";
       return;
-
     }
 
+    const data = snapshot.docs[0].data();
+    const info = statusInfo(data.status);
 
-    /* =====================================================
-       COMPLAINT DATA
-    ===================================================== */
+    let dotClass = "blue";
 
-    const data =
-      snapshot.docs[0].data();
+    if(info.type === "resolved") dotClass = "green";
+    if(info.type === "cancelled") dotClass = "red";
+    if(info.type === "review") dotClass = "orange";
 
+    const remark = String(
+      data.adminRemark ||
+      data.adminNotes ||
+      data.remark ||
+      ""
+    ).trim();
 
-    const info =
-      statusInfo(
-        data.status
-      );
-
-
-    /* =====================================================
-       STATUS DOT
-    ===================================================== */
-
-    let dotClass =
-      "blue";
-
-
-    if(
-      info.type === "resolved"
-    ){
-
-      dotClass =
-        "green";
-
-    }
-
-
-    if(
-      info.type === "cancelled"
-    ){
-
-      dotClass =
-        "red";
-
-    }
-
-
-    if(
-      info.type === "review"
-    ){
-
-      dotClass =
-        "orange";
-
-    }
-
-
-    /* =====================================================
-       ADMIN REMARK
-       
-       Admin panel mein:
-       adminRemark
-       
-       fallback:
-       adminNotes / remark
-    ===================================================== */
-
-    const remark =
-      String(
-        data.adminRemark ||
-        data.adminNotes ||
-        data.remark ||
-        ""
-      ).trim();
-
-
-    let remarkHTML =
-      "";
-
+    let remarkHTML = "";
 
     if(remark){
 
-      const cancelledClass =
-        info.type === "cancelled"
-          ? "cancelled"
-          : "";
-
+      const cancelledClass = info.type === "cancelled" ? "cancelled" : "";
 
       remarkHTML = `
-
         <div class="remark-box ${cancelledClass}">
-
-
           <div class="remark-top">
-
-
-            <div class="remark-icon">
-
-              ${
-                info.type === "cancelled"
-                  ? "⚠️"
-                  : "📝"
-              }
-
-            </div>
-
-
+            <div class="remark-icon">✎</div>
             <div class="remark-heading">
-
-              <h3>
-                Admin Remark
-              </h3>
-
-              <span>
-                LATEST UPDATE FROM SK KGN TEAM
-              </span>
-
+              <h3>Admin Remark</h3>
+              <span>LATEST UPDATE FROM SK KGN TEAM</span>
             </div>
-
-
           </div>
-
-
-          <div class="remark-message">
-
-            ${escapeHTML(remark)}
-
-          </div>
-
-
+          <div class="remark-message">${escapeHTML(remark)}</div>
         </div>
-
       `;
-
     }
 
-
-    /* =====================================================
-       RESULT
-    ===================================================== */
+    /* RESULT HTML */
 
     result.innerHTML = `
 
       <div class="result-card">
 
-
-        <!-- STATUS HEADER -->
-
         <div class="result-head ${info.type}">
-
-          <small>
-            COMPLAINT ID
-          </small>
-
-
-          <h2>
-            ${escapeHTML(data.complaintId)}
-          </h2>
-
-
+          <small>COMPLAINT ID</small>
+          <h2>${escapeHTML(data.complaintId)}</h2>
           <div class="status-pill">
-
-            <span
-              class="status-dot ${dotClass}"
-            ></span>
-
+            <span class="status-dot ${dotClass}"></span>
             ${escapeHTML(info.label)}
-
           </div>
-
         </div>
-
-
-        <!-- COMPLAINT DETAILS -->
 
         <div class="details">
 
-
           <div class="detail">
-
-            <label>
-              Applicant Name
-            </label>
-
-            <div>
-              ${escapeHTML(data.name)}
-            </div>
-
+            <label>Applicant Name</label>
+            <div>${escapeHTML(data.name)}</div>
           </div>
 
-
           <div class="detail">
-
-            <label>
-              Subject
-            </label>
-
-            <div>
-              ${escapeHTML(data.subject)}
-            </div>
-
+            <label>Subject</label>
+            <div>${escapeHTML(data.subject)}</div>
           </div>
 
-
           <div class="detail">
-
-            <label>
-              Complaint Details
-            </label>
-
-            <div>
-              ${escapeHTML(data.details)}
-            </div>
-
+            <label>Complaint Details</label>
+            <div>${escapeHTML(data.details)}</div>
           </div>
 
-
           <div class="detail">
-
-            <label>
-              Submitted On
-            </label>
-
-            <div>
-              ${formatDate(data.createdAt)}
-            </div>
-
+            <label>Submitted On</label>
+            <div>${formatDate(data.createdAt)}</div>
           </div>
-
 
           ${
             data.adminUpdatedAt
-              ?
-                `
-
+              ? `
                 <div class="detail">
-
-                  <label>
-                    Last Updated
-                  </label>
-
-                  <div>
-                    ${formatDate(
-                      data.adminUpdatedAt
-                    )}
-                  </div>
-
+                  <label>Last Updated</label>
+                  <div>${formatDate(data.adminUpdatedAt)}</div>
                 </div>
-
-                `
-              :
-                ""
+              `
+              : ""
           }
 
-
         </div>
-
-
-        <!-- =================================================
-             ADMIN REMARK — CUSTOMER KO YAHI DIKHEGA
-        ================================================== -->
 
         ${remarkHTML}
 
-
-        <!-- =================================================
-             COMPLAINT PROGRESS
-        ================================================== -->
-
         <div class="timeline">
-
-          <h3>
-            Complaint Progress
-          </h3>
-
-
+          <h3>Complaint Progress</h3>
           <div class="track">
-
             ${timeline(data.status)}
-
           </div>
+        </div>
+
+        <!-- COMPLAINT NOTIFICATION SETTINGS -->
+
+        <div class="notification-box">
+
+          <h3>Complaint Notifications</h3>
+
+          <p id="pushStatusText">
+            Get notifications about important updates to your complaint on this device.
+          </p>
+
+          <button
+            type="button"
+            onclick="window.enableComplaintUpdates('${escapeHTML(data.complaintId)}',this)"
+          >
+            Enable / Refresh Notifications
+          </button>
 
         </div>
 
-
-        <!-- =================================================
-             ACTION BUTTONS
-        ================================================== -->
-
         <div class="actions">
-
 
           <button
             class="action primary"
             onclick="copyComplaintId('${escapeHTML(data.complaintId)}')"
-          >
-
-            📋 Copy ID
-
-          </button>
-
+          >📋 Copy ID</button>
 
           <button
             class="action"
             onclick="refreshComplaint()"
-          >
-
-            🔄 Refresh
-
-          </button>
-
+          >🔄 Refresh</button>
 
           <button
             class="action"
             onclick="shareComplaint('${escapeHTML(data.complaintId)}')"
-          >
-
-            📤 Share
-
-          </button>
-
+          >📤 Share</button>
 
           <button
             class="action"
             onclick="window.print()"
-          >
-
-            🖨️ Print
-
-          </button>
-
+          >🖨️ Print</button>
 
           <a
             class="action call"
             href="tel:+917007027158"
-            style="
-              text-align:center;
-              text-decoration:none;
-            "
-          >
-
-            📞 Call Support
-
-          </a>
-
+          >📞 Call Support</a>
 
           <a
             class="action whatsapp"
             href="https://wa.me/917007027158?text=${encodeURIComponent(
-              "Hello SK KGN TEAM, I need assistance regarding Complaint ID: " +
-              data.complaintId
+              "Hello SK KGN TEAM, I need assistance regarding Complaint ID: " + data.complaintId
             )}"
             target="_blank"
-            style="
-              text-align:center;
-              text-decoration:none;
-            "
-          >
-
-            💬 WhatsApp
-
-          </a>
-
+            rel="noopener"
+          >💬 WhatsApp</a>
 
         </div>
 
-
       </div>
-
     `;
 
-
-    /* HIDE SCAN */
-
-    scan.style.display =
-      "none";
-
-
-    /* SHOW RESULT */
-
-    result.style.display =
-      "block";
-
-
-    /* SCROLL TO RESULT */
+    scan.style.display = "none";
+    result.style.display = "block";
 
     setTimeout(()=>{
-
       result.scrollIntoView({
-
         behavior:"smooth",
-
         block:"start"
-
       });
-
     },100);
-
 
   }catch(error){
 
     console.error(error);
 
-
-    scan.style.display =
-      "none";
-
-
-    message.textContent =
-      "Unable to check status right now. Please try again.";
-
-
-    message.style.display =
-      "block";
-
+    scan.style.display = "none";
+    message.textContent = "Unable to check status right now. Please try again.";
+    message.style.display = "block";
 
   }finally{
 
-    button.disabled =
-      false;
-
-    button.textContent =
-      "Check Status →";
+    button.disabled = false;
+    button.textContent = "Check Status →";
 
   }
-
 };
 
 /* =========================================================
@@ -2635,43 +624,33 @@ async function(){
 
 window.enableComplaintUpdates = async function(id, button){
 
-  const statusText =
-    document.getElementById("pushStatusText");
+  const statusText = document.getElementById("pushStatusText");
 
-  try {
+  try{
 
     button.disabled = true;
     button.textContent = "Enabling...";
 
-    if (
-      !("Notification" in window) ||
-      !("serviceWorker" in navigator)
-    ) {
-      throw new Error(
-        "Notifications are not supported on this browser."
-      );
+    if(!("Notification" in window) || !("serviceWorker" in navigator)){
+      throw new Error("Notifications are not supported on this browser.");
     }
 
-    if (!window.isSecureContext) {
+    if(!window.isSecureContext){
       throw new Error("Please open the website using HTTPS.");
     }
 
-    if (!(await isSupported())) {
-      throw new Error(
-        "Push notifications are not supported on this device."
-      );
+    if(!(await isSupported())){
+      throw new Error("Push notifications are not supported on this device.");
     }
 
     let permission = Notification.permission;
 
-    if (permission === "default") {
+    if(permission === "default"){
       permission = await Notification.requestPermission();
     }
 
-    if (permission !== "granted") {
-      throw new Error(
-        "Please allow notifications in browser settings."
-      );
+    if(permission !== "granted"){
+      throw new Error("Please allow notifications in browser settings.");
     }
 
     /* COMPLAINT VERIFICATION TOKEN */
@@ -2680,7 +659,7 @@ window.enableComplaintUpdates = async function(id, button){
       "SKKGN_CLAIM_TOKEN_" + id
     );
 
-    if (!claimToken) {
+    if(!claimToken){
       throw new Error(
         "Complaint verification is unavailable on this device. Please contact SK KGN TEAM support."
       );
@@ -2698,163 +677,107 @@ window.enableComplaintUpdates = async function(id, button){
 
     const messaging = getMessaging(app);
 
-    const fcmToken = await getToken(messaging, {
-      vapidKey: VAPID_PUBLIC_KEY,
-      serviceWorkerRegistration: sw
+    const fcmToken = await getToken(messaging,{
+      vapidKey:VAPID_PUBLIC_KEY,
+      serviceWorkerRegistration:sw
     });
 
-    if (!fcmToken) {
-      throw new Error(
-        "Could not generate notification token. Please try again."
-      );
+    if(!fcmToken){
+      throw new Error("Could not generate notification token. Please try again.");
     }
 
     /* SEND TOKEN TO BACKEND */
 
-    const response = await fetch(PUSH_REGISTER_URL, {
-      method: "POST",
-
-      headers: {
-        "Content-Type": "application/json"
+    const response = await fetch(PUSH_REGISTER_URL,{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json"
       },
-
-      body: JSON.stringify({
-        complaintId: id,
-        claimToken: claimToken,
-        fcmToken: fcmToken
+      body:JSON.stringify({
+        complaintId:id,
+        claimToken:claimToken,
+        fcmToken:fcmToken
       })
     });
 
     const result = await response.json();
 
-    if (!response.ok || !result.ok) {
-      throw new Error(
-        result.error || "Notification registration failed."
-      );
+    if(!response.ok || !result.ok){
+      throw new Error(result.error || "Notification registration failed.");
     }
-
-    /* SUCCESS */
 
     button.textContent = "✓ Notifications Enabled";
 
-    if (statusText) {
+    if(statusText){
       statusText.textContent =
         "Complaint notifications are enabled on this device.";
     }
 
-  } catch (error) {
+  }catch(error){
 
-    console.error(
-      "Complaint notification error:",
-      error
-    );
+    console.error("Complaint notification error:",error);
 
     button.disabled = false;
+    button.textContent = "Enable / Refresh Notifications";
 
-    button.textContent =
-      "Enable / Refresh Notifications";
-
-    if (statusText) {
+    if(statusText){
       statusText.textContent =
         error.message || "Could not enable notifications.";
     }
-
   }
-
 };
 
-/* =========================================================
-   COPY COMPLAINT ID
-========================================================= */
+/* COPY COMPLAINT ID */
 
-window.copyComplaintId =
-async function(id){
+window.copyComplaintId = async function(id){
 
   try{
 
-    await navigator.clipboard
-      .writeText(id);
+    await navigator.clipboard.writeText(id);
 
-
-    message.textContent =
-      "Complaint ID copied successfully.";
-
-    message.style.display =
-      "block";
-
+    message.textContent = "Complaint ID copied successfully.";
+    message.style.display = "block";
 
     setTimeout(()=>{
-
-      message.style.display =
-        "none";
-
+      message.style.display = "none";
     },2500);
-
 
   }catch(e){
 
-    message.textContent =
-      "Unable to copy Complaint ID.";
-
-    message.style.display =
-      "block";
+    message.textContent = "Unable to copy Complaint ID.";
+    message.style.display = "block";
 
   }
-
 };
 
+/* REFRESH */
 
-/* =========================================================
-   REFRESH
-========================================================= */
+window.refreshComplaint = function(){
 
-window.refreshComplaint =
-function(){
-
-  const id =
-    input.value.trim();
-
+  const id = input.value.trim();
 
   if(id){
-
     window.checkComplaint();
-
   }
-
 };
 
+/* SHARE */
 
-/* =========================================================
-   SHARE
-========================================================= */
+window.shareComplaint = async function(id){
 
-window.shareComplaint =
-async function(id){
-
-  const url =
-    window.location.origin +
+  const url = window.location.origin +
     window.location.pathname +
     "?id=" +
     encodeURIComponent(id);
 
-
-  if(
-    navigator.share
-  ){
+  if(navigator.share){
 
     try{
 
       await navigator.share({
-
-        title:
-          "Complaint Status — SK KGN TEAM",
-
-        text:
-          "Track Complaint ID: " +
-          id,
-
+        title:"Complaint Status — SK KGN TEAM",
+        text:"Track Complaint ID: " + id,
         url:url
-
       });
 
     }catch(e){}
@@ -2863,88 +786,49 @@ async function(id){
 
     try{
 
-      await navigator.clipboard
-        .writeText(url);
+      await navigator.clipboard.writeText(url);
 
-
-      message.textContent =
-        "Complaint tracking link copied.";
-
-      message.style.display =
-        "block";
-
+      message.textContent = "Complaint tracking link copied.";
+      message.style.display = "block";
 
       setTimeout(()=>{
-
-        message.style.display =
-          "none";
-
+        message.style.display = "none";
       },2500);
-
 
     }catch(e){
 
-      message.textContent =
-        "Unable to copy tracking link.";
-
-      message.style.display =
-        "block";
+      message.textContent = "Unable to copy tracking link.";
+      message.style.display = "block";
 
     }
-
   }
-
 };
 
+/* ENTER KEY */
 
-/* =========================================================
-   ENTER KEY
-========================================================= */
+input.addEventListener("keydown",function(e){
 
-input.addEventListener(
-  "keydown",
-  function(e){
-
-    if(e.key === "Enter"){
-
-      window.checkComplaint();
-
-    }
-
+  if(e.key === "Enter"){
+    window.checkComplaint();
   }
-);
 
+});
 
-/* =========================================================
-   URL COMPLAINT ID
-========================================================= */
+/* URL COMPLAINT ID */
 
-const params =
-  new URLSearchParams(
-    window.location.search
-  );
-
-
-const urlId =
-  params.get("id");
-
+const params = new URLSearchParams(window.location.search);
+const urlId = params.get("id");
 
 if(urlId){
 
-  input.value =
-    urlId.toUpperCase();
-
+  input.value = urlId.toUpperCase();
 
   setTimeout(()=>{
-
     window.checkComplaint();
-
   },700);
-
 }
 
 </script>
-
 
 </body>
 </html>
