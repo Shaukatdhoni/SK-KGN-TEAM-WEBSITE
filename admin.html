@@ -799,7 +799,38 @@ tbody tr:hover {
         Career Applications
       </button>
     </div>
+<div class="card" id="promoNotificationPanel" style="margin-bottom:20px;">
+  <h2 style="margin:0 0 8px;">📢 Promotional Notifications</h2>
+  <p style="color:#64748b;margin:0 0 16px;">
+    Send announcements and important updates to users who have enabled promotional notifications.
+  </p>
 
+  <input
+    type="text"
+    id="promoTitle"
+    placeholder="Notification title"
+    maxlength="100"
+    style="width:100%;padding:12px;margin-bottom:10px;border:1px solid #cbd5e1;border-radius:8px;"
+  >
+
+  <textarea
+    id="promoBody"
+    placeholder="Write your notification message..."
+    maxlength="500"
+    rows="4"
+    style="width:100%;padding:12px;margin-bottom:10px;border:1px solid #cbd5e1;border-radius:8px;resize:vertical;"
+  ></textarea>
+
+  <button
+    type="button"
+    id="sendPromoNotificationBtn"
+    style="background:#1769aa;color:white;border:0;padding:12px 20px;border-radius:8px;font-weight:600;cursor:pointer;"
+  >
+    Send Promotional Notification
+  </button>
+
+  <p id="promoNotificationStatus" style="margin:12px 0 0;font-size:14px;"></p>
+</div>
     <div class="stats" id="stats">
       <div class="stat">
         <span>TOTAL</span>
