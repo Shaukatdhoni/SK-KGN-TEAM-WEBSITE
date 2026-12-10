@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -91,12 +92,6 @@ h1{font-size:clamp(34px,8vw,54px);line-height:1.05;letter-spacing:-2px;color:#11
 .action.call,.action.whatsapp{background:#F1F8F4;border-color:#D5E9DC;color:#176B45}
 .action:hover{background:#F2F6FC;border-color:#B8CBE5}
 
-.notification-box{margin:0 24px 24px;padding:18px;background:#F1F6FD;border:1px solid #DCE7F5;border-radius:14px}
-.notification-box h3{color:#173B68;font-size:16px;margin-bottom:8px}
-.notification-box p{color:#52647A;font-size:13px;line-height:1.6;margin-bottom:14px}
-.notification-box button{width:100%;border:0;border-radius:10px;padding:14px;background:#173B68;color:#fff;font-size:14px;font-weight:800;cursor:pointer}
-.notification-box button:disabled{opacity:.65;cursor:wait}
-
 .timeline{padding:4px 24px 20px;margin:0}
 .timeline h3{font-size:16px;font-weight:800;color:#173B68;margin:0 0 18px}
 .track{position:relative;padding:0}
@@ -120,7 +115,7 @@ h1{font-size:clamp(34px,8vw,54px);line-height:1.05;letter-spacing:-2px;color:#11
 @media print{
 *{box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
 html,body{background:#fff!important;color:#172033!important;font-family:Arial,sans-serif!important;min-height:auto!important}
-.intro-screen,.scan,.hero,.footer,.actions,.notification-box{display:none!important}
+.intro-screen,.scan,.hero,.footer,.actions{display:none!important}
 .container{width:100%!important;max-width:none!important;margin:0 auto!important}
 .top{display:flex!important;align-items:center!important;justify-content:space-between!important;padding:0 0 16px!important;margin-bottom:22px!important;border-bottom:2px solid #173B68!important}
 .brand{display:flex!important;align-items:center!important;gap:13px!important;color:#173B68!important;font-size:23px!important;font-weight:800!important}
@@ -150,7 +145,7 @@ html,body{background:#fff!important;color:#172033!important;font-family:Arial,sa
 .search-row button{padding:15px}
 .result-card{border-radius:22px}
 .details,.timeline{padding-left:19px;padding-right:19px}
-.remark-box,.notification-box{margin-left:19px;margin-right:19px}
+.remark-box{margin-left:19px;margin-right:19px}
 .actions{padding-left:19px;padding-right:19px;gap:9px}
 .action{min-height:47px;font-size:12px}
 }
@@ -233,16 +228,6 @@ import {
 from
 "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
 
-/* FIREBASE MESSAGING IMPORT */
-
-import {
-  getMessaging,
-  getToken,
-  isSupported
-}
-from
-"https://www.gstatic.com/firebasejs/12.18.0/firebase-messaging.js";
-
 /* FIREBASE CONFIG — UNCHANGED */
 
 const firebaseConfig = {
@@ -275,14 +260,6 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
-
-/* COMPLAINT PUSH SETTINGS */
-
-const VAPID_PUBLIC_KEY =
-  "BLPK_7tCj6U8JPVjkaNYK3VGjBZYNcij3pTsFAuoWcFt8QcenHLwuzxOJ0k6NuOFY-GaKclwIKG-0Td5xbknRaE";
-
-const PUSH_REGISTER_URL =
-  "https://skkgn-razorpay-backend.vercel.app/api/register-complaint-push-token";
 
 /* ELEMENTS */
 
@@ -532,25 +509,6 @@ window.checkComplaint = async function(){
           </div>
         </div>
 
-        <!-- COMPLAINT NOTIFICATION SETTINGS -->
-
-        <div class="notification-box">
-
-          <h3>Complaint Notifications</h3>
-
-          <p id="pushStatusText">
-            Get notifications about important updates to your complaint on this device.
-          </p>
-
-          <button
-            type="button"
-            onclick="window.enableComplaintUpdates('${escapeHTML(data.complaintId)}',this)"
-          >
-            Enable / Refresh Notifications
-          </button>
-
-        </div>
-
         <div class="actions">
 
           <button
@@ -615,115 +573,6 @@ window.checkComplaint = async function(){
     button.disabled = false;
     button.textContent = "Check Status →";
 
-  }
-};
-
-/* =========================================================
-   COMPLAINT NOTIFICATION — ENABLE / REFRESH
-========================================================= */
-
-window.enableComplaintUpdates = async function(id, button){
-
-  const statusText = document.getElementById("pushStatusText");
-
-  try{
-
-    button.disabled = true;
-    button.textContent = "Enabling...";
-
-    if(!("Notification" in window) || !("serviceWorker" in navigator)){
-      throw new Error("Notifications are not supported on this browser.");
-    }
-
-    if(!window.isSecureContext){
-      throw new Error("Please open the website using HTTPS.");
-    }
-
-    if(!(await isSupported())){
-      throw new Error("Push notifications are not supported on this device.");
-    }
-
-    let permission = Notification.permission;
-
-    if(permission === "default"){
-      permission = await Notification.requestPermission();
-    }
-
-    if(permission !== "granted"){
-      throw new Error("Please allow notifications in browser settings.");
-    }
-
-    /* COMPLAINT VERIFICATION TOKEN */
-
-    const claimToken = localStorage.getItem(
-      "SKKGN_CLAIM_TOKEN_" + id
-    );
-
-    if(!claimToken){
-      throw new Error(
-        "Complaint verification is unavailable on this device. Please contact SK KGN TEAM support."
-      );
-    }
-
-    /* REGISTER SERVICE WORKER */
-
-    const sw = await navigator.serviceWorker.register(
-      "/firebase-messaging-sw.js"
-    );
-
-    await navigator.serviceWorker.ready;
-
-    /* GENERATE FCM TOKEN */
-
-    const messaging = getMessaging(app);
-
-    const fcmToken = await getToken(messaging,{
-      vapidKey:VAPID_PUBLIC_KEY,
-      serviceWorkerRegistration:sw
-    });
-
-    if(!fcmToken){
-      throw new Error("Could not generate notification token. Please try again.");
-    }
-
-    /* SEND TOKEN TO BACKEND */
-
-    const response = await fetch(PUSH_REGISTER_URL,{
-      method:"POST",
-      headers:{
-        "Content-Type":"application/json"
-      },
-      body:JSON.stringify({
-        complaintId:id,
-        claimToken:claimToken,
-        fcmToken:fcmToken
-      })
-    });
-
-    const result = await response.json();
-
-    if(!response.ok || !result.ok){
-      throw new Error(result.error || "Notification registration failed.");
-    }
-
-    button.textContent = "✓ Notifications Enabled";
-
-    if(statusText){
-      statusText.textContent =
-        "Complaint notifications are enabled on this device.";
-    }
-
-  }catch(error){
-
-    console.error("Complaint notification error:",error);
-
-    button.disabled = false;
-    button.textContent = "Enable / Refresh Notifications";
-
-    if(statusText){
-      statusText.textContent =
-        error.message || "Could not enable notifications.";
-    }
   }
 };
 
