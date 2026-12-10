@@ -6980,12 +6980,11 @@ window.enableSKPromotionalNotifications = async function () {
       );
     }
 
-    const registration = await navigator.serviceWorker.register(
-      "/firebase-messaging-sw.js",
-      { scope: "/firebase-messaging/" }
-    );
+const registration = await navigator.serviceWorker.register(
+  "/firebase-messaging-sw.js"
+);
 
-    const messaging = getMessaging(app);
+const messaging = getMessaging(app);
 
     const token = await getToken(messaging, {
       vapidKey: SK_PROMO_VAPID_KEY,
