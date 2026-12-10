@@ -2629,6 +2629,91 @@ async function(){
 
 };
 
+window.enableComplaintUpdates = async function(id, button){
+
+  const statusText = document.getElementById("pushStatusText");
+
+  try{
+
+    button.disabled = true;
+    button.textContent = "Enabling...";
+
+    if(!("Notification" in window) ||
+       !("serviceWorker" in navigator)){
+      throw new Error("Notifications are not supported on this browser.");
+    }
+
+    if(!(await isSupported())){
+      throw new Error("Push notifications are not supported on this device.");
+    }
+
+    let permission = Notification.permission;
+
+    if(permission === "default"){
+      permission = await Notification.requestPermission();
+    }
+
+    if(permission !== "granted"){
+      throw new Error("Please allow notifications in browser settings.");
+    }
+
+    const claimToken =
+      localStorage.getItem("SKKGN_CLAIM_TOKEN_" + id);
+
+    if(!claimToken){
+      throw new Error("Verification token not available on this device. Contact support.");
+    }
+
+    const sw = await navigator.serviceWorker.register(
+      "/firebase-messaging-sw.js"
+    );
+
+    await navigator.serviceWorker.ready;
+
+    const messaging = getMessaging(app);
+
+    const fcmToken = await getToken(messaging,{
+      vapidKey: VAPID_PUBLIC_KEY,
+      serviceWorkerRegistration: sw
+    });
+
+    if(!fcmToken){
+      throw new Error("Could not generate notification token.");
+    }
+
+    const response = await fetch(PUSH_REGISTER_URL,{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json"
+      },
+      body:JSON.stringify({
+        complaintId:id,
+        claimToken:claimToken,
+        fcmToken:fcmToken
+      })
+    });
+
+    const result = await response.json();
+
+    if(!response.ok || !result.ok){
+      throw new Error(result.error || "Registration failed.");
+    }
+
+    button.textContent = "✓ Notifications Enabled";
+    statusText.textContent =
+      "Complaint notifications are enabled on this device.";
+
+  }catch(error){
+
+    console.error("Complaint notification error:",error);
+
+    button.disabled = false;
+    button.textContent = "Enable / Refresh Notifications";
+    statusText.textContent = error.message || "Could not enable notifications.";
+
+  }
+
+};
 
 /* =========================================================
    COPY COMPLAINT ID
