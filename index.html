@@ -6938,6 +6938,114 @@ document
   }
 );
 
+const SK_PROMO_VAPID_KEY =
+"BLPK_7tCj6U8JPVjkaNYK3VGjBZYNcij3pTsFAuoWcFt8QcenHLwuzxOJ0k6NuOFY-GaKclwIKG-0Td5xbknRaE";
+
+const SK_PROMO_API =
+BACKEND_URL + "/api/register-promotional-subscriber";
+
+const SK_PROMO_DISMISS_KEY = "SK_KGN_PROMO_DISMISSED_AT";
+
+window.closeSKNotificationPrompt = function () {
+  document.getElementById("skNotificationPrompt").style.display = "none";
+  localStorage.setItem(SK_PROMO_DISMISS_KEY, String(Date.now()));
+};
+
+window.enableSKPromotionalNotifications = async function () {
+  const button = document.querySelector(
+    '#skNotificationPrompt button[onclick="enableSKPromotionalNotifications()"]'
+  );
+
+  try {
+    button.disabled = true;
+    button.textContent = "Enabling...";
+
+    if (!("Notification" in window) || !("serviceWorker" in navigator)) {
+      throw new Error("Your browser does not support notifications.");
+    }
+
+    if (!(await isSupported())) {
+      throw new Error("Notifications are not supported on this browser.");
+    }
+
+    let permission = Notification.permission;
+
+    if (permission === "default") {
+      permission = await Notification.requestPermission();
+    }
+
+    if (permission !== "granted") {
+      throw new Error(
+        "Notification permission not granted. Check browser site settings."
+      );
+    }
+
+    const registration = await navigator.serviceWorker.register(
+      "/firebase-messaging-sw.js",
+      { scope: "/firebase-messaging/" }
+    );
+
+    const messaging = getMessaging(app);
+
+    const token = await getToken(messaging, {
+      vapidKey: SK_PROMO_VAPID_KEY,
+      serviceWorkerRegistration: registration
+    });
+
+    if (!token) {
+      throw new Error("Notification token could not be generated.");
+    }
+
+    const response = await fetch(SK_PROMO_API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        fcmToken: token,
+        enabled: true
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.ok) {
+      throw new Error(result.error || "Subscription registration failed.");
+    }
+
+    localStorage.setItem("SK_KGN_PROMO_FCM_TOKEN", token);
+    localStorage.removeItem(SK_PROMO_DISMISS_KEY);
+
+    document.getElementById("skNotificationPrompt").style.display = "none";
+
+    alert("SK KGN TEAM notifications enabled successfully.");
+
+  } catch (error) {
+    console.error("Promotional notification error:", error);
+    alert(error.message || "Could not enable notifications.");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Enable Notifications";
+  }
+};
+
+document.addEventListener("DOMContentLoaded", function () {
+  const prompt = document.getElementById("skNotificationPrompt");
+
+  if (!prompt || !("Notification" in window)) return;
+  if (Notification.permission === "denied") return;
+
+  const dismissedAt = Number(
+    localStorage.getItem(SK_PROMO_DISMISS_KEY) || 0
+  );
+
+  if (dismissedAt && Date.now() - dismissedAt < 7 * 24 * 60 * 60 * 1000) {
+    return;
+  }
+
+  setTimeout(function () {
+    prompt.style.display = "flex";
+  }, 1200);
+});
+
 </script>
 
 <script>
