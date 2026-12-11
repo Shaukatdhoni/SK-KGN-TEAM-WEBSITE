@@ -1944,74 +1944,68 @@ footer a:hover{
 
 <style>
 
+
 <style>
-/* DESKTOP / TABLET HEADER BALANCE */
-@media (min-width: 601px) and (max-width: 1100px) {
+/* SK KGN TEAM — COMPACT HEADER BALANCE */
+@media (min-width: 601px) and (max-width: 1250px) {
 
   header#siteHeader .container.nav {
-    position: relative;
-    width: 94%;
-    min-height: 76px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    box-sizing: border-box;
+    width: 98% !important;
+    min-height: 72px !important;
+    height: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    box-sizing: border-box !important;
   }
 
   header#siteHeader .logo-wrap {
-    flex-shrink: 0;
-    gap: 8px;
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+    gap: 6px !important;
   }
 
   header#siteHeader .logo-wrap img {
-    width: 42px;
-    height: 42px;
+    width: 36px !important;
+    height: 36px !important;
   }
 
   header#siteHeader .logo {
-    font-size: 21px;
-    white-space: nowrap;
+    font-size: 18px !important;
+    letter-spacing: -.5px !important;
+    white-space: nowrap !important;
   }
 
   header#siteHeader .brand-sub {
-    font-size: 8px;
-    letter-spacing: .6px;
-  }
-
-  header#siteHeader .menu {
-    display: block !important;
-    margin-left: auto;
-    flex-shrink: 0;
-    cursor: pointer;
+    font-size: 7px !important;
+    letter-spacing: .5px !important;
   }
 
   header#siteHeader nav {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    width: 100%;
-    box-sizing: border-box;
-    background: #fff;
-    padding: 12px 20px;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    box-shadow: 0 12px 25px rgba(0,0,0,.10);
-    z-index: 1001;
+    display: flex !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    gap: clamp(5px, .7vw, 9px) !important;
+    flex-wrap: nowrap !important;
   }
 
   header#siteHeader nav a {
-    display: block;
-    padding: 12px 8px;
-    font-size: 14px;
+    font-size: 9px !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
   }
 
   header#siteHeader nav a.nav-btn {
-    text-align: center;
-    margin-top: 8px;
+    padding: 8px 9px !important;
+    font-size: 9px !important;
+    border-radius: 7px !important;
+  }
+
+  header#siteHeader .menu {
+    display: none !important;
   }
 }
 </style>
