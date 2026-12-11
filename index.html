@@ -2633,32 +2633,42 @@ class="whatsapp">
     max-width: 100%;
   }
 
-  /* Both characters */
+ 
+  /* Mobile character sizing */
   #services .plan-character-left,
   #services .plan-character-right {
     position: absolute;
     bottom: 0;
     width: auto;
-    max-width: 48%;
+    max-width: 42%;
     object-fit: contain;
     object-position: bottom center;
-    z-index: 1;
+    z-index: 0;
     pointer-events: none;
   }
 
   /* Left character */
   #services .plan-character-left {
-    height: 380px;
+    height: 180px;
     left: 2%;
-    right: auto;
   }
 
   /* Right character */
   #services .plan-character-right {
-    height: 400px;
+    height: 260px;
     right: 2%;
-    left: auto;
   }
+
+  /* Keep text and buttons above characters */
+  #services .plan-tag,
+  #services .plan-main h2,
+  #services .plan-main p,
+  #services .plan-prices,
+  #services .plan-button {
+    position: relative;
+    z-index: 2;
+  }
+
 
   /* Contact panel below characters */
   #services .plan-side {
