@@ -1942,6 +1942,68 @@ footer a:hover{
 }
 </style>
 
+<style>
+/* SK KGN TEAM — HEADER BALANCE FIX */
+@media (min-width: 601px) and (max-width: 1100px) {
+
+  header#siteHeader .container.nav {
+    width: 96%;
+    min-height: 76px;
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    box-sizing: border-box;
+  }
+
+  header#siteHeader .logo-wrap {
+    flex: 0 0 auto;
+    gap: 8px;
+  }
+
+  header#siteHeader .logo-wrap img {
+    width: 42px;
+    height: 42px;
+  }
+
+  header#siteHeader .logo {
+    font-size: clamp(17px, 2vw, 21px);
+    letter-spacing: -.6px;
+  }
+
+  header#siteHeader .brand-sub {
+    font-size: 8px;
+    letter-spacing: .55px;
+  }
+
+  header#siteHeader nav {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(7px, 1vw, 12px);
+    white-space: nowrap;
+  }
+
+  header#siteHeader nav a {
+    font-size: clamp(9px, .95vw, 11px);
+    white-space: nowrap;
+  }
+
+  header#siteHeader nav a.nav-btn {
+    flex: 0 0 auto;
+    padding: 10px 11px;
+    font-size: clamp(9px, .9vw, 10px);
+    border-radius: 8px;
+  }
+
+  header#siteHeader .menu {
+    display: none !important;
+  }
+}
+</style>
 </head>
 
 
