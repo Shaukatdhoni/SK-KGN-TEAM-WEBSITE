@@ -7935,5 +7935,25 @@ document.addEventListener("dragstart", function(e) {
 </div>
 <!-- END NOTIFICATION PROMPT -->
 
+
+document.querySelectorAll(".faq-question").forEach(button => {
+    button.addEventListener("click", function () {
+        const item = this.closest(".faq-item");
+        const answer = item.querySelector(".faq-answer");
+
+        const isActive = item.classList.contains("active");
+
+        document.querySelectorAll(".faq-item").forEach(faq => {
+            faq.classList.remove("active");
+            faq.querySelector(".faq-answer").style.maxHeight = null;
+        });
+
+        if (!isActive) {
+            item.classList.add("active");
+            answer.style.maxHeight = answer.scrollHeight + "px";
+        }
+    });
+});
+
 </body>
 </html>
